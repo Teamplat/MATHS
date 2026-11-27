@@ -46,3 +46,4 @@ Status:
 - [x] 4.5 Continuous RVs (PP 14, RV 5); M25 HL2 TZ1 11(e) rounding of a,b noted
 - [x] 4.6 Binomial (PP 12, RV 9)
 - [x] 4.7 Normal (PP 29, RV 16); RV S&P 46 sigma read as 15
+- [x] T4 Mixed (PP 29, RV 20) — TOPIC 4 COMPLETE. RV S&P 75 graph-read
