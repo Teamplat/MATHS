@@ -40,3 +40,4 @@ Status:
 - [x] 2.6 Modulus (PP 2, RV 3); 2.7 Transformations (PP 5, RV 3); 2.8 Graph analysis (PP ?, RV 5)
 - [x] T2 Mixed (PP 55, RV 18) — TOPIC 2 COMPLETE. review: RV F 114 states a,b in Z+ but answer a=-3,b=-8; RV F 108 marks 11
 - [x] 4.1 Descriptive Stats (PP 27, RV 13); graph-read answers given with tolerances
+- [x] 4.2 Bivariate (PP 25, RV 12)
