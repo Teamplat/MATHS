@@ -28,3 +28,4 @@ Status:
 - [x] 1.9 Induction (PP 7, RV 8); RV N&A 166 lower limit read as n>=3
 - [x] 1.10 Induction calculus (RV 2; no PP)
 - [x] 1.11 Linear Systems (PP 3, RV 7)
+- [x] 1.7 Complex Geometric (PP 10, RV 15); RV N&A 87 w2 read as 3+sqrt3 i
