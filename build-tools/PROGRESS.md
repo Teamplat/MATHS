@@ -42,3 +42,4 @@ Status:
 - [x] 4.1 Descriptive Stats (PP 27, RV 13); graph-read answers given with tolerances
 - [x] 4.2 Bivariate (PP 25, RV 12)
 - [x] 4.3 Probability (PP 34, RV 26); RV S&P 49 P(A∩B) read as 0.27
+- [x] 4.4 Discrete RVs (PP 22, RV 14); RV S&P 43 interpretation of k (gross payout) noted
