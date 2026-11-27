@@ -685,3 +685,11 @@ $L_3:\;\boldsymbol r=\begin{pmatrix}1.6\\3.2\\0.6\end{pmatrix}+\lambda\begin{pma
 Note: Accept $\mathrm Q(1.4,\,2.8,\,0.6)$ as the position vector. Alternatively, $\overrightarrow{\mathrm{PQ}}\cdot\boldsymbol d_1=\overrightarrow{\mathrm{PQ}}\cdot\boldsymbol d_2=0$ may be used.
 [10 marks]
 Total [18 marks]
+
+### RV geometry-trigonometry 78
+$\cos\mathrm{A\hat BC}=\dfrac{\overrightarrow{\mathrm{BA}}\cdot\overrightarrow{\mathrm{BC}}}{|\overrightarrow{\mathrm{BA}}||\overrightarrow{\mathrm{BC}}|}$ || M1
+$=\dfrac{-6}{12}=-\dfrac12$ || A1
+$\sin\mathrm{A\hat BC}=\sqrt{1-\dfrac14}=\dfrac{\sqrt3}{2}$ (angle is $120^\circ$) || (M1)A1
+area $=\dfrac12|\overrightarrow{\mathrm{BA}}||\overrightarrow{\mathrm{BC}}|\sin\mathrm{A\hat BC}=\dfrac12\times12\times\dfrac{\sqrt3}{2}$ || M1
+$=3\sqrt3$ || A1
+Total [6 marks]

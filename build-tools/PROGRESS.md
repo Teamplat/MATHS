@@ -1,0 +1,12 @@
+# Build progress (full build)
+
+Workflow per destination D (e.g. 3.7, T3):
+1. `python3 -I scripts/msq.py D` -> sheets in todo/D/ listing questions still lacking a markscheme
+2. Read sheets, solve, append markschemes to ms/D.ms (DSL: see scripts/msparse.py)
+3. `python3 -I scripts/msparse.py ms/D.ms` (arithmetic check), then `python3 -I scripts/build.py D`
+4. spot-check pages, `scripts/sync_repo.sh`, commit + push
+
+Status:
+- [x] classification: all 937 PP (693 unique) + 805 RV (741 unique, 64 DUP)
+- [x] 3.6 (PP 11, RV 30)
+- [x] 3.7 (PP 22, RV 22)
