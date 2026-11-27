@@ -1,0 +1,933 @@
+[
+[
+"PP M25 HL 1 TZ1 1",
+"PP M25 SL 1 TZ1 2"
+],
+[
+"PP M25 HL 1 TZ1 2",
+"PP M25 SL 1 TZ1 3"
+],
+[
+"PP M25 HL 1 TZ1 3",
+"PP M25 SL 1 TZ1 4"
+],
+[
+"PP M25 HL 1 TZ1 4",
+"PP M25 SL 1 TZ1 5"
+],
+[
+"PP M25 HL 1 TZ1 5",
+"PP M25 SL 1 TZ1 6"
+],
+[
+"PP N25 HL 1 TZ1 1",
+"PP N25 SL 1 TZ1 2"
+],
+[
+"PP N25 HL 1 TZ1 3",
+"PP N25 SL 1 TZ1 4"
+],
+[
+"PP N25 HL 1 TZ1 4",
+"PP N25 SL 1 TZ1 6"
+],
+[
+"PP N25 HL 1 TZ1 9",
+"PP N25 SL 1 TZ1 8"
+],
+[
+"PP M25 HL 1 TZ2 1",
+"PP M25 SL 1 TZ2 3"
+],
+[
+"PP M25 HL 1 TZ2 3",
+"PP M25 SL 1 TZ2 4"
+],
+[
+"PP M25 HL 1 TZ2 5",
+"PP M25 SL 1 TZ2 5"
+],
+[
+"PP M25 HL 1 TZ2 6",
+"PP M25 SL 1 TZ2 6"
+],
+[
+"PP M25 HL 1 TZ2 10",
+"PP M25 SL 1 TZ2 9"
+],
+[
+"PP M25 HL 1 TZ3 1",
+"PP M25 SL 1 TZ3 2"
+],
+[
+"PP M25 HL 1 TZ3 2",
+"PP M25 SL 1 TZ3 3"
+],
+[
+"PP M25 HL 1 TZ3 4",
+"PP M25 SL 1 TZ3 5"
+],
+[
+"PP M25 HL 1 TZ3 5",
+"PP M25 SL 1 TZ3 6"
+],
+[
+"PP M25 HL 1 TZ3 10",
+"PP M25 SL 1 TZ3 8"
+],
+[
+"PP N25 HL 1 TZ3 1",
+"PP N25 SL 1 TZ3 3"
+],
+[
+"PP N25 HL 1 TZ3 2",
+"PP N25 SL 1 TZ3 4"
+],
+[
+"PP N25 HL 1 TZ3 3",
+"PP N25 SL 1 TZ3 5"
+],
+[
+"PP N25 HL 1 TZ3 4",
+"PP N25 SL 1 TZ3 6"
+],
+[
+"PP N25 HL 1 TZ3 9",
+"PP N25 SL 1 TZ3 8"
+],
+[
+"PP N21 HL 1 \u2014 1",
+"PP N21 SL 1 \u2014 2"
+],
+[
+"PP N21 HL 1 \u2014 4",
+"PP N21 SL 1 \u2014 4"
+],
+[
+"PP N21 HL 1 \u2014 5",
+"PP N21 SL 1 \u2014 5"
+],
+[
+"PP N21 HL 1 \u2014 6",
+"PP N21 SL 1 \u2014 6"
+],
+[
+"PP N21 HL 1 \u2014 10",
+"PP N21 SL 1 \u2014 7"
+],
+[
+"PP N22 HL 1 \u2014 1",
+"PP N22 SL 1 \u2014 2"
+],
+[
+"PP N22 HL 1 \u2014 2",
+"PP N22 SL 1 \u2014 3"
+],
+[
+"PP N22 HL 1 \u2014 3",
+"PP N22 SL 1 \u2014 4"
+],
+[
+"PP N22 HL 1 \u2014 4",
+"PP N22 SL 1 \u2014 5"
+],
+[
+"PP N22 HL 1 \u2014 6",
+"PP N22 SL 1 \u2014 6"
+],
+[
+"PP N24 HL 1 \u2014 1",
+"PP N24 SL 1 TZ2 2"
+],
+[
+"PP N24 HL 1 \u2014 2",
+"PP N24 SL 1 TZ2 3"
+],
+[
+"PP N24 HL 1 \u2014 3",
+"PP N24 SL 1 TZ2 4"
+],
+[
+"PP N24 HL 1 \u2014 4",
+"PP N24 SL 1 TZ2 5"
+],
+[
+"PP N24 HL 1 \u2014 5",
+"PP N24 SL 1 TZ2 6"
+],
+[
+"PP N24 HL 1 \u2014 10",
+"PP N24 SL 1 TZ1 9",
+"PP N24 SL 1 TZ2 9"
+],
+[
+"PP N23 HL 1 TZ1 1",
+"PP N23 HL 1 TZ2 1",
+"PP N23 SL 1 TZ2 2"
+],
+[
+"PP N23 HL 1 TZ1 2",
+"PP N23 HL 1 TZ2 2",
+"PP N23 SL 1 TZ2 3"
+],
+[
+"PP N23 HL 1 TZ1 3",
+"PP N23 HL 1 TZ2 3",
+"PP N23 SL 1 TZ2 4"
+],
+[
+"PP N23 HL 1 TZ1 4",
+"PP N23 HL 1 TZ2 4",
+"PP N23 SL 1 TZ2 5"
+],
+[
+"PP N23 HL 1 TZ1 5",
+"PP N23 HL 1 TZ2 5",
+"PP N23 SL 1 TZ2 6"
+],
+[
+"PP N23 HL 1 TZ1 6",
+"PP N23 HL 1 TZ2 6"
+],
+[
+"PP N23 HL 1 TZ1 7",
+"PP N23 HL 1 TZ2 7"
+],
+[
+"PP N23 HL 1 TZ1 8",
+"PP N23 HL 1 TZ2 8"
+],
+[
+"PP N23 HL 1 TZ1 9",
+"PP N23 HL 1 TZ2 9"
+],
+[
+"PP N23 HL 1 TZ1 10",
+"PP N23 HL 1 TZ2 10",
+"PP N23 SL 1 TZ2 8"
+],
+[
+"PP N23 HL 1 TZ1 11",
+"PP N23 HL 1 TZ2 11"
+],
+[
+"PP N23 HL 1 TZ1 12",
+"PP N23 HL 1 TZ2 12"
+],
+[
+"PP M22 HL 1 TZ1 2",
+"PP M22 SL 1 TZ1 3"
+],
+[
+"PP M22 HL 1 TZ1 3",
+"PP M22 SL 1 TZ1 4"
+],
+[
+"PP M22 HL 1 TZ1 4",
+"PP M22 SL 1 TZ1 5"
+],
+[
+"PP M22 HL 1 TZ1 5",
+"PP M22 SL 1 TZ1 6"
+],
+[
+"PP M21 HL 1 TZ1 1",
+"PP M21 SL 1 TZ1 1"
+],
+[
+"PP M21 HL 1 TZ1 2",
+"PP M21 SL 1 TZ1 3"
+],
+[
+"PP M21 HL 1 TZ1 3",
+"PP M21 SL 1 TZ1 4"
+],
+[
+"PP M21 HL 1 TZ1 4",
+"PP M21 SL 1 TZ1 5"
+],
+[
+"PP M21 HL 1 TZ1 5",
+"PP M21 SL 1 TZ1 6"
+],
+[
+"PP M21 HL 1 TZ1 10",
+"PP M21 SL 1 TZ1 9"
+],
+[
+"PP M23 HL 1 TZ1 1",
+"PP M23 SL 1 TZ1 2"
+],
+[
+"PP M23 HL 1 TZ1 2",
+"PP M23 SL 1 TZ1 3"
+],
+[
+"PP M23 HL 1 TZ1 4",
+"PP M23 SL 1 TZ1 5"
+],
+[
+"PP M23 HL 1 TZ1 5",
+"PP M23 SL 1 TZ1 6"
+],
+[
+"PP M23 HL 1 TZ1 10",
+"PP M23 SL 1 TZ1 8"
+],
+[
+"PP M24 HL 1 TZ1 1",
+"PP M24 SL 1 TZ1 2"
+],
+[
+"PP M24 HL 1 TZ1 2",
+"PP M24 SL 1 TZ1 3"
+],
+[
+"PP M24 HL 1 TZ1 3",
+"PP M24 SL 1 TZ1 4"
+],
+[
+"PP M24 HL 1 TZ1 4",
+"PP M24 SL 1 TZ1 5"
+],
+[
+"PP M24 HL 1 TZ1 5",
+"PP M24 SL 1 TZ1 6"
+],
+[
+"PP N23 SL 1 TZ1 7",
+"PP N23 SL 1 TZ2 7"
+],
+[
+"PP M22 HL 1 TZ2 1",
+"PP M22 SL 1 TZ2 2"
+],
+[
+"PP M22 HL 1 TZ2 2",
+"PP M22 SL 1 TZ2 3"
+],
+[
+"PP M22 HL 1 TZ2 4",
+"PP M22 SL 1 TZ2 5"
+],
+[
+"PP M22 HL 1 TZ2 5",
+"PP M22 SL 1 TZ2 6"
+],
+[
+"PP M22 HL 1 TZ2 10",
+"PP M22 SL 1 TZ2 9"
+],
+[
+"PP M21 HL 1 TZ2 1",
+"PP M21 SL 1 TZ2 2"
+],
+[
+"PP M21 HL 1 TZ2 3",
+"PP M21 SL 1 TZ2 4"
+],
+[
+"PP M21 HL 1 TZ2 4",
+"PP M21 SL 1 TZ2 5"
+],
+[
+"PP M21 HL 1 TZ2 6",
+"PP M21 SL 1 TZ2 6"
+],
+[
+"PP M21 HL 1 TZ2 10",
+"PP M21 SL 1 TZ2 8"
+],
+[
+"PP M23 HL 1 TZ2 1",
+"PP M23 SL 1 TZ2 1"
+],
+[
+"PP M23 HL 1 TZ2 2",
+"PP M23 SL 1 TZ2 3"
+],
+[
+"PP M23 HL 1 TZ2 3",
+"PP M23 SL 1 TZ2 4"
+],
+[
+"PP M23 HL 1 TZ2 4",
+"PP M23 SL 1 TZ2 5"
+],
+[
+"PP M23 HL 1 TZ2 5",
+"PP M23 SL 1 TZ2 6"
+],
+[
+"PP M23 HL 1 TZ2 10",
+"PP M23 SL 1 TZ2 9"
+],
+[
+"PP M24 HL 1 TZ2 1",
+"PP M24 SL 1 TZ2 2"
+],
+[
+"PP M24 HL 1 TZ2 3",
+"PP M24 SL 1 TZ2 4"
+],
+[
+"PP M24 HL 1 TZ2 4",
+"PP M24 SL 1 TZ2 5"
+],
+[
+"PP M24 HL 1 TZ2 5",
+"PP M24 SL 1 TZ2 6"
+],
+[
+"PP M24 HL 1 TZ2 10",
+"PP M24 SL 1 TZ2 9"
+],
+[
+"PP M25 HL 2 TZ1 1",
+"PP M25 SL 2 TZ1 2"
+],
+[
+"PP M25 HL 2 TZ1 2",
+"PP M25 SL 2 TZ1 3"
+],
+[
+"PP M25 HL 2 TZ1 3",
+"PP M25 SL 2 TZ1 4"
+],
+[
+"PP M25 HL 2 TZ1 4",
+"PP M25 SL 2 TZ1 5"
+],
+[
+"PP M25 HL 2 TZ1 5",
+"PP M25 SL 2 TZ1 6"
+],
+[
+"PP M25 HL 2 TZ1 10",
+"PP M25 SL 2 TZ1 8"
+],
+[
+"PP N25 HL 2 TZ1 1",
+"PP N25 SL 2 TZ1 1"
+],
+[
+"PP N25 HL 2 TZ1 3",
+"PP N25 SL 2 TZ1 3"
+],
+[
+"PP N25 HL 2 TZ1 4",
+"PP N25 SL 2 TZ1 5"
+],
+[
+"PP N25 HL 2 TZ1 7",
+"PP N25 SL 2 TZ1 6"
+],
+[
+"PP N25 HL 2 TZ1 10",
+"PP N25 SL 2 TZ1 9"
+],
+[
+"PP M25 HL 2 TZ2 1",
+"PP M25 SL 2 TZ2 1"
+],
+[
+"PP M25 HL 2 TZ2 2",
+"PP M25 SL 2 TZ2 2"
+],
+[
+"PP M25 HL 2 TZ2 3",
+"PP M25 SL 2 TZ2 3"
+],
+[
+"PP M25 HL 2 TZ2 5",
+"PP M25 SL 2 TZ2 5"
+],
+[
+"PP M25 HL 2 TZ2 6",
+"PP M25 SL 2 TZ2 6"
+],
+[
+"PP M25 HL 2 TZ2 10",
+"PP M25 SL 2 TZ2 8"
+],
+[
+"PP M25 HL 2 TZ3 1",
+"PP M25 SL 2 TZ3 2"
+],
+[
+"PP M25 HL 2 TZ3 3",
+"PP M25 SL 2 TZ3 4"
+],
+[
+"PP M25 HL 2 TZ3 4",
+"PP M25 SL 2 TZ3 5"
+],
+[
+"PP M25 HL 2 TZ3 5",
+"PP M25 SL 2 TZ3 6"
+],
+[
+"PP M25 HL 2 TZ3 10",
+"PP M25 SL 2 TZ3 9"
+],
+[
+"PP N25 HL 2 TZ3 1",
+"PP N25 SL 2 TZ3 3"
+],
+[
+"PP N25 HL 2 TZ3 2",
+"PP N25 SL 2 TZ3 4"
+],
+[
+"PP N25 HL 2 TZ3 3",
+"PP N25 SL 2 TZ3 5"
+],
+[
+"PP N25 HL 2 TZ3 4",
+"PP N25 SL 2 TZ3 6"
+],
+[
+"PP N25 HL 2 TZ3 10",
+"PP N25 SL 2 TZ3 9"
+],
+[
+"PP N21 HL 2 \u2014 2",
+"PP N21 SL 2 \u2014 3"
+],
+[
+"PP N21 HL 2 \u2014 3",
+"PP N21 SL 2 \u2014 4"
+],
+[
+"PP N21 HL 2 \u2014 4",
+"PP N21 SL 2 \u2014 5"
+],
+[
+"PP N21 HL 2 \u2014 5",
+"PP N21 SL 2 \u2014 6"
+],
+[
+"PP N22 HL 2 \u2014 1",
+"PP N22 SL 2 \u2014 1"
+],
+[
+"PP N22 HL 2 \u2014 2",
+"PP N22 SL 2 \u2014 3"
+],
+[
+"PP N22 HL 2 \u2014 3",
+"PP N22 SL 2 \u2014 4"
+],
+[
+"PP N22 HL 2 \u2014 4",
+"PP N22 SL 2 \u2014 5"
+],
+[
+"PP N22 HL 2 \u2014 5",
+"PP N22 SL 2 \u2014 6"
+],
+[
+"PP N22 HL 2 \u2014 10",
+"PP N22 SL 2 \u2014 9"
+],
+[
+"PP N24 HL 2 \u2014 1",
+"PP N24 SL 2 TZ2 1"
+],
+[
+"PP N24 HL 2 \u2014 2",
+"PP N24 SL 2 TZ2 2"
+],
+[
+"PP N24 HL 2 \u2014 3",
+"PP N24 SL 2 TZ2 4"
+],
+[
+"PP N24 HL 2 \u2014 4",
+"PP N24 SL 2 TZ2 5"
+],
+[
+"PP N24 HL 2 \u2014 5",
+"PP N24 SL 2 TZ2 6"
+],
+[
+"PP N24 HL 2 \u2014 10",
+"PP N24 SL 2 TZ2 8"
+],
+[
+"PP N23 HL 2 TZ1 1",
+"PP N23 HL 2 TZ2 1",
+"PP N23 SL 2 TZ2 2"
+],
+[
+"PP N23 HL 2 TZ1 2",
+"PP N23 HL 2 TZ2 2",
+"PP N23 SL 2 TZ2 3"
+],
+[
+"PP N23 HL 2 TZ1 3",
+"PP N23 HL 2 TZ2 3",
+"PP N23 SL 2 TZ2 4"
+],
+[
+"PP N23 HL 2 TZ1 4",
+"PP N23 SL 2 TZ1 5",
+"PP N23 HL 2 TZ2 4",
+"PP N23 SL 2 TZ2 5"
+],
+[
+"PP N23 HL 2 TZ1 5",
+"PP N23 SL 2 TZ1 6",
+"PP N23 HL 2 TZ2 5",
+"PP N23 SL 2 TZ2 6"
+],
+[
+"PP N23 HL 2 TZ1 6",
+"PP N23 HL 2 TZ2 6"
+],
+[
+"PP N23 HL 2 TZ1 7",
+"PP N23 HL 2 TZ2 7"
+],
+[
+"PP N23 HL 2 TZ1 8",
+"PP N23 HL 2 TZ2 8"
+],
+[
+"PP N23 HL 2 TZ1 9",
+"PP N23 HL 2 TZ2 9"
+],
+[
+"PP N23 HL 2 TZ1 10",
+"PP N23 HL 2 TZ2 10",
+"PP N23 SL 2 TZ2 9"
+],
+[
+"PP N23 HL 2 TZ1 11",
+"PP N23 HL 2 TZ2 11"
+],
+[
+"PP N23 HL 2 TZ1 12",
+"PP N23 HL 2 TZ2 12"
+],
+[
+"PP M22 HL 2 TZ1 1",
+"PP M22 SL 2 TZ1 2"
+],
+[
+"PP M22 HL 2 TZ1 2",
+"PP M22 SL 2 TZ1 3"
+],
+[
+"PP M22 HL 2 TZ1 3",
+"PP M22 SL 2 TZ1 4"
+],
+[
+"PP M22 HL 2 TZ1 4",
+"PP M22 SL 2 TZ1 5"
+],
+[
+"PP M22 HL 2 TZ1 5",
+"PP M22 SL 2 TZ1 6"
+],
+[
+"PP M22 HL 2 TZ1 11",
+"PP M22 SL 2 TZ1 9"
+],
+[
+"PP M21 HL 2 TZ1 1",
+"PP M21 SL 2 TZ1 2"
+],
+[
+"PP M21 HL 2 TZ1 2",
+"PP M21 SL 2 TZ1 3"
+],
+[
+"PP M21 HL 2 TZ1 3",
+"PP M21 SL 2 TZ1 4"
+],
+[
+"PP M21 HL 2 TZ1 4",
+"PP M21 SL 2 TZ1 5"
+],
+[
+"PP M21 HL 2 TZ1 5",
+"PP M21 SL 2 TZ1 6"
+],
+[
+"PP M21 HL 2 TZ1 10",
+"PP M21 SL 2 TZ1 9"
+],
+[
+"PP M23 HL 2 TZ1 1",
+"PP M23 SL 2 TZ1 1"
+],
+[
+"PP M23 HL 2 TZ1 2",
+"PP M23 SL 2 TZ1 3"
+],
+[
+"PP M23 HL 2 TZ1 3",
+"PP M23 SL 2 TZ1 4"
+],
+[
+"PP M23 HL 2 TZ1 4",
+"PP M23 SL 2 TZ1 5"
+],
+[
+"PP M23 HL 2 TZ1 5",
+"PP M23 SL 2 TZ1 6"
+],
+[
+"PP M23 HL 2 TZ1 10",
+"PP M23 SL 2 TZ1 9"
+],
+[
+"PP M24 HL 2 TZ1 1",
+"PP M24 SL 2 TZ1 2"
+],
+[
+"PP M24 HL 2 TZ1 2",
+"PP M24 SL 2 TZ1 3"
+],
+[
+"PP M24 HL 2 TZ1 3",
+"PP M24 SL 2 TZ1 4"
+],
+[
+"PP M24 HL 2 TZ1 4",
+"PP M24 SL 2 TZ1 5"
+],
+[
+"PP M24 HL 2 TZ1 5",
+"PP M24 SL 2 TZ1 6"
+],
+[
+"PP M24 HL 2 TZ1 10",
+"PP M24 SL 2 TZ1 8"
+],
+[
+"PP N23 SL 2 TZ1 1",
+"PP N23 SL 2 TZ2 1"
+],
+[
+"PP N23 SL 2 TZ1 7",
+"PP N23 SL 2 TZ2 7"
+],
+[
+"PP N23 SL 2 TZ1 8",
+"PP N23 SL 2 TZ2 8"
+],
+[
+"PP N24 SL 2 TZ1 9",
+"PP N24 SL 2 TZ2 9"
+],
+[
+"PP M22 HL 2 TZ2 1",
+"PP M22 SL 2 TZ2 1"
+],
+[
+"PP M22 HL 2 TZ2 2",
+"PP M22 SL 2 TZ2 2"
+],
+[
+"PP M22 HL 2 TZ2 3",
+"PP M22 SL 2 TZ2 4"
+],
+[
+"PP M22 HL 2 TZ2 4",
+"PP M22 SL 2 TZ2 5"
+],
+[
+"PP M22 HL 2 TZ2 5",
+"PP M22 SL 2 TZ2 6"
+],
+[
+"PP M21 HL 2 TZ2 1",
+"PP M21 SL 2 TZ2 1"
+],
+[
+"PP M21 HL 2 TZ2 2",
+"PP M21 SL 2 TZ2 3"
+],
+[
+"PP M21 HL 2 TZ2 3",
+"PP M21 SL 2 TZ2 4"
+],
+[
+"PP M21 HL 2 TZ2 4",
+"PP M21 SL 2 TZ2 5"
+],
+[
+"PP M21 HL 2 TZ2 5",
+"PP M21 SL 2 TZ2 6"
+],
+[
+"PP M21 HL 2 TZ2 10",
+"PP M21 SL 2 TZ2 8"
+],
+[
+"PP M23 HL 2 TZ2 2",
+"PP M23 SL 2 TZ2 2"
+],
+[
+"PP M23 HL 2 TZ2 3",
+"PP M23 SL 2 TZ2 4"
+],
+[
+"PP M23 HL 2 TZ2 5",
+"PP M23 SL 2 TZ2 6"
+],
+[
+"PP M23 HL 2 TZ2 10",
+"PP M23 SL 2 TZ2 8"
+],
+[
+"PP M24 HL 2 TZ2 1",
+"PP M24 SL 2 TZ2 2"
+],
+[
+"PP M24 HL 2 TZ2 2",
+"PP M24 SL 2 TZ2 3"
+],
+[
+"PP M24 HL 2 TZ2 3",
+"PP M24 SL 2 TZ2 4"
+],
+[
+"PP M24 HL 2 TZ2 4",
+"PP M24 SL 2 TZ2 5"
+],
+[
+"PP M24 HL 2 TZ2 5",
+"PP M24 SL 2 TZ2 6"
+],
+[
+"PP M24 HL 2 TZ2 11",
+"PP M24 SL 2 TZ2 9"
+],
+[
+"PP M26 HL 1 TZ1 1",
+"PP M26 SL 1 TZ1 2"
+],
+[
+"PP M26 HL 1 TZ1 2",
+"PP M26 SL 1 TZ1 3"
+],
+[
+"PP M26 HL 1 TZ1 3",
+"PP M26 SL 1 TZ1 4"
+],
+[
+"PP M26 HL 1 TZ1 4",
+"PP M26 SL 1 TZ1 5"
+],
+[
+"PP M26 HL 1 TZ1 5",
+"PP M26 SL 1 TZ1 6"
+],
+[
+"PP M26 HL 1 TZ1 10",
+"PP M26 SL 1 TZ1 8"
+],
+[
+"PP M26 HL 1 TZ2 1",
+"PP M26 SL 1 TZ2 1"
+],
+[
+"PP M26 HL 1 TZ2 2",
+"PP M26 SL 1 TZ2 3"
+],
+[
+"PP M26 HL 1 TZ2 5",
+"PP M26 SL 1 TZ2 5"
+],
+[
+"PP M26 HL 1 TZ2 10",
+"PP M26 SL 1 TZ2 9"
+],
+[
+"PP M26 HL 1 TZ3 1",
+"PP M26 SL 1 TZ3 1"
+],
+[
+"PP M26 HL 1 TZ3 2",
+"PP M26 SL 1 TZ3 2"
+],
+[
+"PP M26 HL 1 TZ3 3",
+"PP M26 SL 1 TZ3 4"
+],
+[
+"PP M26 HL 1 TZ3 5",
+"PP M26 SL 1 TZ3 5"
+],
+[
+"PP M26 HL 1 TZ3 6",
+"PP M26 SL 1 TZ3 6"
+],
+[
+"PP M26 HL 1 TZ3 10",
+"PP M26 SL 1 TZ3 8"
+],
+[
+"PP M26 HL 2 TZ1 1",
+"PP M26 SL 2 TZ1 2"
+],
+[
+"PP M26 HL 2 TZ1 2",
+"PP M26 SL 2 TZ1 3"
+],
+[
+"PP M26 HL 2 TZ1 3",
+"PP M26 SL 2 TZ1 4"
+],
+[
+"PP M26 HL 2 TZ1 4",
+"PP M26 SL 2 TZ1 5"
+],
+[
+"PP M26 HL 2 TZ1 5",
+"PP M26 SL 2 TZ1 6"
+],
+[
+"PP M26 HL 2 TZ1 10",
+"PP M26 SL 2 TZ1 8"
+],
+[
+"PP M26 HL 2 TZ2 1",
+"PP M26 SL 2 TZ2 1"
+],
+[
+"PP M26 HL 2 TZ2 2",
+"PP M26 SL 2 TZ2 4"
+],
+[
+"PP M26 HL 2 TZ2 3",
+"PP M26 SL 2 TZ2 5"
+],
+[
+"PP M26 HL 2 TZ2 4",
+"PP M26 SL 2 TZ2 6"
+],
+[
+"PP M26 HL 2 TZ2 10",
+"PP M26 SL 2 TZ2 8"
+],
+[
+"PP M26 HL 2 TZ3 2",
+"PP M26 SL 2 TZ3 2"
+],
+[
+"PP M26 HL 2 TZ3 3",
+"PP M26 SL 2 TZ3 3"
+],
+[
+"PP M26 HL 2 TZ3 4",
+"PP M26 SL 2 TZ3 5"
+],
+[
+"PP M26 HL 2 TZ3 5",
+"PP M26 SL 2 TZ3 6"
+]
+]

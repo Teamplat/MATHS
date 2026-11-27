@@ -1,0 +1,89 @@
+# key	subtopics_covered	destination	note
+PP M21 HL 1 TZ1 11	3.6	3.6	
+PP M21 HL 1 TZ2 8	3.6	3.6	shortest distance between parallel lines
+PP M22 HL 2 TZ1 7	3.6	3.6	
+PP M22 HL 2 TZ2 11	3.6	3.6	vector kinematics of two airplanes; part (a) is a bearing
+PP N22 HL 2 — 7	3.6	3.6	part (b) is a limit but only needs cos/sin of small angle
+PP M23 HL 1 TZ2 9	3.6	3.6	
+PP M25 HL 1 TZ1 6	3.6	3.6	
+PP M25 HL 1 TZ2 2	3.6	3.6	
+PP M25 HL 2 TZ1 7	3.6	3.6	
+PP M25 HL 2 TZ3 6	3.6	3.6	
+PP N24 HL 1 — 8	3.6	3.6	
+PP M25 HL 1 TZ1 11	3.7;3.4	T3	planes then compound-angle trig
+PP M25 HL 1 TZ3 11	3.6;3.7	3.7	
+PP N25 HL 1 TZ3 10	3.6;3.7	3.7	only part (f) uses a plane
+PP M22 HL 1 TZ1 11	3.7;1.11	3.7	system of three planes
+PP M23 HL 1 TZ1 12	3.6;3.7;3.1	3.7	cone volume found with vectors; borderline T3
+PP M21 HL 1 TZ2 5	3.7	3.7	
+PP M24 HL 1 TZ2 11	3.7	3.7	
+PP N25 HL 2 TZ1 12	3.6;3.7;3.1	3.7	pyramid volume via vectors; borderline T3
+PP M25 HL 2 TZ2 9	3.7;1.11	3.7	
+PP M25 HL 2 TZ3 9	3.4;5.6	T5	trig then related rates (last part calculus)
+PP N21 HL 2 — 11	3.7	3.7	
+PP N22 HL 2 — 12	3.6;3.7	3.7	
+PP N23 HL 2 TZ1 12	3.6;3.7	3.7	identical to N23 TZ2 Q12
+PP N23 HL 2 TZ2 12	3.6;3.7	3.7	identical to N23 TZ1 Q12
+PP M21 HL 2 TZ1 6	3.7	3.7	
+PP M23 HL 2 TZ1 8	3.7	3.7	
+PP M24 HL 2 TZ1 12	3.7	3.7	
+PP M23 HL 2 TZ2 6	3.7	3.7	
+PP M26 HL 1 TZ1 9	3.7	3.7	
+PP M26 HL 1 TZ3 11	3.7	3.7	
+PP M26 HL 2 TZ1 11	3.6;3.7;3.1	T3	surface area of cone+hemisphere is plain geometry
+PP N24 HL 2 — 11	3.6;3.7	3.7	
+PP N23 HL 2 TZ1 8	3.7	3.7	identical to N23 TZ2 Q8
+PP N23 HL 2 TZ2 8	3.7	3.7	identical to N23 TZ1 Q8
+PP M26 HL 2 TZ2 11	3.6;3.7;3.1	3.7	pyramid volume via vectors; borderline T3
+PP M25 HL 3 TZ2 2	3.1;3.6;3.7	T3	bearings + great-circle distances
+RV geometry-trigonometry 8	3.6	3.6	
+RV geometry-trigonometry 25	3.6	3.6	
+RV geometry-trigonometry 26	3.6	3.6	
+RV geometry-trigonometry 42	3.6	3.6	
+RV geometry-trigonometry 43	3.6	3.6	
+RV geometry-trigonometry 64	3.6	3.6	
+RV geometry-trigonometry 65	3.6	3.6	
+RV geometry-trigonometry 76	3.6	3.6	
+RV geometry-trigonometry 77	3.6	3.6	
+RV geometry-trigonometry 79	3.6	3.6	parallelogram area via |a||b|sin; cross product also accepted
+RV geometry-trigonometry 98	3.6	3.6	
+RV geometry-trigonometry 99	3.6	3.6	
+RV geometry-trigonometry 100	3.6	3.6	
+RV geometry-trigonometry 101	3.6	3.6	
+RV geometry-trigonometry 102	3.6	3.6	
+RV geometry-trigonometry 103	3.6	3.6	
+RV geometry-trigonometry 104	3.6	3.6	
+RV geometry-trigonometry 105	3.6	3.6	
+RV geometry-trigonometry 115	3.6	3.6	
+RV geometry-trigonometry 116	3.6	3.6	
+RV geometry-trigonometry 117	3.6	3.6	
+RV geometry-trigonometry 118	3.6	3.6	
+RV geometry-trigonometry 119	3.6	3.6	
+RV geometry-trigonometry 120	3.6	3.6	
+RV geometry-trigonometry 121	3.6	3.6	
+RV geometry-trigonometry 122	3.6	3.6	
+RV geometry-trigonometry 145	3.6	3.6	
+RV geometry-trigonometry 159	3.6	3.6	shortest distance between skew lines (cross product as a tool)
+RV geometry-trigonometry 169	3.6	3.6	common perpendicular of skew lines (cross product as a tool)
+RV geometry-trigonometry 49	3.7	3.7	
+RV geometry-trigonometry 50	3.7	3.7	
+RV geometry-trigonometry 60	3.7	3.7	
+RV geometry-trigonometry 61	3.6;3.7	3.7	
+RV geometry-trigonometry 62	3.7	3.7	
+RV geometry-trigonometry 63	3.7	3.7	
+RV geometry-trigonometry 75	3.7	3.7	
+RV geometry-trigonometry 80	3.7	3.7	same as M21 HL P1 TZ2 Q5
+RV geometry-trigonometry 96	3.7	3.7	
+RV geometry-trigonometry 97	3.7	3.7	
+RV geometry-trigonometry 137	3.7	3.7	
+RV geometry-trigonometry 138	3.7	3.7	
+RV geometry-trigonometry 139	3.6;3.7	3.7	
+RV geometry-trigonometry 140	3.7	3.7	
+RV geometry-trigonometry 146	3.7	3.7	
+RV geometry-trigonometry 147	3.7	3.7	
+RV geometry-trigonometry 156	3.6;3.7	3.7	
+RV geometry-trigonometry 157	3.6;3.7	3.7	
+RV geometry-trigonometry 158	3.6;3.7	3.7	
+RV geometry-trigonometry 164	3.6;3.7	3.7	
+RV geometry-trigonometry 165	3.7	3.7	
+RV geometry-trigonometry 166	3.6;3.7	3.7	
