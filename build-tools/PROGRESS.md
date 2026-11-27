@@ -45,3 +45,4 @@ Status:
 - [x] 4.4 Discrete RVs (PP 22, RV 14); RV S&P 43 interpretation of k (gross payout) noted
 - [x] 4.5 Continuous RVs (PP 14, RV 5); M25 HL2 TZ1 11(e) rounding of a,b noted
 - [x] 4.6 Binomial (PP 12, RV 9)
+- [x] 4.7 Normal (PP 29, RV 16); RV S&P 46 sigma read as 15
