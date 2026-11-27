@@ -58,7 +58,7 @@ def load_pp():
 
 def load_rv():
     out = {}
-    for f in glob.glob(S + '/rv_*.json'):
+    for f in [S + f'/rv_{b}.json' for b in BANK]:
         for q in json.load(open(f)):
             out[f"RV {q['file']} {q['q']}"] = dict(kind='RV', q=q, marks=q['marks'], calc=q['calc'])
     return out
@@ -85,6 +85,19 @@ def load_ms():
 def load_official():
     f = S + '/official_ms.json'
     return json.load(open(f)) if os.path.exists(f) else {}
+
+GROUPS = {k: g for g in json.load(open(S + '/pp_dups.json')) for k in g}
+
+
+def pp_class(k, CL):
+    for g in GROUPS.get(k, [k]):
+        if g in CL:
+            return CL[g]
+    return None
+
+
+def cls(k, CL):
+    return CL[k] if k in CL else pp_class(k, CL)
 
 # --------------------------------------------------------------------------- labels
 
@@ -318,7 +331,8 @@ def build_subtopic(code, PP, RV, CL, MS, OFF, log):
     else:
         name = f'{code} {SUB[code]}'
         subname = SUB[code]
-    keys = [k for k, c in CL.items() if c['dest'] == (code if not code.startswith('T') else code)]
+    keys = [k for k, c in CL.items() if k.startswith('RV') and c['dest'] == code]
+    keys += [k for k in PP if pp_class(k, CL) and pp_class(k, CL)['dest'] == code]
     for kind in ('PP', 'RV'):
         ks = [k for k in keys if k.startswith(kind + ' ')]
         if not ks:
@@ -338,14 +352,17 @@ def build_subtopic(code, PP, RV, CL, MS, OFF, log):
                 ent['image'] = crop.rv_question_image(e['q']); ent['dpi'] = 200
                 ent['sort'] = (DIFF[e['q']['diff']], e['q']['file'], e['q']['q'])
             probs = []
-            if k in OFF:
+            grp = GROUPS.get(k, [k])
+            offk = next((g for g in grp if g in OFF), None)
+            msk = next((g for g in grp if g in MS), None)
+            if offk:
                 ent['ms_kind'] = 'official'
-                ent['ms_images'] = [crop.stitch([crop.trim(crop.render_region(OFF[k]['file'], pg, x0, y0, x1, y1, 200)) for pg, x0, y0, x1, y1 in OFF[k]['segs']])]
+                ent['ms_images'] = [crop.stitch([crop.trim(crop.render_region(OFF[offk]['file'], pg, x0, y0, x1, y1, 200)) for pg, x0, y0, x1, y1 in OFF[offk]['segs']])]
                 ent['ms_dpi'] = 200
-            elif k in MS:
+            elif msk:
                 ent['ms_kind'] = 'unofficial'
-                ent['ms_html'] = ms_html(MS[k])
-                probs = msparse.validate(MS[k], total=e['marks'], part_marks=e.get('parts') or None)
+                ent['ms_html'] = ms_html(MS[msk])
+                probs = msparse.validate(MS[msk], total=e['marks'], part_marks=e.get('parts') or None)
             else:
                 ent['ms_kind'] = 'none'
                 probs = ['no markscheme']
@@ -367,7 +384,7 @@ def build_subtopic(code, PP, RV, CL, MS, OFF, log):
         res = build_pdf(f'{name} - {suffix}', sub, entries, out_pdf, re.sub(r'\W+', '_', f'{code}_{suffix}'))
         log.append(dict(pdf=os.path.relpath(out_pdf, '/home/user/MATHS'), questions=[
             dict(key=x['key'], label=x['label'], calc=x['calc'], marks=x['marks'], ms=x['ms_kind'],
-                 ms_problems=x['ms_problems'], covered=CL[x['key']]['covered'], note=CL[x['key']]['note'],
+                 ms_problems=x['ms_problems'], covered=cls(x['key'], CL)['covered'], note=cls(x['key'], CL)['note'],
                  qpage=res['qpage'].get(i + 1), mpage=res['mpage'].get(i + 1))
             for i, x in enumerate(entries)], pages=res['pages'], total_marks=res['total_marks'], problems=res['problems']))
         print(out_pdf, res['pages'], 'pages', len(entries), 'questions', res['problems'],
