@@ -25,3 +25,5 @@ Status:
 - [x] 1.5 Counting Principles (PP 15, RV 14)
 - [x] 1.6 Complex Algebra (PP 3, RV 4)
 - [x] 1.8 Proof (PP 12, RV 6)
+- [x] 1.9 Induction (PP 7, RV 8); RV N&A 166 lower limit read as n>=3
+- [x] 1.10 Induction calculus (RV 2; no PP)
