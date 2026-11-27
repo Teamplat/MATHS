@@ -51,3 +51,5 @@ Status:
 - [x] 5.1 Differentiation (PP 27, RV 38)
 - [x] 5.2 Trig differentiation (PP 4, RV 6)
 - [x] 5.3 Optimisation (PP 13, RV 5)
+- [x] 5.4 L'Hopital (PP 6, RV 5)
+- [x] 5.5 Implicit (PP 3, RV 9)
