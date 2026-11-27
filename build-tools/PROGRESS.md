@@ -22,3 +22,4 @@ Status:
 - [x] 1.2 Financial & Growth (PP 16, RV 16); review: M26 HL2 TZ1 10(d) boat year model ambiguity (2032 vs 2031); RV N&A 129(c)(ii) 7 vs 8 deposits
 - [x] 1.3 Exponents & Logs (PP 21, RV 29)
 - [x] 1.4 Binomial Theorem (PP 28, RV 19)
+- [x] 1.5 Counting Principles (PP 15, RV 14)
