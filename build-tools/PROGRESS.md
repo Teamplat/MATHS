@@ -17,3 +17,4 @@ Status:
 - [x] fix_straddle.py: 41 PP crops extended so fraction denominators aren't clipped; rebuilt 3.1-3.4, 3.6, 3.7
 - [x] 3.5 Trig Functions & Graphs (PP 22, RV 17); N21 SL P2 left crop edge moved to x=44 (margin dots); rebuilt T3 subtopics
 - review notes: RV G&T 38 point read as (pi/3,5); RV G&T 95 shift read as pi/3 (both partly obscured)
+- [x] T3 Mixed (PP 21, RV 14) — TOPIC 3 COMPLETE
