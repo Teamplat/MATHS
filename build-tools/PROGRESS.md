@@ -44,3 +44,4 @@ Status:
 - [x] 4.3 Probability (PP 34, RV 26); RV S&P 49 P(A∩B) read as 0.27
 - [x] 4.4 Discrete RVs (PP 22, RV 14); RV S&P 43 interpretation of k (gross payout) noted
 - [x] 4.5 Continuous RVs (PP 14, RV 5); M25 HL2 TZ1 11(e) rounding of a,b noted
+- [x] 4.6 Binomial (PP 12, RV 9)
