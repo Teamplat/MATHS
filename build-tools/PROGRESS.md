@@ -41,3 +41,4 @@ Status:
 - [x] T2 Mixed (PP 55, RV 18) — TOPIC 2 COMPLETE. review: RV F 114 states a,b in Z+ but answer a=-3,b=-8; RV F 108 marks 11
 - [x] 4.1 Descriptive Stats (PP 27, RV 13); graph-read answers given with tolerances
 - [x] 4.2 Bivariate (PP 25, RV 12)
+- [x] 4.3 Probability (PP 34, RV 26); RV S&P 49 P(A∩B) read as 0.27
