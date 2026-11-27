@@ -32,3 +32,4 @@ Status:
 - [x] T1 Mixed (PP 27, RV 7) — TOPIC 1 COMPLETE. Paper 3 ms need per-subpart [n marks]: use scripts/resplit.py (place marks after any METHOD 2 block)
 - [x] extract_pp: framed graphs/diagrams no longer dropped as blank answer boxes (36 questions recovered; rebuilt 3.5)
 - [x] 2.1 Composite & Inverse (PP 15, RV 23); RV F 22 values read from graph
+- [x] 2.2 Linear & Quadratic (PP 17, RV 23); RV F 70 marks taken as 6
