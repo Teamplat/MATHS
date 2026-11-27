@@ -53,3 +53,5 @@ Status:
 - [x] 5.3 Optimisation (PP 13, RV 5)
 - [x] 5.4 L'Hopital (PP 6, RV 5)
 - [x] 5.5 Implicit (PP 3, RV 9)
+- [x] 5.6 Related rates (PP 6, RV 4)
+- [x] 5.7 Kinematics differentiation (RV 4)
