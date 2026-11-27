@@ -21,3 +21,10 @@ for p in d:
                 n += 1; print(p['file'], q['q'], pg, y1, '->', round(new, 1)); s[2] = new
 json.dump(d, open(QJ, 'w'))
 print('changed', n)
+
+# N21 SL P2 (offset 637x884 pages) has a dotted binding-margin pattern at x 31-41 on odd pages;
+# its text starts at x>=63, so crop from x=44.
+for p in d:
+    if p['file'] == 'Mathematics_analysis_and_approaches_paper_2__SL (1).pdf':
+        for q in p['questions']: q['xl'] = 44.0
+json.dump(d, open(QJ, 'w'))
