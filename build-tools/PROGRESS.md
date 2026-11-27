@@ -33,3 +33,5 @@ Status:
 - [x] extract_pp: framed graphs/diagrams no longer dropped as blank answer boxes (36 questions recovered; rebuilt 3.5)
 - [x] 2.1 Composite & Inverse (PP 15, RV 23); RV F 22 values read from graph
 - [x] 2.2 Linear & Quadratic (PP 17, RV 23); RV F 70 marks taken as 6
+- [x] 2.3 Rational (PP 4, RV 5); RV F 57 marks taken as 6
+- [x] 2.4 Exp & Log functions
