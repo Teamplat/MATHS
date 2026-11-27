@@ -13,3 +13,5 @@ Status:
 - [x] 3.1 (PP 35, RV 21)
 - [x] 3.2 (PP 33, RV 12)
 - [x] 3.3 Mixed Geometry (PP 13, RV 15)
+- [x] 3.4 Trig Identities & Equations (PP 19, RV 20)
+- [x] fix_straddle.py: 41 PP crops extended so fraction denominators aren't clipped; rebuilt 3.1-3.4, 3.6, 3.7
