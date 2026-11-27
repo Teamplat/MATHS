@@ -12,3 +12,4 @@ Status:
 - [x] 3.7 (PP 22, RV 22)
 - [x] 3.1 (PP 35, RV 21)
 - [x] 3.2 (PP 33, RV 12)
+- [x] 3.3 Mixed Geometry (PP 13, RV 15)
