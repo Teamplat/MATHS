@@ -19,3 +19,4 @@ Status:
 - review notes: RV G&T 38 point read as (pi/3,5); RV G&T 95 shift read as pi/3 (both partly obscured)
 - [x] T3 Mixed (PP 21, RV 14) — TOPIC 3 COMPLETE
 - [x] 1.1 Sequences & Series (PP 43, RV 48)
+- [x] 1.2 Financial & Growth (PP 16, RV 16); review: M26 HL2 TZ1 10(d) boat year model ambiguity (2032 vs 2031); RV N&A 129(c)(ii) 7 vs 8 deposits
