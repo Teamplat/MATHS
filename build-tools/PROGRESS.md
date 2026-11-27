@@ -23,3 +23,5 @@ Status:
 - [x] 1.3 Exponents & Logs (PP 21, RV 29)
 - [x] 1.4 Binomial Theorem (PP 28, RV 19)
 - [x] 1.5 Counting Principles (PP 15, RV 14)
+- [x] 1.6 Complex Algebra (PP 3, RV 4)
+- [x] 1.8 Proof (PP 12, RV 6)
