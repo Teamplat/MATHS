@@ -36,3 +36,4 @@ Status:
 - [x] 2.3 Rational (PP 4, RV 5); RV F 57 marks taken as 6
 - [x] 2.4 Exp & Log functions
 - [x] 2.5 Polynomials (PP 11, RV 14)
+- [x] extract_pp: dot-only answer boxes excluded again (dots as '.' words); rebuilt 3.5

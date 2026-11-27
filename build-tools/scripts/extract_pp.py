@@ -119,8 +119,8 @@ def extract(paper):
                 if r.x0 < XL + 20 and any(abs(r2.y0 - r.y0) < 3 and abs(r2.y1 - r.y1) < 3 and r2.x0 > XR - 25 for r2 in vl):
                     # only a BLANK box: no text and no inner drawings (framed graphs/diagrams are kept)
                     inner = fitz.Rect(r.x0 + 4, r.y0 + 4, XR - 30, r.y1 - 4)
-                    words = [w for w in d[pi].get_text('words', clip=inner) if not DOT.search(w[4])]
-                    ndraw = sum(1 for x in dr if inner.contains(x['rect']) or (inner.intersects(x['rect']) and x['rect'].width < inner.width * 0.9))
+                    words = [w for w in d[pi].get_text('words', clip=inner) if not re.fullmatch(r'[�\.]+', w[4])]
+                    ndraw = sum(1 for x in dr if (x['rect'].width > 6 or x['rect'].height > 6) and (inner.contains(x['rect']) or (inner.intersects(x['rect']) and x['rect'].width < inner.width * 0.9)))
                     if words or ndraw > 2:
                         continue
                     bands.append([r.y0 - 6, r.y1 + 6])
