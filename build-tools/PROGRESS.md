@@ -49,3 +49,5 @@ Status:
 - [x] T4 Mixed (PP 29, RV 20) — TOPIC 4 COMPLETE. RV S&P 75 graph-read
 - review: RV calculus 73 has no valid p (p=4 gives f=4x); flagged in ms
 - [x] 5.1 Differentiation (PP 27, RV 38)
+- [x] 5.2 Trig differentiation (PP 4, RV 6)
+- [x] 5.3 Optimisation (PP 13, RV 5)
