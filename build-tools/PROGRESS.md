@@ -47,3 +47,5 @@ Status:
 - [x] 4.6 Binomial (PP 12, RV 9)
 - [x] 4.7 Normal (PP 29, RV 16); RV S&P 46 sigma read as 15
 - [x] T4 Mixed (PP 29, RV 20) — TOPIC 4 COMPLETE. RV S&P 75 graph-read
+- review: RV calculus 73 has no valid p (p=4 gives f=4x); flagged in ms
+- [x] 5.1 Differentiation (PP 27, RV 38)
