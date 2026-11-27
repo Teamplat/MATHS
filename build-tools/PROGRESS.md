@@ -30,3 +30,4 @@ Status:
 - [x] 1.11 Linear Systems (PP 3, RV 7)
 - [x] 1.7 Complex Geometric (PP 10, RV 15); RV N&A 87 w2 read as 3+sqrt3 i
 - [x] T1 Mixed (PP 27, RV 7) — TOPIC 1 COMPLETE. Paper 3 ms need per-subpart [n marks]: use scripts/resplit.py (place marks after any METHOD 2 block)
+- [x] extract_pp: framed graphs/diagrams no longer dropped as blank answer boxes (36 questions recovered; rebuilt 3.5)
