@@ -10,3 +10,4 @@ Status:
 - [x] classification: all 937 PP (693 unique) + 805 RV (741 unique, 64 DUP)
 - [x] 3.6 (PP 11, RV 30)
 - [x] 3.7 (PP 22, RV 22)
+- [x] 3.1 (PP 35, RV 21)
