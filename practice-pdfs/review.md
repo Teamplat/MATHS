@@ -31,11 +31,11 @@ Places where the source was unclear, inconsistent or had to be interpreted. The 
 - **RV S&P 46**: σ read as 15. **RV S&P 49**: P(A∩B) read as 0.27. **RV S&P 43**: k interpreted as the gross payout.
 - **RV N&A 87**: w₂ read as 3 + √3 i. **RV N&A 166**: lower limit read as n ≥ 3.
 - **RV N&A 129(c)(ii)**: 7 or 8 deposits depending on reading; both discussed.
-- **RV N&A 183**: header says 23 marks but the printed maximum and the part marks total 21; 21 used.
-- **RV calculus 173(d)**: the integral of tan 2x from 0 to π/3 crosses the asymptote at x = π/4 (improper); the intended answer ½ ln 2 is given.
+- **RV N&A 183**: header says 23 marks but the printed maximum and the part marks total 21; 21 used. Answers (m = ±3/2) confirmed against the RV markscheme you supplied.
+- **RV calculus 173(d)**: the integral of tan 2x from 0 to π/3 crosses the asymptote at x = π/4 (improper); the intended answer ½ ln 2 is given, matching the RV markscheme you supplied (which does the same).
 - **May 2026 HL P2 TZ1 Q10(d)**: the boat-year model can be read as 2031 or 2032.
 - **May 2025 HL P2 TZ1 Q11(e)**: rounding of a and b affects later answers; noted.
-- **May 2025 HL P2 TZ2 Q12(f)**: the region is taken as bounded by the left half of the ellipse.
+- **May 2025 HL P2 TZ2 Q12(f)**: the region is taken as bounded by the left half of the ellipse; confirmed by the official IB markscheme you supplied (y_B = −4, V = 29.7).
 
 ## Classification
 
