@@ -57,3 +57,4 @@ Status:
 - [x] 5.7 Kinematics differentiation (RV 4)
 - [x] 5.8 Integration basics
 - [x] 5.9 Volumes of revolution
+- [x] 5.10 Integration techniques (PP 11, RV 21)
