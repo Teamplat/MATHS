@@ -62,3 +62,4 @@ Status:
 - [x] 5.12 Kinematics II (PP 32, RV 21)
 - [x] 5.13 Differential equations (PP 20, RV 18)
 - [x] 5.14 Maclaurin (PP 2, RV 6)
+- [x] T5 Mixed (PP 102, RV 41) — TOPIC 5 COMPLETE. review: RV N&A 183 header says 23 marks but printed max and part marks total 21 (used 21); RV calc 173(d) integrates tan2x across the asymptote at x=π/4 (improper, answer ½ln2 given as intended); M25 HL2 TZ2 12(f) region taken as left half of ellipse
