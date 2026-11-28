@@ -61,3 +61,4 @@ Status:
 - [x] 5.11 Trig integration (PP 3, RV 2)
 - [x] 5.12 Kinematics II (PP 32, RV 21)
 - [x] 5.13 Differential equations (PP 20, RV 18)
+- [x] 5.14 Maclaurin (PP 2, RV 6)
