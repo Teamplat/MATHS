@@ -23,7 +23,7 @@ def src(k):
 
 
 def rel(pdf):
-    return os.path.relpath(pdf, OUT)
+    return pdf.split('practice-pdfs/', 1)[1] if 'practice-pdfs/' in pdf else os.path.basename(pdf)
 
 
 rows = []

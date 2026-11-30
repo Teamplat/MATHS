@@ -63,105 +63,105 @@ Places where the source was unclear, inconsistent or had to be interpreted. The 
 
 | PDF | Questions | Marks | Pages | Official ms | Unofficial ms |
 |---|---:|---:|---:|---:|---:|
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.1 Sequences & Series - Past Papers.pdf | 43 | 360 | 89 | 2 | 41 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.1 Sequences & Series - RV.pdf | 48 | 333 | 98 | 0 | 48 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.10 Proof by Induction: Differentiation & Integration - RV.pdf | 2 | 17 | 5 | 0 | 2 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.11 Systems of Linear Equations - Past Papers.pdf | 3 | 18 | 7 | 0 | 3 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.11 Systems of Linear Equations - RV.pdf | 7 | 54 | 15 | 0 | 7 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.2 Financial and Growth Models - Past Papers.pdf | 16 | 149 | 35 | 2 | 14 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.2 Financial and Growth Models - RV.pdf | 16 | 119 | 33 | 0 | 16 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.3 Exponents & Logarithms - Past Papers.pdf | 21 | 127 | 43 | 0 | 21 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.3 Exponents & Logarithms - RV.pdf | 29 | 170 | 59 | 0 | 29 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.4 The Binomial Theorem - Past Papers.pdf | 28 | 173 | 57 | 4 | 24 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.4 The Binomial Theorem - RV.pdf | 19 | 111 | 39 | 0 | 19 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.5 Counting Principles - Past Papers.pdf | 15 | 88 | 31 | 0 | 15 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.5 Counting Principles - RV.pdf | 14 | 79 | 29 | 0 | 14 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.6 Complex Numbers: Algebraic Operations - Past Papers.pdf | 3 | 16 | 7 | 0 | 3 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.6 Complex Numbers: Algebraic Operations - RV.pdf | 4 | 26 | 9 | 0 | 4 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.7 Complex Numbers: Geometric Representations - Past Papers.pdf | 10 | 85 | 21 | 0 | 10 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.7 Complex Numbers: Geometric Representations - RV.pdf | 15 | 114 | 31 | 0 | 15 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.8 Proof by Deduction, Contradiction, and Counterexample - Past Papers.pdf | 12 | 60 | 25 | 0 | 12 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.8 Proof by Deduction, Contradiction, and Counterexample - RV.pdf | 6 | 28 | 13 | 0 | 6 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.9 Proof by Induction: Series, Divisibility, and Inequalities - Past Papers.pdf | 7 | 50 | 15 | 0 | 7 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/1.9 Proof by Induction: Series, Divisibility, and Inequalities - RV.pdf | 8 | 78 | 17 | 0 | 8 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/Topic 1 Number & Algebra (Mixed) - Past Papers.pdf | 27 | 513 | 66 | 0 | 27 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 1 Number & Algebra/Topic 1 Number & Algebra (Mixed) - RV.pdf | 7 | 114 | 15 | 0 | 7 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.1 Composite & Inverse Functions - Past Papers.pdf | 15 | 83 | 31 | 0 | 15 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.1 Composite & Inverse Functions - RV.pdf | 23 | 133 | 47 | 0 | 23 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.2 Linear and Quadratic Functions - Past Papers.pdf | 17 | 131 | 35 | 0 | 17 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.2 Linear and Quadratic Functions - RV.pdf | 23 | 143 | 47 | 0 | 23 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.3 Rational Functions - Past Papers.pdf | 6 | 31 | 13 | 0 | 6 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.3 Rational Functions - RV.pdf | 5 | 25 | 11 | 0 | 5 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.4 Exponential and Logarithmic Functions - Past Papers.pdf | 9 | 47 | 19 | 2 | 7 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.4 Exponential and Logarithmic Functions - RV.pdf | 9 | 66 | 19 | 0 | 9 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.5 Polynomials - Past Papers.pdf | 11 | 72 | 24 | 1 | 10 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.5 Polynomials - RV.pdf | 14 | 98 | 29 | 0 | 14 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.6 Modulus Equations and Functions - Past Papers.pdf | 2 | 15 | 6 | 1 | 1 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.6 Modulus Equations and Functions - RV.pdf | 3 | 18 | 7 | 0 | 3 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.7 Transformations - Past Papers.pdf | 5 | 24 | 12 | 0 | 5 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.7 Transformations - RV.pdf | 3 | 18 | 7 | 0 | 3 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.8 Function Sketching - Past Papers.pdf | 5 | 33 | 12 | 0 | 5 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/2.8 Function Sketching - RV.pdf | 4 | 24 | 9 | 0 | 4 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/Topic 2 Functions (Mixed) - Past Papers.pdf | 55 | 822 | 129 | 4 | 51 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 2 Functions/Topic 2 Functions (Mixed) - RV.pdf | 18 | 244 | 39 | 0 | 18 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.1 Triangle Geometry - Past Papers.pdf | 35 | 250 | 76 | 2 | 33 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.1 Triangle Geometry - RV.pdf | 21 | 166 | 43 | 0 | 21 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.2 Circle Geometry - Past Papers.pdf | 33 | 201 | 67 | 0 | 33 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.2 Circle Geometry - RV.pdf | 12 | 88 | 25 | 0 | 12 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.3 Mixed Geometry - Past Papers.pdf | 13 | 86 | 27 | 0 | 13 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.3 Mixed Geometry - RV.pdf | 15 | 123 | 31 | 0 | 15 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.4 Trigonometric Identities & Equations - Past Papers.pdf | 19 | 121 | 39 | 1 | 18 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.4 Trigonometric Identities & Equations - RV.pdf | 20 | 127 | 41 | 0 | 20 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.5 Trigonometric Functions & Graphs - Past Papers.pdf | 22 | 184 | 46 | 4 | 18 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.5 Trigonometric Functions & Graphs - RV.pdf | 17 | 138 | 35 | 0 | 17 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.6 Vectors, Points & Lines - Past Papers.pdf | 11 | 103 | 23 | 0 | 11 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.6 Vectors, Points & Lines - RV.pdf | 30 | 250 | 61 | 0 | 30 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.7 Vectors & Planes - Past Papers.pdf | 22 | 329 | 54 | 1 | 21 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/3.7 Vectors & Planes - RV.pdf | 22 | 227 | 47 | 0 | 22 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/Topic 3 Geometry & Trigonometry (Mixed) - Past Papers.pdf | 21 | 322 | 51 | 1 | 20 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 3 Geometry & Trigonometry/Topic 3 Geometry & Trigonometry (Mixed) - RV.pdf | 14 | 215 | 31 | 0 | 14 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.1 Descriptive Statistics - Past Papers.pdf | 27 | 204 | 60 | 0 | 27 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.1 Descriptive Statistics - RV.pdf | 13 | 82 | 28 | 0 | 13 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.2 Bivariate Statistics - Past Papers.pdf | 25 | 149 | 51 | 4 | 21 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.2 Bivariate Statistics - RV.pdf | 12 | 92 | 25 | 0 | 12 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.3 Probability - Past Papers.pdf | 34 | 228 | 70 | 0 | 34 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.3 Probability - RV.pdf | 26 | 202 | 53 | 0 | 26 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.4 Discrete Random Variables - Past Papers.pdf | 22 | 174 | 45 | 2 | 20 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.4 Discrete Random Variables - RV.pdf | 14 | 106 | 29 | 0 | 14 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.5 Continuous Random Variables - Past Papers.pdf | 14 | 122 | 30 | 0 | 14 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.5 Continuous Random Variables - RV.pdf | 5 | 51 | 11 | 0 | 5 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.6 The Binomial Distribution - Past Papers.pdf | 12 | 83 | 25 | 0 | 12 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.6 The Binomial Distribution - RV.pdf | 9 | 69 | 19 | 0 | 9 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.7 The Normal Distribution - Past Papers.pdf | 29 | 308 | 59 | 4 | 25 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/4.7 The Normal Distribution - RV.pdf | 16 | 115 | 33 | 0 | 16 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/Topic 4 Statistics & Probability (Mixed) - Past Papers.pdf | 29 | 449 | 73 | 1 | 28 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 4 Statistics & Probability/Topic 4 Statistics & Probability (Mixed) - RV.pdf | 20 | 297 | 44 | 0 | 20 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.1 Differentiation Fundamentals - Past Papers.pdf | 27 | 213 | 55 | 0 | 27 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.1 Differentiation Fundamentals - RV.pdf | 38 | 293 | 77 | 0 | 38 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.10 Integration by Parts and by Substitution - Past Papers.pdf | 11 | 71 | 23 | 0 | 11 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.10 Integration by Parts and by Substitution - RV.pdf | 21 | 134 | 43 | 0 | 21 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.11 Trigonometric Integration - Past Papers.pdf | 3 | 13 | 7 | 0 | 3 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.11 Trigonometric Integration - RV.pdf | 2 | 12 | 5 | 0 | 2 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.12 Kinematics II: Integration and Mixed - Past Papers.pdf | 32 | 264 | 65 | 2 | 30 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.12 Kinematics II: Integration and Mixed - RV.pdf | 21 | 212 | 43 | 0 | 21 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.13 Differential Equations - Past Papers.pdf | 20 | 289 | 42 | 0 | 20 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.13 Differential Equations - RV.pdf | 18 | 240 | 37 | 0 | 18 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.14 Maclaurin Series - Past Papers.pdf | 2 | 36 | 7 | 0 | 2 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.14 Maclaurin Series - RV.pdf | 6 | 62 | 13 | 0 | 6 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.2 Trigonometric Differentiation - Past Papers.pdf | 4 | 25 | 9 | 0 | 4 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.2 Trigonometric Differentiation - RV.pdf | 6 | 44 | 13 | 0 | 6 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.3 Optimization - Past Papers.pdf | 13 | 158 | 27 | 0 | 13 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.3 Optimization - RV.pdf | 5 | 53 | 11 | 0 | 5 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.4 L'Hopital's Rule - Past Papers.pdf | 6 | 41 | 13 | 0 | 6 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.4 L'Hopital's Rule - RV.pdf | 5 | 33 | 11 | 0 | 5 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.5 Implicit Differentiation - Past Papers.pdf | 3 | 34 | 7 | 0 | 3 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.5 Implicit Differentiation - RV.pdf | 9 | 101 | 19 | 0 | 9 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.6 Related Rates of Change - Past Papers.pdf | 7 | 42 | 15 | 1 | 6 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.6 Related Rates of Change - RV.pdf | 4 | 25 | 9 | 0 | 4 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.7 Kinematics I: Differentiation - RV.pdf | 4 | 34 | 9 | 0 | 4 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.8 Integration Fundamentals and Areas - Past Papers.pdf | 17 | 94 | 35 | 1 | 16 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.8 Integration Fundamentals and Areas - RV.pdf | 14 | 83 | 29 | 0 | 14 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.9 Volumes of Revolution - Past Papers.pdf | 12 | 71 | 27 | 1 | 11 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/5.9 Volumes of Revolution - RV.pdf | 4 | 22 | 9 | 0 | 4 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/Topic 5 Calculus (Mixed) - Past Papers.pdf | 102 | 1679 | 253 | 6 | 96 |
-| ../../../../tmp/claude-0/-home-user-MATHS/c74cec73-a361-5bf9-b107-03993ef57cb9/scratchpad/practice-pdfs/Topic 5 Calculus/Topic 5 Calculus (Mixed) - RV.pdf | 41 | 607 | 87 | 0 | 41 |
+| Topic 1 Number & Algebra/1.1 Sequences & Series - Past Papers.pdf | 43 | 360 | 89 | 2 | 41 |
+| Topic 1 Number & Algebra/1.1 Sequences & Series - RV.pdf | 48 | 333 | 98 | 0 | 48 |
+| Topic 1 Number & Algebra/1.10 Proof by Induction: Differentiation & Integration - RV.pdf | 2 | 17 | 5 | 0 | 2 |
+| Topic 1 Number & Algebra/1.11 Systems of Linear Equations - Past Papers.pdf | 3 | 18 | 7 | 0 | 3 |
+| Topic 1 Number & Algebra/1.11 Systems of Linear Equations - RV.pdf | 7 | 54 | 15 | 0 | 7 |
+| Topic 1 Number & Algebra/1.2 Financial and Growth Models - Past Papers.pdf | 16 | 149 | 35 | 2 | 14 |
+| Topic 1 Number & Algebra/1.2 Financial and Growth Models - RV.pdf | 16 | 119 | 33 | 0 | 16 |
+| Topic 1 Number & Algebra/1.3 Exponents & Logarithms - Past Papers.pdf | 21 | 127 | 43 | 0 | 21 |
+| Topic 1 Number & Algebra/1.3 Exponents & Logarithms - RV.pdf | 29 | 170 | 59 | 0 | 29 |
+| Topic 1 Number & Algebra/1.4 The Binomial Theorem - Past Papers.pdf | 28 | 173 | 57 | 4 | 24 |
+| Topic 1 Number & Algebra/1.4 The Binomial Theorem - RV.pdf | 19 | 111 | 39 | 0 | 19 |
+| Topic 1 Number & Algebra/1.5 Counting Principles - Past Papers.pdf | 15 | 88 | 31 | 0 | 15 |
+| Topic 1 Number & Algebra/1.5 Counting Principles - RV.pdf | 14 | 79 | 29 | 0 | 14 |
+| Topic 1 Number & Algebra/1.6 Complex Numbers: Algebraic Operations - Past Papers.pdf | 3 | 16 | 7 | 0 | 3 |
+| Topic 1 Number & Algebra/1.6 Complex Numbers: Algebraic Operations - RV.pdf | 4 | 26 | 9 | 0 | 4 |
+| Topic 1 Number & Algebra/1.7 Complex Numbers: Geometric Representations - Past Papers.pdf | 10 | 85 | 21 | 0 | 10 |
+| Topic 1 Number & Algebra/1.7 Complex Numbers: Geometric Representations - RV.pdf | 15 | 114 | 31 | 0 | 15 |
+| Topic 1 Number & Algebra/1.8 Proof by Deduction, Contradiction, and Counterexample - Past Papers.pdf | 12 | 60 | 25 | 0 | 12 |
+| Topic 1 Number & Algebra/1.8 Proof by Deduction, Contradiction, and Counterexample - RV.pdf | 6 | 28 | 13 | 0 | 6 |
+| Topic 1 Number & Algebra/1.9 Proof by Induction: Series, Divisibility, and Inequalities - Past Papers.pdf | 7 | 50 | 15 | 0 | 7 |
+| Topic 1 Number & Algebra/1.9 Proof by Induction: Series, Divisibility, and Inequalities - RV.pdf | 8 | 78 | 17 | 0 | 8 |
+| Topic 1 Number & Algebra/Topic 1 Number & Algebra (Mixed) - Past Papers.pdf | 27 | 513 | 66 | 0 | 27 |
+| Topic 1 Number & Algebra/Topic 1 Number & Algebra (Mixed) - RV.pdf | 7 | 114 | 15 | 0 | 7 |
+| Topic 2 Functions/2.1 Composite & Inverse Functions - Past Papers.pdf | 15 | 83 | 31 | 0 | 15 |
+| Topic 2 Functions/2.1 Composite & Inverse Functions - RV.pdf | 23 | 133 | 47 | 0 | 23 |
+| Topic 2 Functions/2.2 Linear and Quadratic Functions - Past Papers.pdf | 17 | 131 | 35 | 0 | 17 |
+| Topic 2 Functions/2.2 Linear and Quadratic Functions - RV.pdf | 23 | 143 | 47 | 0 | 23 |
+| Topic 2 Functions/2.3 Rational Functions - Past Papers.pdf | 6 | 31 | 13 | 0 | 6 |
+| Topic 2 Functions/2.3 Rational Functions - RV.pdf | 5 | 25 | 11 | 0 | 5 |
+| Topic 2 Functions/2.4 Exponential and Logarithmic Functions - Past Papers.pdf | 9 | 47 | 19 | 2 | 7 |
+| Topic 2 Functions/2.4 Exponential and Logarithmic Functions - RV.pdf | 9 | 66 | 19 | 0 | 9 |
+| Topic 2 Functions/2.5 Polynomials - Past Papers.pdf | 11 | 72 | 24 | 1 | 10 |
+| Topic 2 Functions/2.5 Polynomials - RV.pdf | 14 | 98 | 29 | 0 | 14 |
+| Topic 2 Functions/2.6 Modulus Equations and Functions - Past Papers.pdf | 2 | 15 | 6 | 1 | 1 |
+| Topic 2 Functions/2.6 Modulus Equations and Functions - RV.pdf | 3 | 18 | 7 | 0 | 3 |
+| Topic 2 Functions/2.7 Transformations - Past Papers.pdf | 5 | 24 | 12 | 0 | 5 |
+| Topic 2 Functions/2.7 Transformations - RV.pdf | 3 | 18 | 7 | 0 | 3 |
+| Topic 2 Functions/2.8 Function Sketching - Past Papers.pdf | 5 | 33 | 12 | 0 | 5 |
+| Topic 2 Functions/2.8 Function Sketching - RV.pdf | 4 | 24 | 9 | 0 | 4 |
+| Topic 2 Functions/Topic 2 Functions (Mixed) - Past Papers.pdf | 55 | 822 | 129 | 4 | 51 |
+| Topic 2 Functions/Topic 2 Functions (Mixed) - RV.pdf | 18 | 244 | 39 | 0 | 18 |
+| Topic 3 Geometry & Trigonometry/3.1 Triangle Geometry - Past Papers.pdf | 35 | 250 | 76 | 2 | 33 |
+| Topic 3 Geometry & Trigonometry/3.1 Triangle Geometry - RV.pdf | 21 | 166 | 43 | 0 | 21 |
+| Topic 3 Geometry & Trigonometry/3.2 Circle Geometry - Past Papers.pdf | 33 | 201 | 67 | 0 | 33 |
+| Topic 3 Geometry & Trigonometry/3.2 Circle Geometry - RV.pdf | 12 | 88 | 25 | 0 | 12 |
+| Topic 3 Geometry & Trigonometry/3.3 Mixed Geometry - Past Papers.pdf | 13 | 86 | 27 | 0 | 13 |
+| Topic 3 Geometry & Trigonometry/3.3 Mixed Geometry - RV.pdf | 15 | 123 | 31 | 0 | 15 |
+| Topic 3 Geometry & Trigonometry/3.4 Trigonometric Identities & Equations - Past Papers.pdf | 19 | 121 | 39 | 1 | 18 |
+| Topic 3 Geometry & Trigonometry/3.4 Trigonometric Identities & Equations - RV.pdf | 20 | 127 | 41 | 0 | 20 |
+| Topic 3 Geometry & Trigonometry/3.5 Trigonometric Functions & Graphs - Past Papers.pdf | 22 | 184 | 46 | 4 | 18 |
+| Topic 3 Geometry & Trigonometry/3.5 Trigonometric Functions & Graphs - RV.pdf | 17 | 138 | 35 | 0 | 17 |
+| Topic 3 Geometry & Trigonometry/3.6 Vectors, Points & Lines - Past Papers.pdf | 11 | 103 | 23 | 0 | 11 |
+| Topic 3 Geometry & Trigonometry/3.6 Vectors, Points & Lines - RV.pdf | 30 | 250 | 61 | 0 | 30 |
+| Topic 3 Geometry & Trigonometry/3.7 Vectors & Planes - Past Papers.pdf | 22 | 329 | 54 | 1 | 21 |
+| Topic 3 Geometry & Trigonometry/3.7 Vectors & Planes - RV.pdf | 22 | 227 | 47 | 0 | 22 |
+| Topic 3 Geometry & Trigonometry/Topic 3 Geometry & Trigonometry (Mixed) - Past Papers.pdf | 21 | 322 | 51 | 1 | 20 |
+| Topic 3 Geometry & Trigonometry/Topic 3 Geometry & Trigonometry (Mixed) - RV.pdf | 14 | 215 | 31 | 0 | 14 |
+| Topic 4 Statistics & Probability/4.1 Descriptive Statistics - Past Papers.pdf | 27 | 204 | 60 | 0 | 27 |
+| Topic 4 Statistics & Probability/4.1 Descriptive Statistics - RV.pdf | 13 | 82 | 28 | 0 | 13 |
+| Topic 4 Statistics & Probability/4.2 Bivariate Statistics - Past Papers.pdf | 25 | 149 | 51 | 4 | 21 |
+| Topic 4 Statistics & Probability/4.2 Bivariate Statistics - RV.pdf | 12 | 92 | 25 | 0 | 12 |
+| Topic 4 Statistics & Probability/4.3 Probability - Past Papers.pdf | 34 | 228 | 70 | 0 | 34 |
+| Topic 4 Statistics & Probability/4.3 Probability - RV.pdf | 26 | 202 | 53 | 0 | 26 |
+| Topic 4 Statistics & Probability/4.4 Discrete Random Variables - Past Papers.pdf | 22 | 174 | 45 | 2 | 20 |
+| Topic 4 Statistics & Probability/4.4 Discrete Random Variables - RV.pdf | 14 | 106 | 29 | 0 | 14 |
+| Topic 4 Statistics & Probability/4.5 Continuous Random Variables - Past Papers.pdf | 14 | 122 | 30 | 0 | 14 |
+| Topic 4 Statistics & Probability/4.5 Continuous Random Variables - RV.pdf | 5 | 51 | 11 | 0 | 5 |
+| Topic 4 Statistics & Probability/4.6 The Binomial Distribution - Past Papers.pdf | 12 | 83 | 25 | 0 | 12 |
+| Topic 4 Statistics & Probability/4.6 The Binomial Distribution - RV.pdf | 9 | 69 | 19 | 0 | 9 |
+| Topic 4 Statistics & Probability/4.7 The Normal Distribution - Past Papers.pdf | 29 | 308 | 59 | 4 | 25 |
+| Topic 4 Statistics & Probability/4.7 The Normal Distribution - RV.pdf | 16 | 115 | 33 | 0 | 16 |
+| Topic 4 Statistics & Probability/Topic 4 Statistics & Probability (Mixed) - Past Papers.pdf | 29 | 449 | 73 | 1 | 28 |
+| Topic 4 Statistics & Probability/Topic 4 Statistics & Probability (Mixed) - RV.pdf | 20 | 297 | 44 | 0 | 20 |
+| Topic 5 Calculus/5.1 Differentiation Fundamentals - Past Papers.pdf | 27 | 213 | 55 | 0 | 27 |
+| Topic 5 Calculus/5.1 Differentiation Fundamentals - RV.pdf | 38 | 293 | 77 | 0 | 38 |
+| Topic 5 Calculus/5.10 Integration by Parts and by Substitution - Past Papers.pdf | 11 | 71 | 23 | 0 | 11 |
+| Topic 5 Calculus/5.10 Integration by Parts and by Substitution - RV.pdf | 21 | 134 | 43 | 0 | 21 |
+| Topic 5 Calculus/5.11 Trigonometric Integration - Past Papers.pdf | 3 | 13 | 7 | 0 | 3 |
+| Topic 5 Calculus/5.11 Trigonometric Integration - RV.pdf | 2 | 12 | 5 | 0 | 2 |
+| Topic 5 Calculus/5.12 Kinematics II: Integration and Mixed - Past Papers.pdf | 32 | 264 | 65 | 2 | 30 |
+| Topic 5 Calculus/5.12 Kinematics II: Integration and Mixed - RV.pdf | 21 | 212 | 43 | 0 | 21 |
+| Topic 5 Calculus/5.13 Differential Equations - Past Papers.pdf | 20 | 289 | 42 | 0 | 20 |
+| Topic 5 Calculus/5.13 Differential Equations - RV.pdf | 18 | 240 | 37 | 0 | 18 |
+| Topic 5 Calculus/5.14 Maclaurin Series - Past Papers.pdf | 2 | 36 | 7 | 0 | 2 |
+| Topic 5 Calculus/5.14 Maclaurin Series - RV.pdf | 6 | 62 | 13 | 0 | 6 |
+| Topic 5 Calculus/5.2 Trigonometric Differentiation - Past Papers.pdf | 4 | 25 | 9 | 0 | 4 |
+| Topic 5 Calculus/5.2 Trigonometric Differentiation - RV.pdf | 6 | 44 | 13 | 0 | 6 |
+| Topic 5 Calculus/5.3 Optimization - Past Papers.pdf | 13 | 158 | 27 | 0 | 13 |
+| Topic 5 Calculus/5.3 Optimization - RV.pdf | 5 | 53 | 11 | 0 | 5 |
+| Topic 5 Calculus/5.4 L'Hopital's Rule - Past Papers.pdf | 6 | 41 | 13 | 0 | 6 |
+| Topic 5 Calculus/5.4 L'Hopital's Rule - RV.pdf | 5 | 33 | 11 | 0 | 5 |
+| Topic 5 Calculus/5.5 Implicit Differentiation - Past Papers.pdf | 3 | 34 | 7 | 0 | 3 |
+| Topic 5 Calculus/5.5 Implicit Differentiation - RV.pdf | 9 | 101 | 19 | 0 | 9 |
+| Topic 5 Calculus/5.6 Related Rates of Change - Past Papers.pdf | 7 | 42 | 15 | 1 | 6 |
+| Topic 5 Calculus/5.6 Related Rates of Change - RV.pdf | 4 | 25 | 9 | 0 | 4 |
+| Topic 5 Calculus/5.7 Kinematics I: Differentiation - RV.pdf | 4 | 34 | 9 | 0 | 4 |
+| Topic 5 Calculus/5.8 Integration Fundamentals and Areas - Past Papers.pdf | 17 | 94 | 35 | 1 | 16 |
+| Topic 5 Calculus/5.8 Integration Fundamentals and Areas - RV.pdf | 14 | 83 | 29 | 0 | 14 |
+| Topic 5 Calculus/5.9 Volumes of Revolution - Past Papers.pdf | 12 | 71 | 27 | 1 | 11 |
+| Topic 5 Calculus/5.9 Volumes of Revolution - RV.pdf | 4 | 22 | 9 | 0 | 4 |
+| Topic 5 Calculus/Topic 5 Calculus (Mixed) - Past Papers.pdf | 102 | 1679 | 253 | 6 | 96 |
+| Topic 5 Calculus/Topic 5 Calculus (Mixed) - RV.pdf | 41 | 607 | 87 | 0 | 41 |
