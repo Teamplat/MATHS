@@ -172,12 +172,11 @@ VIDEO = Video(
 
         # ---------------------------------------------------------------- Q5
         Question(num=5, kind="Moving objects: paths, collision, closest approach", calc=True,
-            q_lines=["Two drones move, with positions in km and time $t$ in minutes.",
-                     "Drone A: $\\mathbf{r}_A=(2,1,3)+t(3,-2,1)$. Drone B: $\\mathbf{r}_B=(14,-9,8)+t(-2,2,-1)$.",
+            q_lines=["Drones A and B (km, $t$ minutes): $\\mathbf{r}_A=(2,1,3)+t(3,-2,1)$.  $\\mathbf{r}_B=(14,-9,8)+t(-2,2,-1)$.",
                      ("a", "Find the speed of each drone.", 2),
-                     ("b", "Show that the two paths cross, and find the point.", 4),
-                     ("c", "Hence show that the drones do not collide.", 2),
-                     ("d", "Find the least distance between the drones.", 4)],
+                     ("b", "Show the paths cross, and find the point.", 4),
+                     ("c", "Hence show the drones do not collide.", 2),
+                     ("d", "Find the least distance between them.", 4)],
             say_q="Two drones move, with positions in kilometres and time t in minutes. "
                   "Drone A is at 2, 1, 3, plus t times 3, minus 2, 1. Drone B is at 14, minus 9, 8, plus t times minus 2, 2, minus 1. "
                   "Part a. Find the speed of each drone. "
@@ -209,10 +208,10 @@ VIDEO = Video(
         # ---------------------------------------------------------------- Q6
         Question(num=6, kind="Triangle in 3D: angle, area, shortest distance", calc=True,
             q_lines=["The points $A(2,1,-1)$, $B(5,5,-1)$ and $C(6,1,2)$.",
-                     ("a", "Find $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$, and the angle $B\\hat{A}C$.", 4),
+                     ("a", "Find $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ and angle $B\\hat{A}C$.", 4),
                      ("b", "Find the area of triangle $ABC$.", 2),
-                     ("c", "Find a vector equation of the line $BC$.", 2),
-                     ("d", "The point $D$ lies on $BC$ and $AD$ is perpendicular to $BC$. Find $D$ and the shortest distance from $A$ to $BC$.", 5),
+                     ("c", "Find a vector equation of line $BC$.", 2),
+                     ("d", "$D$ is on $BC$ with $AD\\perp BC$. Find $D$ and the distance $AD$.", 5),
                      ("e", "Find the reflection of $A$ in the line $BC$.", 2)],
             say_q="The points are A, 2, 1, minus 1. B, 5, 5, minus 1. And C, 6, 1, 2. "
                   "Part a. Find vector A B and vector A C, and the angle B A C. "

@@ -95,9 +95,8 @@ VIDEO = Video(
                 Ans("a", ["\\sigma=12"], "So sigma is 12."),
                 Step(["58=70-12", "P(X<58)=P(X>82)=0.16"], "Part b. 58 is one standard deviation below the mean. By symmetry its left tail is also 0.16.", clear=True, focus="b"),
                 Step(["P(58<X<82)=1-0.16-0.16", "=0.68"], "Take both tails from 1."),
-                Why("This is the 68 percent rule. Drawing the sketch makes it obvious.", "That is the 68 percent rule from earlier.", kind="tip"),
                 Ans("b", ["0.68"], "The answer is 0.68."),
-                Step(["P(X>70\\mid X>58)=\\frac{P(X>70\\ \\mathrm{and}\\ X>58)}{P(X>58)}"], "Part c. Conditional probability. Divide the overlap by the given event.", clear=True, focus="c"),
+                Step(["P(X>70\\mid X>58)", "=\\frac{P(X>70\\ \\mathrm{and}\\ X>58)}{P(X>58)}"], "Part c. Conditional probability. Divide the overlap by the given event.", clear=True, focus="c"),
                 Step(["=\\frac{P(X>70)}{P(X>58)}=\\frac{0.5}{0.84}"], "Being above 70 already means being above 58, so the overlap is just X above 70. That is 0.5, and X above 58 is 0.84."),
                 Why("Do not use the 0.68 here. The given event is $X>58$, so the bottom is $0.84$.", "The bottom is 0.84, not 0.68. Read what is given.", kind="trap"),
                 Ans("c", ["\\frac{0.5}{0.84}=\\frac{25}{42}"], "That is 25 over 42."),
@@ -126,7 +125,6 @@ VIDEO = Video(
                     "On the calculator, open the simultaneous equation solver. Enter 1, minus 1.999, 47, then 1, 0.999, 51.5.", kind="gdc"),
                 Ans("a", ["\\mu=50.0,\\quad \\sigma=1.50"], "The mean is 50 and the standard deviation is 1.5."),
                 Step(["L\\sim N(50,\\ 1.5^2)", "P(L>49)=0.748"], "Part b. Now we know both, so use normal CDF with lower 49, upper a big number, mean 50, standard deviation 1.5.", clear=True, focus="b"),
-                Why("Use the stored values, not rounded ones, if your calculator keeps them.", "If you can, use the unrounded values from part a.", kind="tip"),
                 Ans("b", ["P(L>49)=0.748"], "The probability is 0.748."),
             ],
             rule="Unknown mean and spread: standardise twice, left areas only, then solve the pair together.",
@@ -148,7 +146,6 @@ VIDEO = Video(
                 Step(["p=P(X<496)=0.0912"], "Part a. Normal CDF, lower minus 1000, upper 496, mean 500, standard deviation 3.", focus="a"),
                 Ans("a", ["p=0.0912"], "The probability is 0.0912."),
                 Step(["Y\\sim B(12,\\ 0.0912)"], "Part b. Counting underweight bags out of 12 is binomial. Say it, because it earns a method mark.", clear=True, focus="b"),
-                Why("Keep the full value of $p$ in the calculator. Do not type the rounded $0.0912$.", "Keep the full value of p in the calculator, and do not type the rounded one.", kind="tip"),
                 Step(["P(Y\\geq 2)=1-P(Y\\leq 1)"], "At least 2 is 1 minus the probability of at most 1."),
                 Why("Binomial CDF: trials $12$, probability $p$, lower $0$, upper $1$. Then take it from $1$.", "Binomial C D F, with 12 trials, probability p, lower 0, upper 1. Then take the answer from 1.", kind="gdc"),
                 Why("At least 2 is NOT 1 minus P(Y at most 2). That removes one value too many.", "Trap. At least 2 means take away 0 and 1 only.", kind="trap"),
@@ -163,12 +160,11 @@ VIDEO = Video(
 
         # ---------------------------------------------------------------- Q5
         Question(num=5, kind="Two sources, then work backwards", calc=True,
-            q_lines=["Machine A makes $60\\%$ of tins of beans, and machine B makes the rest. A tin is underweight if its mass is under $392$ g. "
-                     "Mass from A: $N(400,\\ 5^2)$. Mass from B: $N(398,\\ 4^2)$.",
-                     ("a", "Find the probability that a tin from A is underweight.", 2),
-                     ("b", "Find the probability that a random tin is underweight.", 3),
-                     ("c", "Given a tin is underweight, find the probability it came from A.", 3),
-                     ("d", "A is adjusted to a new standard deviation $\\sigma$, so $5\\%$ of all tins are underweight. Find $\\sigma$.", 4)],
+            q_lines=["A makes $60\\%$ of tins, B the rest. Underweight means under $392$ g. Mass: A is $N(400,\\ 5^2)$, B is $N(398,\\ 4^2)$.",
+                     ("a", "Find P(underweight) for a tin from A.", 2),
+                     ("b", "Find P(underweight) for a random tin.", 3),
+                     ("c", "Given underweight, find P(it came from A).", 3),
+                     ("d", "A's new standard deviation $\\sigma$ makes $5\\%$ of all tins underweight. Find $\\sigma$.", 4)],
             say_q="Machine A makes 60 percent of tins of beans, and machine B makes the rest. A tin is underweight if its mass is under 392 grams. "
                   "The mass of a tin from A is normal, mean 400, standard deviation 5. From B it is normal, mean 398, standard deviation 4. "
                   "Part a. Find the probability that a tin from A is underweight. Part b. Find the probability that a random tin is underweight. "
@@ -181,12 +177,11 @@ VIDEO = Video(
                 Ans("a", ["P(U\\mid A)=0.0548"], "The probability is 0.0548."),
                 Step(["P(U\\mid B)=0.0668"], "Part b. Same again for machine B, with mean 398 and standard deviation 4.", clear=True, focus="b"),
                 Step(["P(U)=[[c|0.6]](0.0548)+[[p|0.4]](0.0668)", "=0.0596"], "A tin can be underweight from A or from B. Multiply along each branch and add."),
-                Why("Branches add. The weights are $0.6$ and $0.4$, not the probabilities of A and B alone.", "Add the two branches, using the 60 and 40 percent weights.", kind="tip"),
                 Ans("b", ["P(U)=0.0596"], "The probability is 0.0596."),
                 Step(["P(A\\mid U)=\\frac{P(A\\cap U)}{P(U)}", "=\\frac{0.6(0.0548)}{0.0596}"], "Part c. Given underweight, so divide the A branch by the total from part b.", clear=True, focus="c"),
                 Ans("c", ["P(A\\mid U)=0.552"], "The answer is 0.552."),
                 Step(["0.6\\,p_A+0.4(0.0668)=0.05", "p_A=0.0388"], "Part d. The new probability from A is unknown. Set the total equal to 0.05 and solve for it.", clear=True, focus="d"),
-                Step(["\\frac{392-400}{\\sigma}=\\mathrm{invNorm}(0.0388)=-1.766"], "Now standardise. Inverse normal of 0.0388 on the standard normal."),
+                Step(["\\frac{392-400}{\\sigma}=\\mathrm{invNorm}(0.0388)", "=-1.766"], "Now standardise. Inverse normal of 0.0388 on the standard normal."),
                 Why("The z value is negative because $392$ is below the mean $400$. Check the sign.", "The z value is negative, since 392 is below the mean. Check the sign.", kind="trap"),
                 Ans("d", ["\\sigma=\\frac{8}{1.766}=4.53"], "So sigma is 4.53."),
             ],
@@ -195,12 +190,12 @@ VIDEO = Video(
 
         # ---------------------------------------------------------------- Q6
         Question(num=6, kind="Section B: journey times", calc=True,
-            q_lines=["The time $T$ minutes of a train journey is normally distributed with mean $45$ and standard deviation $6$. A journey is late if $T>50$.",
+            q_lines=["A train journey time $T$ minutes is normal with mean $45$ and standard deviation $6$. A journey is late if $T>50$.",
                      ("a", "Find the probability that a journey is late.", 2),
-                     ("b", "The middle $90\\%$ of journey times lie between $45-k$ and $45+k$. Find $k$.", 3),
+                     ("b", "The middle $90\\%$ of times lie between $45\\pm k$. Find $k$.", 3),
                      ("c", "In $20$ journeys, find the probability that at least $3$ are late.", 3),
-                     ("d", "Given at least one of the $20$ is late, find the probability that exactly $3$ are late.", 4),
-                     ("e", "After an upgrade, $T\\sim N(\\mu,\\ 6^2)$ and only $5\\%$ of journeys are late. Find $\\mu$.", 3)],
+                     ("d", "Given at least one is late, find the probability exactly $3$ are late.", 4),
+                     ("e", "After an upgrade, $T\\sim N(\\mu,\\ 6^2)$ and $5\\%$ of journeys are late. Find $\\mu$.", 3)],
             say_q="The time T minutes of a train journey is normally distributed with mean 45 and standard deviation 6. A journey is late if T is more than 50. "
                   "Part a. Find the probability that a journey is late. "
                   "Part b. The middle 90 percent of journey times lie between 45 minus k and 45 plus k. Find k. "
@@ -224,8 +219,7 @@ VIDEO = Video(
                 Step(["=\\frac{0.2023}{1-0.0109}"], "Binomial PDF for the top. For the bottom, 1 minus the chance of none."),
                 Ans("d", ["=0.205"], "The answer is 0.205."),
                 Step(["P(T>50)=0.05", "P(T<50)=0.95"], "Part e. The right tail is 0.05, so the left area is 0.95. The mean is the unknown now.", clear=True, focus="e"),
-                Step(["\\frac{50-\\mu}{6}=\\mathrm{invNorm}(0.95)=1.645"], "Standardise with the new mean, and use inverse normal on the standard normal."),
-                Step(["\\mu=50-6(1.645)"], "Solve for mu."),
+                Step(["\\frac{50-\\mu}{6}=\\mathrm{invNorm}(0.95)=1.645", "\\mu=50-6(1.645)"], "Standardise with the new mean, use inverse normal on the standard normal, and solve for mu."),
                 Ans("e", ["\\mu=40.1"], "The new mean is 40.1 minutes."),
             ],
             rule="Long question: one step at a time. Normal first, binomial for counts, inverse normal to work back, and keep full values.",
