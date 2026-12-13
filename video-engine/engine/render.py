@@ -632,13 +632,15 @@ class Segment:
             if clear or not self.fits(st):
                 S["steps"] = []
                 S["col_y"] = self.work_top()
+                if clear:
+                    S["why"] = None
                 if S.get("why") and S["why"].get("arrow"):
                     S["why"]["arrow"] = None
             else:
                 for s in S["steps"]:
                     s["fx"] = [(k, i) for (k, i) in s["fx"] if k != "hl"]
             cleared = self.compose()
-            rect = (0, self.work_top() - 4, RX - 8, H)
+            rect = (0, self.work_top() - 4, (W if clear else RX - 8), H)
             anims.append(Anim(0, 0.25, lambda fr, p, t, a=pre, c=cleared, r=rect: lerp_rect(fr, a, c, ease_out(p), r)))
             t_start = 0.12
             base_for = cleared
@@ -808,10 +810,9 @@ class Segment:
         S = self.S
         S["steps"] = []
         S["col_y"] = self.work_top()
-        if S.get("why") and S["why"].get("arrow"):
-            S["why"]["arrow"] = None
+        S["why"] = None
         cleared = self.compose()
-        rect = (0, self.work_top() - 4, RX - 8, H)
+        rect = (0, self.work_top() - 4, W, H)
         anims.append(Anim(0, 0.3, lambda fr, p, t, a=base0, c=cleared, r=rect: lerp_rect(fr, a, c, ease_out(p), r)))
 
     def p_note(self, b, base0, anims, vs, vd):

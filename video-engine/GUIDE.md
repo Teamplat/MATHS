@@ -24,13 +24,13 @@ Do NOT run git commands, do NOT push, do NOT create PRs. Work only in /home/user
     python3 tools/scan.py 2.5 --ms        # question table + calc/marks stats + mixed questions + ALL markscheme text (solution paths)
     python3 tools/scan.py 2.5 --img 3     # render past-paper question #3 to /tmp/scan/*.png, then view it with the Read tool
 Question statements are images in the PDFs; the .ms text shows the solution path, which tells you the question type.
-View roughly 6 to 12 question images (the most frequent types, the longest Section B ones, and every "mixed" question
-for your subtopic that looks hard) to learn the real wording, twists and diagrams. Check the subject guide for
+COST RULE (user request): work mainly from the .ms markscheme text and scan.py table; view at most 2 question images, only when a diagram or wording is unclear. (Old guidance, now overridden: view roughly 6 to 12 question images (the most frequent types, the longest Section B ones, and every "mixed" question
+for your subtopic that looks hard) to learn the real wording, twists and diagrams.) Check the subject guide for
 included / not required / untested content. Then write down (for yourself, in work/<id>/notes.md): question types with
 frequency, paper (P1/P2/P3), marks, and the twists examiners use.
 
 ## 2. Choose and verify the questions
-- 6 to 8 questions, easiest first, last one or two Section B style. Mix calc / no calc like the real papers.
+- 5 to 6 questions (user request to keep cost down; the brief's 6 to 8 is relaxed to 5 to 6), easiest first, last one or two Section B style. Mix calc / no calc like the real papers.
 - Write ORIGINAL questions. Never copy a past paper question (change context, numbers and structure).
 - Clean numbers. Verify EVERY answer in specs/<id>_verify.py with sympy/numpy (asserts). Run it: python3 specs/<id>_verify.py
 - Each question has a title like "Factor and remainder theorem" (the TYPE), not a topic dump.
@@ -135,3 +135,6 @@ Also save the report to /home/user/vid/work/<id>/REPORT.md.
 
 ## Engine capacities (updated)
 - Plan / recap / stuck cards: up to 7 rows. Question card: about 6 to 7 lines. Why box: about 24 words. One column-vector line per step if the vectors have 3 rows.
+- A Why box stays until the next Why or until a Clear / clear=True step (which also removes it).
+- Write fractions in full: \\frac{1}{3}, not \\frac13.
+- Keep the work lean: do not re-read big files twice, keep the spec compact, aim for a video of 10 to 13 minutes.

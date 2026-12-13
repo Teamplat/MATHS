@@ -11,13 +11,12 @@ VIDEO = Video(
     hook=Hook("Exponents and Logarithms", "Exponent laws, log laws, change of base and exponential equations",
               "Exponents and logarithms. This is Paper 1 gold. Almost every paper has a no calculator question on log laws, "
               "and it also hides inside functions, sequences and modelling questions. The rules are few, and by the end they will feel easy."),
-    plan=Plan("What we'll cover", "Eight questions, in seven groups.", [
+    plan=Plan("What we'll cover", "Seven questions, in six groups.", [
         ("Laws of exponents", "First, the laws of exponents, with fractional and negative powers."),
         ("Logs in terms of p and q", "Second, writing logs in terms of letters, using change of base."),
         ("Exponential equations", "Third, exponential equations that hide a quadratic."),
         ("Log equations, show that and hence", "Fourth, log equations with different bases, in a show that and hence question."),
-        ("Simultaneous log equations", "Fifth, two log equations at once."),
-        ("Modelling with logs and exponentials", "Sixth, two calculator questions on modelling."),
+        ("Modelling with logs and exponentials", "Fifth, two calculator questions on modelling."),
         ("Sequences and sums of logs", "And last, a long Section B question on sequences of logs."),
     ]),
     core=[
@@ -41,13 +40,11 @@ VIDEO = Video(
         # ------------------------------------------------------------------ Q1
         Question(num=1, kind="Laws of exponents", calc=False,
             q_lines=[("a", "Evaluate $\\left(\\frac{27}{8}\\right)^{-\\frac{2}{3}}$.", 2),
-                     ("b", "Solve the equation $4^{x+1}=\\frac{8^{x-2}}{2}$.", 3),
-                     ("c", "Write $\\frac{(2x^3)^2\\times\\sqrt{x}}{x^{-\\frac{1}{2}}}$ in the form $kx^n$.", 2)],
+                     ("b", "Solve the equation $4^{x+1}=\\frac{8^{x-2}}{2}$.", 3)],
             say_q="Part a. Evaluate 27 over 8, all to the power minus 2 thirds. "
-                  "Part b. Solve the equation 4 to the power x plus 1, equals 8 to the power x minus 2, all over 2. "
-                  "Part c. Write 2 x cubed, all squared, times the square root of x, all over x to the power minus one half, in the form k x to the power n.",
+                  "Part b. Solve the equation 4 to the power x plus 1, equals 8 to the power x minus 2, all over 2.",
             plan="Negative power: flip. Fraction power: root and power. Equations: same base, then compare powers.",
-            say_plan="Three small tools. Flip for negative, root and power for fractions, and one base for equations.",
+            say_plan="Flip for negative, root and power for fractions, and one base for equations.",
             beats=[
                 Step(["\\left(\\frac{27}{8}\\right)^{-\\frac{2}{3}}=\\left(\\frac{8}{27}\\right)^{\\frac{2}{3}}"],
                      "Part a. The negative power means flip the fraction, and the power becomes positive.", focus="a"),
@@ -57,14 +54,8 @@ VIDEO = Video(
                 Ans("a", ["\\frac{4}{9}"], "So the answer is 4 over 9."),
                 Step(["4^{x+1}=(2^2)^{x+1}=2^{2x+2}", "\\frac{8^{x-2}}{2}=\\frac{2^{3x-6}}{2^1}=2^{3x-7}"],
                      "Part b. Write both sides as powers of 2. 4 is 2 squared, and 8 is 2 cubed. Dividing by 2 takes 1 off the power.", clear=True, focus="b"),
-                Why("A power of a power: multiply. A division: subtract the powers.", "Power of a power, multiply the exponents. Division, subtract them.", kind="tip"),
                 Step(["2^{2x+2}=2^{3x-7}", "2x+2=3x-7"], "Now the bases match, so the powers must match."),
                 Ans("b", ["x=9"], "So x is 9."),
-                Step(["(2x^3)^2=4x^6", "\\sqrt{x}=x^{\\frac{1}{2}}"], "Part c. Square the bracket, and the 2 squares as well. Write the root as a power.", clear=True, focus="c"),
-                Step(["\\frac{4x^6\\times x^{\\frac{1}{2}}}{x^{-\\frac{1}{2}}}=4x^{6+\\frac{1}{2}-(-\\frac{1}{2})}"],
-                     "Same base x, so the powers add on top, and subtract below."),
-                Why("Subtracting a negative is adding. $\\frac{1}{2}+\\frac{1}{2}$ makes a whole one.", "Subtracting minus one half is adding one half. Watch the sign.", kind="trap"),
-                Ans("c", ["4x^7"], "So the answer is 4 x to the power 7. k is 4, and n is 7."),
             ],
             rule="Same base first. Then multiply: add powers. Divide: subtract powers. Equal bases: equal powers.",
             say_rule="Pattern rule. Get the same base first. Then add powers to multiply, subtract to divide, and equal bases mean equal powers."),
@@ -88,7 +79,6 @@ VIDEO = Video(
                 Step(["=\\frac{1}{2}\\left(\\ln 5^2-\\ln 2\\right)", "=\\frac{1}{2}(2q-p)"], "Split the quotient into a difference. Then 25 is 5 squared."),
                 Ans("b", ["q-\\frac{p}{2}"], "So the answer is q minus p over 2."),
                 Step(["\\log_4 50=\\frac{\\ln 50}{\\ln 4}"], "Part c. We know ln of 2 and ln of 5, not log base 4. So change the base to ln.", clear=True, focus="c"),
-                Why("Pick the new base to match the letters you were given.", "Choose the new base to match the letters you are given.", kind="tip"),
                 Step(["\\ln 50=\\ln(2\\times 5^2)=p+2q", "\\ln 4=\\ln 2^2=2p"], "Top and bottom separately. 50 is 2 times 5 squared. And 4 is 2 squared."),
                 Ans("c", ["\\frac{p+2q}{2p}"], "So the answer is p plus 2 q, all over 2 p."),
             ],
@@ -130,7 +120,6 @@ VIDEO = Video(
             say_plan="Two different bases. Change the 4 to base 2, combine into one log, then undo the log.",
             beats=[
                 Step(["\\log_4 x=\\frac{\\log_2 x}{\\log_2 4}=\\frac{\\log_2 x}{2}"], "Part a. Change log base 4 into base 2. Log base 2 of 4 is 2.", focus="a"),
-                Why("Change to the base that is already in the question.", "Change to the base that is already there. That makes the logs combine.", kind="tip"),
                 Step(["\\frac{1}{2}\\log_2 x=\\log_2 x^{\\frac{1}{2}}=\\log_2\\sqrt{x}"], "The one half comes up into the power. That is a square root."),
                 Step(["\\log_2(x+3)-\\log_2\\sqrt{x}=2", "\\log_2\\frac{x+3}{\\sqrt{x}}=2"], "Put it back in. Now a difference becomes one log of a quotient."),
                 Step(["\\frac{x+3}{\\sqrt{x}}=2^2=4"], "Undo the log. Log base 2 equals 2 means the inside is 2 squared."),
@@ -145,36 +134,8 @@ VIDEO = Video(
             rule="Different bases: change to one base, combine into one log, undo it. Then check the domain.",
             say_rule="Pattern rule. Change to one base, combine into one log, then undo it. And check the domain at the end."),
 
-        # ------------------------------------------------------------------ Q5
-        Question(num=5, kind="Simultaneous log equations", calc=False,
-            q_lines=["Positive numbers $x$ and $y$ satisfy",
-                     "$\\log_2 x+\\log_4 y=5$   and   $\\log_8 y-\\log_8 x=\\frac{1}{3}$.",
-                     ("a", "Find the value of $x$ and the value of $y$.", 5),
-                     ("b", "Hence find the value of $\\log_x y$.", 2)],
-            say_q="Positive numbers x and y satisfy log to the base 2 of x, plus log to the base 4 of y, equals 5, "
-                  "and log to the base 8 of y, minus log to the base 8 of x, equals one third. "
-                  "Part a. Find the value of x and the value of y. Part b. Hence find the value of log to the base x of y.",
-            plan="Use the easy equation first: one base, so combine it to get y in terms of x. Then substitute.",
-            say_plan="Start with the equation that has one base. Combine it to get y in terms of x. Then substitute.",
-            beats=[
-                Step(["\\log_8 y-\\log_8 x=\\log_8\\frac{y}{x}=\\frac{1}{3}"], "Part a. The second equation has one base, so combine it into one log.", focus="a"),
-                Step(["\\frac{y}{x}=8^{\\frac{1}{3}}=2", "y=2x"], "Undo the log. 8 to the one third is the cube root of 8, which is 2."),
-                Step(["\\log_4 y=\\frac{\\log_2 y}{2}", "\\log_2 x+\\frac{1}{2}\\log_2 y=5"], "Now the first equation. Change log base 4 into base 2.", clear=True),
-                Step(["\\log_2 y=\\log_2(2x)=1+[[c|\\log_2 x]]", "[[c|\\log_2 x]]+\\frac{1}{2}\\left(1+[[c|\\log_2 x]]\\right)=5"], "Substitute y equals 2 x. Log of 2 x is 1 plus log of x."),
-                Why("Call $\\log_2 x$ by a letter, like $a$. It is just a linear equation.", "Call log base 2 of x by a letter, if it helps. This is only a linear equation.", kind="tip"),
-                Step(["\\frac{3}{2}\\log_2 x=\\frac{9}{2}", "\\log_2 x=3\\ \\Rightarrow\\ x=2^3=8"], "Collect. One and a half lots of log x equals four and a half. So log x is 3, and x is 8."),
-                Step(["y=2x=16"], "Then y is twice x."),
-                Why("Check: $\\log_2 8=3$ and $\\log_4 16=2$, which add to 5.", "Check in the first equation. 3 plus 2 is 5. Good.", kind="tip"),
-                Ans("a", ["x=8,\\quad y=16"], "So x is 8 and y is 16."),
-                Step(["\\log_x y=\\log_8 16=\\frac{\\log_2 16}{\\log_2 8}"], "Part b. Put in x equals 8 and y equals 16. Change to base 2.", clear=True, focus="b"),
-                Step(["=\\frac{4}{3}"], "Log base 2 of 16 is 4. Log base 2 of 8 is 3."),
-                Ans("b", ["\\frac{4}{3}"], "So the answer is 4 over 3."),
-            ],
-            rule="Combine the single-base equation first, to link x and y. Then substitute into the other one.",
-            say_rule="Pattern rule. Combine the single base equation first, to link x and y. Then substitute into the other."),
-
         # ------------------------------------------------------------------ Q6
-        Question(num=6, kind="Modelling with logs: earthquakes", calc=True,
+        Question(num=5, kind="Modelling with logs: earthquakes", calc=True,
             q_lines=["The energy $E$ joules released by an earthquake of magnitude $M$ satisfies $\\log_{10}E=4.8+1.5M$.",
                      ("a", "Find the energy released by an earthquake of magnitude $6.4$.", 2),
                      ("b", "An earthquake releases $3.2\\times10^{15}$ joules. Find its magnitude.", 2),
@@ -204,23 +165,21 @@ VIDEO = Video(
             say_rule="Pattern rule. If the unknown is inside the log, undo it with a power. For a ratio, subtract the logs."),
 
         # ------------------------------------------------------------------ Q7
-        Question(num=7, kind="Exponential growth model and ln graph", calc=True,
+        Question(num=6, kind="Exponential growth model and ln graph", calc=True,
             q_lines=["A culture of bacteria has $N=A\\times b^t$ bacteria after $t$ hours, where $A>0$ and $b>1$. After 2 hours there are 360, and after 5 hours there are 1215.",
                      ("a", "Find the value of $b$ and the value of $A$.", 5),
                      ("b", "Find when the culture reaches $10\\,000$ bacteria.", 3),
-                     ("c", "Show that $\\ln N$ against $t$ is a straight line. Find its gradient and intercept.", 4),
-                     ("d", "Show that the time to double is constant, and find it.", 3)],
+                     ("c", "Show that $\\ln N$ against $t$ is a straight line. Find its gradient and intercept.", 4)],
             say_q="A culture of bacteria has N equals eigh times b to the power t bacteria after t hours, where eigh is positive and b is greater than 1. "
                   "After 2 hours there are 360, and after 5 hours there are 1215. "
                   "Part a. Find the value of b and the value of eigh. Part b. Find when the culture reaches 10 thousand bacteria. "
-                  "Part c. Show that natural log of N against t is a straight line. Find its gradient and its intercept. "
-                  "Part d. Show that the time to double is constant, and find it.",
+                  "Part c. Show that natural log of N against t is a straight line. Find its gradient and its intercept.",
             plan="Two data points, two unknowns: divide the equations to kill A. Logs get t out of the power.",
             say_plan="Two points and two unknowns. Divide the equations, so that eigh disappears. And use logs to get t out of the power.",
             diagram=D7,
             beats=[
                 Diag("Here is the growth curve, with the two data points.", n=2, focus="a"),
-                Step(["A b^{[[c|2]]}=360", "A b^{[[y|5]]}=1215"], "Part a. Write one equation for each data point."),
+                Step(["A b^2=360", "A b^5=1215"], "Part a. Write one equation for each data point."),
                 Step(["\\frac{Ab^5}{Ab^2}=\\frac{1215}{360}", "b^3=\\frac{27}{8}"], "Divide the second by the first. The A cancels, and 1215 over 360 is 27 over 8.", clear=True),
                 Why("Divide, do not subtract. Dividing cancels $A$ and leaves one unknown.", "Divide the equations, do not subtract. Dividing cancels A.", kind="tip"),
                 Step(["b=\\sqrt[3]{\\frac{27}{8}}=\\frac{3}{2}"], "Take the cube root. b is 3 over 2."),
@@ -236,48 +195,37 @@ VIDEO = Video(
                 Step(["=\\ln A+\\ln b^t", "=[[c|\\ln b]]\\,t+[[y|\\ln A]]"], "A product becomes a sum, and the t comes down. It looks like y equals m x plus c."),
                 Why("Compare with $y=mx+c$. Gradient is $\\ln b$ and intercept is $\\ln A$.", "Compare with y equals m x plus c. The gradient is ln b, and the intercept is ln A.", kind="why"),
                 Ans("c", ["\\mathrm{straight\\ line}:\\ \\mathrm{gradient}=\\ln 1.5=0.405", "\\mathrm{intercept}=\\ln 160=5.08"], "It is a straight line. The gradient is ln 1.5, which is 0.405. The intercept is ln 160, which is 5.08."),
-                Step(["A b^{t+T}=2A b^t", "b^T=2"], "Part d. After T more hours, the number is doubled. A and b to the t cancel, so b to the T is 2.", clear=True, focus="d"),
-                Step(["T=\\frac{\\ln 2}{\\ln b}=\\frac{\\ln 2}{\\ln 1.5}"], "Take logs and solve for T. There is no t left, so T is constant."),
-                Ans("d", ["T=1.71\\ \\mathrm{hours}\\ \\mathrm{(constant)}"], "So it doubles every 1.71 hours, whatever the start."),
             ],
             rule="Two points: divide to cancel A. t in a power: take logs. ln of a power model gives a straight line.",
             say_rule="Pattern rule. Divide two points to cancel eigh. A variable in a power means take logs. And ln of a power model is a straight line."),
 
         # ------------------------------------------------------------------ Q8
-        Question(num=8, kind="Sequences and sums of logs", calc=False,
+        Question(num=7, kind="Sequences and sums of logs", calc=False,
             q_lines=["The first three terms of an arithmetic sequence are $\\ln 2$, $\\ln 6$, $\\ln 18$.",
                      ("a", "Find the common difference.", 2),
                      ("b", "Show that $S_n=n\\ln 2+\\frac{n(n-1)}{2}\\ln 3$.", 3),
-                     ("c", "Given $S_n=\\ln\\left(2^n\\times3^{45}\\right)$, find $n$.", 3),
-                     ("d", "Show that $\\sum_{k=2}^{n}\\ln\\left(1-\\frac{1}{k^2}\\right)=\\ln\\frac{n+1}{2n}$, and find the sum for $n=99$.", 5)],
+                     ("c", "Show that $\\sum_{k=2}^{n}\\ln\\left(1-\\frac{1}{k^2}\\right)=\\ln\\frac{n+1}{2n}$, and find the sum for $n=99$.", 5)],
             say_q="The first three terms of an arithmetic sequence are natural log of 2, natural log of 6, natural log of 18. "
                   "Part a. Find the common difference. Part b. Show that S n equals n ln 2, plus n times n minus 1, over 2, times ln 3. "
-                  "Part c. Given S n equals natural log of 2 to the n times 3 to the 45, find n. "
-                  "Part d. Show that the sum, for k from 2 to n, of natural log of 1 minus 1 over k squared, equals natural log of n plus 1 over 2 n. "
+                  "Part c. Show that the sum, for k from 2 to n, of natural log of 1 minus 1 over k squared, equals natural log of n plus 1 over 2 n. "
                   "Then find the sum for n equals 99.",
-            plan="Subtract logs to get d. Use the sum formula, then split logs. In part d, factorise so the terms cancel.",
-            say_plan="Subtract two terms for d. Use the sum formula and split the logs. In part d, factorise so the terms cancel.",
+            plan="Subtract logs to get d. Use the sum formula, then split logs. In the last part, factorise so the terms cancel.",
+            say_plan="Subtract two terms for d. Use the sum formula and split the logs. In the last part, factorise so the terms cancel.",
             beats=[
                 Step(["d=u_2-u_1=\\ln 6-\\ln 2", "=\\ln\\frac{6}{2}=\\ln 3"], "Part a. The common difference is the second term minus the first. A difference of logs is a log of a quotient.", focus="a"),
-                Why("Check with the next pair: $\\ln 18-\\ln 6=\\ln 3$. Same, so it is arithmetic.", "Check the next pair. ln 18 minus ln 6 is also ln 3.", kind="tip"),
                 Ans("a", ["d=\\ln 3"], "So the common difference is ln 3."),
                 Step(["S_n=\\frac{n}{2}\\left(2u_1+(n-1)d\\right)"], "Part b. Use the sum formula for an arithmetic sequence.", clear=True, focus="b"),
-                Step(["=\\frac{n}{2}\\left(2[[c|\\ln 2]]+(n-1)[[y|\\ln 3]]\\right)"], "Put in the first term, ln 2, and d, ln 3."),
+                Step(["=\\frac{n}{2}(2[[c|\\ln 2]]+(n-1)[[y|\\ln 3]])"], "Put in the first term, ln 2, and d, ln 3."),
                 Step(["=n\\ln 2+\\frac{n(n-1)}{2}\\ln 3"], "Multiply the bracket by n over 2."),
                 Ans("b", ["S_n=n\\ln 2+\\frac{n(n-1)}{2}\\ln 3\\ \\ \\mathrm{shown}"], "That is exactly what we had to show."),
-                Step(["S_n=\\ln 2^n+\\ln 3^{\\frac{n(n-1)}{2}}", "=\\ln\\left(2^n\\times3^{\\frac{n(n-1)}{2}}\\right)"], "Part c. Bring the numbers back into the logs. Then both sides are one log.", clear=True, focus="c"),
-                Step(["2^n\\times3^{\\frac{n(n-1)}{2}}=2^n\\times3^{45}", "\\frac{n(n-1)}{2}=45"], "Equal logs mean equal insides. The 2 to the n cancels, so the powers of 3 match."),
-                Step(["n^2-n-90=0", "(n-10)(n+9)=0"], "Rearrange and factorise."),
-                Why("$n$ counts terms, so it must be positive. Reject $n=-9$.", "n counts terms, so it must be positive. Reject minus 9.", kind="trap"),
-                Ans("c", ["n=10"], "So n is 10."),
-                Step(["1-\\frac{1}{k^2}=\\frac{k^2-1}{k^2}=\\frac{(k-1)(k+1)}{k^2}"], "Part d. Write the bracket as one fraction, and factorise the top.", clear=True, focus="d"),
+                Step(["1-\\frac{1}{k^2}=\\frac{k^2-1}{k^2}=\\frac{(k-1)(k+1)}{k^2}"], "Part c. Write the bracket as one fraction, and factorise the top.", clear=True, focus="c"),
                 Step(["\\ln\\frac{(k-1)(k+1)}{k^2}=\\ln\\frac{k-1}{k}+\\ln\\frac{k+1}{k}"], "Split the fraction in two, so the log splits into two."),
-                Step(["\\sum\\ln\\frac{k-1}{k}=\\ln\\left(\\frac{1}{2}\\times\\frac{2}{3}\\times\\cdots\\times\\frac{n-1}{n}\\right)=\\ln\\frac{1}{n}"], "Add the first logs, k from 2 to n. The fractions multiply, and everything cancels except 1 over n."),
-                Step(["\\sum\\ln\\frac{k+1}{k}=\\ln\\left(\\frac{3}{2}\\times\\frac{4}{3}\\times\\cdots\\times\\frac{n+1}{n}\\right)=\\ln\\frac{n+1}{2}"], "The second logs cancel the same way. Only n plus 1 over 2 is left."),
+                Step(["\\sum\\ln\\frac{k-1}{k}=\\ln\\left(\\frac{1}{2}\\times\\frac{2}{3}\\times\\cdots\\right)", "=\\ln\\left(\\frac{1}{2}\\cdots\\frac{n-1}{n}\\right)=\\ln\\frac{1}{n}"], "Add the first logs, k from 2 to n. The fractions multiply, and everything cancels except 1 over n."),
+                Step(["\\sum\\ln\\frac{k+1}{k}=\\ln\\left(\\frac{3}{2}\\times\\frac{4}{3}\\cdots\\frac{n+1}{n}\\right)", "=\\ln\\frac{n+1}{2}"], "The second logs cancel the same way. Only n plus 1 over 2 is left."),
                 Why("This is a telescoping sum. Write out the first and last few terms to see what cancels.", "This is called telescoping. Write the first few and last few terms, and see what cancels.", kind="tip"),
                 Step(["\\ln\\frac{1}{n}+\\ln\\frac{n+1}{2}=\\ln\\frac{n+1}{2n}"], "Add the two results. The product is n plus 1 over 2 n."),
                 Step(["n=99:\\ \\ln\\frac{100}{198}=\\ln\\frac{50}{99}"], "For n equals 99, put it in, and simplify."),
-                Ans("d", ["\\ln\\frac{n+1}{2n}\\ \\ \\mathrm{shown};\\ \\ \\ln\\frac{50}{99}"], "Shown. And for n equals 99, the sum is natural log of 50 over 99."),
+                Ans("c", ["\\ln\\frac{n+1}{2n}\\ \\ \\mathrm{shown};\\ \\ \\ln\\frac{50}{99}"], "Shown. And for n equals 99, the sum is natural log of 50 over 99."),
             ],
             rule="Sum of logs is the log of a product. A product that telescopes cancels almost everything.",
             say_rule="Pattern rule. A sum of logs is a log of a product. Factorise, and a telescoping product cancels almost everything."),
@@ -288,7 +236,6 @@ VIDEO = Video(
             ("Logs in terms of p and q", "Break into given primes. Use change of base for odd bases."),
             ("Exponential equations as quadratics", "Let u be the power, solve, and reject negatives."),
             ("Log equations: show that, hence", "One base, one log, then undo it. Check the domain."),
-            ("Simultaneous log equations", "Combine the easy equation first, then substitute."),
             ("Modelling and growth", "Unknown in the power: take logs. Unknown in the log: use a power."),
             ("Sequences and sums of logs", "A sum of logs is a log of a product. Telescope it."),
         ],

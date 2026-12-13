@@ -1,6 +1,7 @@
 # Video queue (47 subtopics). Titles/chips for launching authors.
-DONE (built, reviewed): 2.5 Polynomials; 3.7 Vectors and Planes (author cut parts due to old engine limits; maybe redo)
-RUNNING: 4.4, 1.1, 1.3, 2.1, 5.1, 3.4
+STANDING ORDER FROM USER: every finished video pair must be sent to the user with SendUserFile (attach) as soon as it is done, with its delivery report summary. Already sent: 2.5, 3.7, 4.4. Keep at most 3 authors running (user request; launch the next only when fewer than 3 are running); launch next from TODO list as each finishes.
+DONE and SENT to user: 2.5, 3.7, 4.4, 3.4, 1.3, 5.1, 1.1, 2.1
+RUNNING: 1.4, 1.2, 4.3
 TODO (id | title | chip):
 1.2 Financial and Growth Models | Number & Algebra
 1.4 The Binomial Theorem | Number & Algebra
