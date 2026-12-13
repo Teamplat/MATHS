@@ -72,31 +72,34 @@ class Segment:
     # ------------------------------------------------------------ question card
     def make_qcard(self, q):
         acc = rgb(q["accent"])
-        rows, y = [], 14
         maxw = QW - 60
-        for item in q["q_lines"]:
-            if isinstance(item, str):
-                imgs = wrap_lines(item, 30, maxw)
-                for im in imgs:
-                    rows.append((None, im.a, 24, y)); y += im.h + 4
-                y += 6
-            else:
-                part, text = item[0], item[1]
-                marks = item[2] if len(item) > 2 else None
-                badge = text_img(f"({part})", 30, acc, "bold")
-                imgs = wrap_lines(text, 30, maxw - 130)
-                y0 = y
-                rows.append((part, badge.a, 24, y))
-                for im in imgs:
-                    rows.append((part, im.a, 92, y)); y += im.h + 4
-                if marks:
-                    m = text_img(f"[{marks}]", 24, DIM, "medium")
-                    rows.append((part, m.a, QW - 24 - m.w, y0))
-                y += 6
-        h = y + 8
-        if h > 232:
-            self.w(f"question card tall ({h}px)")
-        bg, pad = rounded_card(QW, h, edge=acc if False else CARD_EDGE)
+        for fs in (30, 27, 25, 23):
+            rows, y = [], 14
+            for item in q["q_lines"]:
+                if isinstance(item, str):
+                    imgs = wrap_lines(item, fs, maxw)
+                    for im in imgs:
+                        rows.append((None, im.a, 24, y)); y += im.h + 3
+                    y += 5
+                else:
+                    part, text = item[0], item[1]
+                    marks = item[2] if len(item) > 2 else None
+                    badge = text_img(f"({part})", fs, acc, "bold")
+                    imgs = wrap_lines(text, fs, maxw - 130)
+                    y0 = y
+                    rows.append((part, badge.a, 24, y))
+                    for im in imgs:
+                        rows.append((part, im.a, 92, y)); y += im.h + 3
+                    if marks:
+                        m = text_img(f"[{marks}]", fs - 4, DIM, "medium")
+                        rows.append((part, m.a, QW - 24 - m.w, y0))
+                    y += 5
+            h = y + 8
+            if h <= 236:
+                break
+        if h > 262:
+            self.w(f"question card tall ({h}px): shorten the question text or merge lines")
+        bg, pad = rounded_card(QW, h, edge=CARD_EDGE)
         return dict(bg=bg, rows=rows, h=h, focus=None)
 
     def draw_qcard(self, frame, qc, y=QY, row_alpha=None, alpha=1.0, bg_alpha=None):
@@ -245,10 +248,13 @@ class Segment:
     def make_why(self, text, kind):
         title, ck = KIND[kind]
         col = rgb(ck)
-        lines = wrap_lines(text, 27, RW - 50, "regular", (245, 245, 235))
-        body = stack(lines, 4)
         chip = draw_chip(title, (12, 12, 18), col, size=16, padx=11, pady=5)
-        h = body.shape[0] + chip.shape[0] + 34
+        for fs in (27, 24, 22):
+            lines = wrap_lines(text, fs, RW - 50, "regular", (245, 245, 235))
+            body = stack(lines, 4)
+            h = body.shape[0] + chip.shape[0] + 34
+            if h <= 205:
+                break
         if h > 215:
             self.w(f"why box tall ({h}px): {text[:40]}")
         card, pad = rounded_card(RW, h, fill=(30, 28, 22) if kind != "trap" else (40, 24, 24), edge=col, radius=16,
@@ -304,10 +310,11 @@ class Segment:
         paste(frame, sub, 60, by + 32 + int((1 - ease_out(p_s)) * 18), ease_out(p_s))
 
     def card_layout(self, card):
-        ys, y = [], 262
+        plan = card["style"] == "plan"
+        ys, y = [], (240 if plan else 262)
         for r in card["rows"]:
             ys.append(y)
-            y += r["h"] + 22
+            y += r["h"] + (12 if plan else 22)
         if y > BOTTOM + 14:
             self.w(f"card '{card['title'][:25]}' overflows ({y}px)")
         return ys
@@ -322,7 +329,7 @@ class Segment:
             bg, pad = rounded_card(a.shape[1] + 48, a.shape[0] + 26, fill=(26, 32, 54), edge=acc, radius=16, glow=acc)
             blend(bg, a, pad + 24, pad + 13)
             return dict(img=bg, h=bg.shape[0] - 2 * pad, x=170 - pad, kind="m", idx=idx, pad=pad)
-        im = stack(wrap_lines(text, 40, 980, "regular", TEXT), 4)
+        im = stack(wrap_lines(text, 36 if style == "plan" else 40, 980, "regular", TEXT), 4)
         h = max(im.shape[0], 50)
         return dict(img=im, h=h, x=170, kind="t", idx=idx, pad=0)
 
@@ -843,7 +850,7 @@ class Segment:
             tmp = out_path + ".tmp.mp4"
             writer = subprocess.Popen(
                 ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                 "-i", "-", "-c:v", "libx264", "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-g", "60",
+                 "-i", "-", "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-g", "240",
                  "-tune", "stillimage", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
         gf = self.f0
         nbeats = len(beats)

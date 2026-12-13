@@ -261,6 +261,11 @@ def parse_markup(s):
         sb = content[:1].isspace() if content else False
         sa = content[-1:].isspace() if content else False
         c = content.strip()
+        if kind == "math":
+            while c.endswith("\\ "):
+                c = c[:-2].rstrip(); sa = True
+            while c.startswith("\\ "):
+                c = c[2:].lstrip(); sb = True
         if kind == "math" and not c:
             if out:
                 out[-1]["sa"] = True
@@ -504,7 +509,7 @@ def make_background(seed=1):
     vig = 1 - 0.18 * (xs ** 2 + ysx ** 2)
     g = g * vig
     rng = np.random.default_rng(seed)
-    g += rng.normal(0, 1.6, (H, W, 1))  # grain
+    g += rng.normal(0, 0.9, (H, W, 1))  # grain
     return np.clip(g, 0, 255).astype(np.uint8)
 
 

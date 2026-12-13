@@ -54,7 +54,7 @@ Video id: use the subtopic number ("2.5"). title: the subtopic name ("Polynomial
 
 ### Question
 - q_lines: list. A plain string = a line of text (may contain $maths$, wraps automatically). A tuple ("a", "text $maths$", 3) = part (a) worth [3] marks.
-  Keep the whole question card to 3 to 7 rows (max ~210 px tall). Use $...$ for ALL maths in question text.
+  The card auto-shrinks its text to fit about 6 to 7 short lines (max ~260 px tall); longer questions: merge or shorten. Column vectors do not render inside question text: write them as row vectors like $(1,2,3)$ or use \binom for 2D. Use $...$ for ALL maths in question text.
 - say_q: the voice reads ALL of the question. Write maths as words: "f of x equals x cubed minus 2 x squared".
 - plan: one-line game plan (display), say_plan: spoken version. rule / say_rule: pattern rule (display / spoken).
 - say_title (optional): default is "Question N. <kind>. Calculator allowed./No calculator."
@@ -62,7 +62,7 @@ Video id: use the subtopic number ("2.5"). title: the subtopic name ("Polynomial
 ### Beats (the solution, in order). Each beat = one spoken line + one visual action.
 - Step(lines, say, hl=[], strike=[], clear=False, focus=None): a working step card on the left. lines = list of 1 or 2 maths lines.
 - Fx(say, hl=[], strike=[], step=-1, focus=None): highlight (yellow sweep) or strike (red line, for cancelling) on a step already on screen.
-- Why(text, say, kind="why"|"trap"|"gdc"|"tip", focus=None): right-hand box with an arrow from the last step. text <= ~22 words, may contain $maths$.
+- Why(text, say, kind="why"|"trap"|"gdc"|"tip", focus=None): right-hand box with an arrow from the last step. text <= ~24 words (box auto-shrinks text; the check warns if too tall), may contain $maths$.
   Use kind "trap" for common mistakes, "gdc" for exact calculator keystrokes/menus, "tip" for mark-scheme habits.
 - Diag(say, n=1, focus=None): reveal the next n layers of the question's diagram (axes appear with the first reveal).
 - Ans(part, lines, say, focus=None): green ANSWER card (part "a", or "" for single-part). Say the answer out loud.
@@ -132,3 +132,6 @@ The full build prints the output paths. Then verify: ffprobe -v error -show_entr
 - For each video question: which past paper questions (from `scan.py` table: source + Q number) it prepares the student for
 - Any engine limitation you hit
 Also save the report to /home/user/vid/work/<id>/REPORT.md.
+
+## Engine capacities (updated)
+- Plan / recap / stuck cards: up to 7 rows. Question card: about 6 to 7 lines. Why box: about 24 words. One column-vector line per step if the vectors have 3 rows.
