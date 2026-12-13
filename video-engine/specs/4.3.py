@@ -1,0 +1,235 @@
+from engine.api import *
+
+DV = Diagram((0, 10), (0, 7), [Venn(("A", "B"), {"A": "$0.32$", "AB": "$0.18$", "B": "$0.22$", "out": "$0.28$"})], axes=False, equal=True)
+
+DT = Diagram((0, 1), (0, 1), [Tree([("W", "0.5", [("L", "0.2", None), ("N", "0.8", None)]),
+                                    ("C", "0.5", [("L", "0.4", None), ("N", "0.6", None)])], root_label="start")], axes=False)
+
+VIDEO = Video(
+    id="4.3", title="Probability", chip="4.3 · Statistics & Probability",
+    hook=Hook("Probability", "Venn diagrams, conditional, independence and trees",
+              "Probability. This is on almost every Paper 1 and Paper 2. Expect a Venn diagram or a tree, a conditional probability, "
+              "and a test for independence. These questions are worth up to nine marks, and the ideas are simple."),
+    plan=Plan("What we'll cover", "Six questions, in six types.", [
+        ("Venn, union, independence test", "First, a Venn diagram, the union formula and an independence test."),
+        ("Tree and reverse conditional", "Second, a tree diagram, and conditional probability the other way round."),
+        ("Without replacement, at least one", "Third, no replacement, with an at least one."),
+        ("Conditional given in words", "Fourth, an equation built from a conditional probability."),
+        ("Independence with an unknown", "Fifth, independent events with an unknown, and a rejected root."),
+        ("Long question, unknown n", "And last, a long calculator question with an unknown number of discs."),
+    ]),
+    core=[
+        Core("Union and conditional", "Big idea one. Two formulas do most of the work.", [
+            ("M:P(A\\cup B)=P(A)+P(B)-P(A\\cap B)", "The union formula. Add, then take off the overlap, so it is not counted twice."),
+            ("M:P(A|B)=\\frac{P(A\\cap B)}{P(B)}", "Conditional probability. The overlap over the thing we are given."),
+            ("The given event goes on the bottom", "The event after the bar is the one we know happened. It goes on the bottom."),
+        ]),
+        Core("Independent events", "Big idea two. Independence is a test you can do.", [
+            ("M:P(A\\cap B)=P(A)\\,P(B)", "Independent means the overlap equals the product."),
+            ("Then $P(A|B)=P(A)$", "If they are independent, knowing B changes nothing about A."),
+            ("Not the same as mutually exclusive", "Mutually exclusive means the overlap is zero. That is a different idea. Do not mix them up."),
+        ]),
+        Core("Trees and no replacement", "Big idea three. Draw the situation.", [
+            ("Multiply along, add between branches", "Multiply along the branches. Add the different routes."),
+            ("Without replacement: the bottom number drops", "Without replacement, the total goes down each time. So the fractions change."),
+            ("'At least one' $=1-P(\\mathrm{none})$", "At least one means one minus the probability of none."),
+        ]),
+    ],
+    questions=[
+        # ------------------------------------------------------------ Q1
+        Question(num=1, kind="Venn, union and independence", calc=False,
+            q_lines=["$A$ and $B$ are events with $P(A)=0.5$, $P(B)=0.4$ and $P(A\\cup B)=0.72$.",
+                     ("a", "Find $P(A\\cap B)$.", 2),
+                     ("b", "Determine whether $A$ and $B$ are independent.", 2),
+                     ("c", "Find $P(A|B')$.", 3)],
+            say_q="A and B are events with P of A equals 0.5, P of B equals 0.4, and P of A union B equals 0.72. "
+                  "Part a. Find P of A intersection B. Part b. Determine whether A and B are independent. Part c. Find P of A given B dash.",
+            plan="Use the union formula for the overlap. Test independence by multiplying. For part c, draw the Venn diagram.",
+            say_plan="The union formula gives the overlap. Then multiply to test independence. For part c, a Venn diagram helps.",
+            diagram=DV,
+            beats=[
+                Step(["P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"], "Part a. Start from the union formula.", focus="a"),
+                Step(["[[y|0.72]]=[[c|0.5]]+[[c|0.4]]-P(A\\cap B)"], "Put in the three numbers we are given."),
+                Step(["P(A\\cap B)=0.9-0.72"], "Rearrange for the overlap."),
+                Ans("a", ["P(A\\cap B)=0.18"], "So the overlap is 0.18."),
+                Step(["P(A)\\times P(B)=0.5\\times 0.4=[[c|0.2]]"], "Part b. Independent means the overlap equals the product. So multiply.", clear=True, focus="b"),
+                Step(["[[c|0.2]]\\neq [[y|0.18]]"], "The product is 0.2, but the overlap is 0.18. They are not equal."),
+                Why("Write the product, the overlap, and a sentence. The final line is a reasoning mark.", "Write both numbers and then a sentence. The last line is a reasoning mark.", kind="tip"),
+                Ans("b", ["P(A)P(B)\\neq P(A\\cap B)", "\\mathrm{Not\\ independent}"], "The numbers differ, so A and B are not independent."),
+                Diag("Part c. Here is the Venn diagram. The overlap is 0.18. A only is 0.5 minus 0.18, which is 0.32. B only is 0.22. Outside is 0.28.", n=1, focus="c"),
+                Step(["P(A|B')=\\frac{P(A\\cap B')}{P(B')}"], "Given B dash means we only look outside B. The bottom is P of B dash.", clear=True),
+                Step(["P(A\\cap B')=[[g|0.32]],\\quad P(B')=1-0.4=[[g|0.6]]"], "A and not B is the 0.32. And P of B dash is 1 minus 0.4, so 0.6."),
+                Why("The bottom is the given event, B dash. Not P of B, and not P of A.", "This is where people lose marks. The bottom is the given event, B dash.", kind="trap"),
+                Step(["P(A|B')=\\frac{0.32}{0.6}=\\frac{32}{60}"], "Divide, then simplify."),
+                Ans("c", ["P(A|B')=\\frac{8}{15}"], "So the answer is 8 over 15."),
+            ],
+            rule="Overlap from the union formula. Independent means P(A and B) = P(A) times P(B). Conditional: overlap over the given event.",
+            say_rule="Pattern rule. Find the overlap from the union formula. Independent means the overlap equals the product. For conditional, put the given event on the bottom."),
+
+        # ------------------------------------------------------------ Q2
+        Question(num=2, kind="Tree diagram and reverse conditional", calc=True,
+            q_lines=["Each day Sam walks to school with probability $0.5$, otherwise he cycles. "
+                     "When he walks, he is late with probability $0.2$. When he cycles, he is late with probability $0.4$.",
+                     ("a", "Find the probability that Sam is late on a given day.", 3),
+                     ("b", "Given that Sam is late, find the probability that he walked.", 3),
+                     ("c", "Over two days, find the probability he is late exactly once.", 3)],
+            say_q="Each day Sam walks to school with probability 0.5, otherwise he cycles. When he walks, he is late with probability 0.2. "
+                  "When he cycles, he is late with probability 0.4. Part a. Find the probability that Sam is late on a given day. "
+                  "Part b. Given that Sam is late, find the probability that he walked. Part c. Over two days, find the probability he is late exactly once.",
+            plan="Draw the tree. Late is two routes, so multiply along and add. For part b, divide by the late total.",
+            say_plan="Draw the tree first. Multiply along each route, then add the late routes. For part b, we divide by that total.",
+            diagram=DT,
+            beats=[
+                Diag("Draw the tree. First walk or cycle, then late or not late.", n=1, focus="a"),
+                Step(["P(W\\cap L)=0.5\\times 0.2=[[c|0.1]]"], "Multiply along the walk and late route."),
+                Step(["P(C\\cap L)=0.5\\times 0.4=[[p|0.2]]"], "Then the cycle and late route."),
+                Why("Two routes end in late. Add them. Do not forget the second route.", "There are two ways to be late, so we must add them. Do not forget one.", kind="trap"),
+                Step(["P(L)=[[c|0.1]]+[[p|0.2]]"], "Add the two routes."),
+                Ans("a", ["P(L)=0.3"], "So the probability of being late is 0.3."),
+                Step(["P(W|L)=\\frac{P(W\\cap L)}{P(L)}"], "Part b. Walked given late. The given event, late, goes on the bottom.", clear=True, focus="b"),
+                Step(["=\\frac{0.1}{0.3}"], "The top is the walk and late route. The bottom is the answer from part a."),
+                Why("Part a gave us the bottom. This is why the order of the parts matters.", "Part a gave us the bottom. That is why the parts come in this order.", kind="tip"),
+                Ans("b", ["P(W|L)=\\frac{1}{3}"], "So the answer is one third."),
+                Step(["P(\\mathrm{late\\ once})=P(L,N)+P(N,L)"], "Part c. Late exactly once can happen two ways. Late then not late, or not late then late.", clear=True, focus="c"),
+                Step(["=2\\times 0.3\\times 0.7"], "Each way is 0.3 times 0.7. There are two ways, so multiply by 2."),
+                Why("Days are independent, so we can multiply. Not late is 1 minus 0.3.", "The days are independent, so we multiply. Not late is 1 minus 0.3, which is 0.7.", kind="why"),
+                Ans("c", ["0.42"], "So the probability is 0.42."),
+            ],
+            rule="Multiply along, add routes. 'Given' means divide by the total of the given event.",
+            say_rule="Pattern rule. Multiply along the branches, and add the routes. When it says given, divide by the total of the given event."),
+
+        # ------------------------------------------------------------ Q3
+        Question(num=3, kind="No replacement and at least one", calc=False,
+            q_lines=["A bag holds $5$ red and $3$ blue counters. Counters are taken at random, without replacement.",
+                     ("a", "Two counters are taken. Find the probability they are different colours.", 3),
+                     ("b", "Three counters are taken. Find the probability that at least one is blue.", 3),
+                     ("c", "Given at least one of the three is blue, find the probability that exactly one is blue.", 4)],
+            say_q="A bag holds 5 red and 3 blue counters. Counters are taken at random, without replacement. "
+                  "Part a. Two counters are taken. Find the probability they are different colours. "
+                  "Part b. Three counters are taken. Find the probability that at least one is blue. "
+                  "Part c. Given at least one of the three is blue, find the probability that exactly one is blue.",
+            plan="Without replacement, the bottom number drops each time. At least one is 1 minus none.",
+            say_plan="Without replacement, the bottom number drops each time. At least one means one minus none.",
+            beats=[
+                Step(["P(R,B)=\\frac{5}{8}\\times\\frac{3}{7}"], "Part a. Red then blue. After one counter is gone there are 7 left.", focus="a"),
+                Why("Without replacement the bottom becomes 7, not 8.", "This is where people lose marks. The bottom becomes 7, not 8.", kind="trap"),
+                Step(["P(B,R)=\\frac{3}{8}\\times\\frac{5}{7}"], "Blue then red is the other order."),
+                Step(["P(\\mathrm{different})=2\\times\\frac{15}{56}"], "Both orders give 15 over 56. Add them."),
+                Ans("a", ["\\frac{30}{56}=\\frac{15}{28}"], "So the answer is 15 over 28."),
+                Step(["P(\\mathrm{at\\ least\\ one\\ blue})", "=1-P(\\mathrm{no\\ blue})"], "Part b. At least one is easier by the other route. One minus none.", clear=True, focus="b"),
+                Step(["P(RRR)=\\frac{5}{8}\\times\\frac{4}{7}\\times\\frac{3}{6}=\\frac{5}{28}"], "None blue means all three red. The numbers drop each time."),
+                Ans("b", ["1-\\frac{5}{28}=\\frac{23}{28}"], "So the answer is 23 over 28."),
+                Step(["P(\\mathrm{one\\ blue})=3\\times\\frac{3}{8}\\times\\frac{5}{7}\\times\\frac{4}{6}"], "Part c. Exactly one blue. The blue can be first, second or third. Three orders, each the same size.", clear=True, focus="c"),
+                Step(["=3\\times\\frac{60}{336}=\\frac{15}{28}"], "Each order is 60 over 336. Times 3, then simplify."),
+                Step(["P(\\mathrm{one}|\\mathrm{at\\ least\\ one})=\\frac{15/28}{23/28}"], "Given at least one blue goes on the bottom. That is the answer to part b."),
+                Why("Exactly one is inside at least one, so the top is just P of exactly one.", "Exactly one is part of at least one. So the top is just the probability of exactly one.", kind="why"),
+                Ans("c", ["\\frac{15}{23}"], "The 28s cancel. The answer is 15 over 23."),
+            ],
+            rule="No replacement: the bottom drops. 'At least one' = 1 minus P(none).",
+            say_rule="Pattern rule. Without replacement, the bottom number drops. At least one means one minus none."),
+
+        # ------------------------------------------------------------ Q4
+        Question(num=4, kind="Conditional probability as an equation", calc=False,
+            q_lines=["$A$ and $B$ are events with $P(A)=0.5$, $P(A\\cup B)=0.7$ and $P(A|B)=0.6$.",
+                     ("a", "Find $P(B)$.", 4),
+                     ("b", "Find $P(B|A')$.", 3),
+                     ("c", "State whether $A$ and $B$ are mutually exclusive. Give a reason.", 1)],
+            say_q="A and B are events with P of A equals 0.5, P of A union B equals 0.7, and P of A given B equals 0.6. "
+                  "Part a. Find P of B. Part b. Find P of B given A dash. Part c. State whether A and B are mutually exclusive. Give a reason.",
+            plan="Rewrite the conditional as an overlap, then put it in the union formula. One unknown, so solve.",
+            say_plan="Rewrite the conditional as an overlap. Then use the union formula. That leaves one unknown to solve.",
+            beats=[
+                Step(["P(A|B)=\\frac{P(A\\cap B)}{P(B)}=0.6"], "Part a. Write out the conditional probability.", focus="a"),
+                Step(["P(A\\cap B)=[[c|0.6]]\\,P(B)"], "Rearrange it. The overlap is 0.6 times P of B."),
+                Why("Let $b=P(B)$. Now the overlap is $0.6b$, and there is only one unknown.", "Call P of B just b. Then the overlap is 0.6 b, and only b is unknown.", kind="tip"),
+                Step(["[[y|0.7]]=0.5+b-[[c|0.6]]b"], "Put it into the union formula."),
+                Step(["0.2=0.4b"], "Collect the b terms. 0.7 minus 0.5 is 0.2, and b minus 0.6 b is 0.4 b."),
+                Ans("a", ["P(B)=0.5"], "So P of B is 0.5."),
+                Step(["P(A\\cap B)=0.6\\times 0.5=0.3"], "Part b. First the overlap. It is 0.6 times 0.5, so 0.3.", clear=True, focus="b"),
+                Step(["P(A'\\cap B)=P(B)-P(A\\cap B)", "=0.5-0.3=[[g|0.2]]"], "B but not A is P of B minus the overlap."),
+                Step(["P(B|A')=\\frac{0.2}{P(A')}=\\frac{0.2}{0.5}"], "The given event is A dash, which is 1 minus 0.5."),
+                Ans("b", ["P(B|A')=0.4"], "So the answer is 0.4."),
+                Step(["P(A\\cap B)=0.3\\neq 0"], "Part c. Mutually exclusive means the overlap is zero. Ours is 0.3.", clear=True, focus="c"),
+                Why("Mutually exclusive: overlap is 0. Independent: overlap is the product. Different tests.", "Mutually exclusive means the overlap is zero. Independent means overlap equals product. They are different.", kind="trap"),
+                Ans("c", ["\\mathrm{Not\\ mutually\\ exclusive,\\ since\\ }P(A\\cap B)=0.3\\neq 0"], "Not mutually exclusive, because the overlap is 0.3, not zero."),
+            ],
+            rule="Turn 'A given B' into 'overlap = P(A|B) times P(B)'. Then use the union formula.",
+            say_rule="Pattern rule. Turn a conditional into an overlap, equal to the conditional times the given probability. Then use the union formula."),
+
+        # ------------------------------------------------------------ Q5
+        Question(num=5, kind="Independence with an unknown", calc=False,
+            q_lines=["$A$ and $B$ are independent events, with $P(A)=x$, $P(B)=x+0.2$ and $P(A\\cup B)=0.76$.",
+                     ("a", "Show that $x^2-1.8x+0.56=0$.", 4),
+                     ("b", "Find $x$. Explain why one root is rejected.", 3),
+                     ("c", "Find $P(A'|B)$.", 2)],
+            say_q="A and B are independent events, with P of A equals x, P of B equals x plus 0.2, and P of A union B equals 0.76. "
+                  "Part a. Show that x squared minus 1.8 x plus 0.56 equals zero. Part b. Find x. Explain why one root is rejected. Part c. Find P of A dash given B.",
+            plan="Independent means the overlap is a product. Put it in the union formula and tidy up.",
+            say_plan="Independent means the overlap is the product. Put that into the union formula, then tidy up into a quadratic.",
+            beats=[
+                Step(["P(A\\cap B)=P(A)P(B)=[[c|x]]([[c|x+0.2]])"], "Part a. Because they are independent, the overlap is the product.", focus="a"),
+                Step(["P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"], "Now the union formula."),
+                Step(["[[y|0.76]]=x+(x+0.2)-x(x+0.2)"], "Put everything in."),
+                Step(["0.76=2x+0.2-x^2-0.2x"], "Expand the bracket. Take care with the minus sign."),
+                Why("The minus is on the whole product. So both terms flip sign.", "The minus sign is on the whole product, so both terms flip.", kind="trap"),
+                Step(["x^2-1.8x+0.56=0"], "Move everything to one side. Then the x squared is positive, as in the question."),
+                Ans("a", ["x^2-1.8x+0.56=0\\quad\\mathrm{(shown)}"], "That is the quadratic we were asked to show."),
+                Step(["(x-0.4)(x-1.4)=0"], "Part b. Factorise. 0.4 times 1.4 is 0.56, and they add to 1.8.", clear=True, focus="b"),
+                Step(["x=0.4\\quad\\mathrm{or}\\quad x=1.4"], "Two roots."),
+                Why("A probability cannot be more than 1. And $P(B)=x+0.2$ would be 1.6.", "A probability cannot be more than 1. If x was 1.4, then P of B would be 1.6.", kind="trap"),
+                Ans("b", ["x=0.4", "x=1.4\\ \\mathrm{rejected,\\ since\\ }x>1"], "So x is 0.4. We reject 1.4 because a probability cannot exceed 1."),
+                Step(["P(A'|B)=P(A')"], "Part c. The events are independent, so knowing B changes nothing.", clear=True, focus="c"),
+                Ans("c", ["P(A')=1-0.4=0.6"], "So the answer is just 1 minus 0.4, which is 0.6. No working with the overlap is needed."),
+            ],
+            rule="Independent: overlap = product. Always check roots are valid probabilities. Independent: P(A'|B)=P(A').",
+            say_rule="Pattern rule. Independent means overlap equals product. Always check each root is a valid probability. And with independence, the condition drops out."),
+
+        # ------------------------------------------------------------ Q6
+        Question(num=6, kind="Long question: unknown n, no replacement", calc=True,
+            q_lines=["A bag holds $6$ red discs and $n$ blue discs. Two discs are taken at random, without replacement.",
+                     ("a", "Show that $P(\\mathrm{both\\ blue})=\\frac{n(n-1)}{(n+6)(n+5)}$.", 3),
+                     ("b", "Given that $P(\\mathrm{both\\ blue})=\\frac{3}{8}$, find $n$.", 5),
+                     ("c", "The experiment is repeated 5 times, all discs replaced each time. Find the probability both are blue exactly 3 times.", 3)],
+            say_q="A bag holds 6 red discs and n blue discs. Two discs are taken at random, without replacement. "
+                  "Part a. Show that the probability both are blue is n times n minus 1, over n plus 6 times n plus 5. "
+                  "Part b. Given that this probability is 3 over 8, find n. "
+                  "Part c. The experiment is repeated 5 times, with all discs replaced each time. Find the probability that both are blue exactly 3 times.",
+            plan="Total is n plus 6, and drops by one. Then form an equation and solve. Part c is a binomial.",
+            say_plan="The total is n plus 6, and it drops by one. Then build an equation, solve it and reject any bad root. Part c is a binomial.",
+            beats=[
+                Step(["P(B_1)=\\frac{n}{n+6}"], "Part a. The first disc is blue with probability n over n plus 6. That is all the discs.", focus="a"),
+                Step(["P(B_2|B_1)=\\frac{n-1}{n+5}"], "For the second, one blue and one disc are gone. The top is n minus 1. The bottom is n plus 5."),
+                Why("Both numbers drop by 1: top and bottom. Many students only change the bottom.", "This is where people lose marks. Both the top and the bottom drop by one.", kind="trap"),
+                Ans("a", ["P=\\frac{n}{n+6}\\times\\frac{n-1}{n+5}=\\frac{n(n-1)}{(n+6)(n+5)}"], "Multiply, and that is the result we were asked to show."),
+                Step(["\\frac{n(n-1)}{(n+6)(n+5)}=\\frac{3}{8}"], "Part b. Set it equal to 3 over 8.", clear=True, focus="b"),
+                Step(["8n(n-1)=3(n+6)(n+5)"], "Cross multiply."),
+                Step(["8n^2-8n=3n^2+33n+90"], "Expand both sides."),
+                Step(["5n^2-41n-90=0"], "Move everything to the left."),
+                Why("Open the polynomial root finder. Degree 2. Enter 5, minus 41, minus 90.", "On the calculator, open the polynomial root finder. Choose degree 2. Enter 5, minus 41, minus 90.", kind="gdc"),
+                Step(["n=10\\quad\\mathrm{or}\\quad n=-1.8"], "The calculator gives 10 and minus 1.8."),
+                Why("n is a number of discs, so it must be a positive whole number.", "The number of discs must be a positive whole number. So minus 1.8 is out.", kind="trap"),
+                Ans("b", ["n=10", "n=-1.8\\ \\mathrm{rejected}"], "So n is 10."),
+                Step(["X\\sim\\mathrm{B}(5,\\ \\frac{3}{8})"], "Part c. Each repeat is a success with probability 3 over 8. Five repeats. So this is binomial.", clear=True, focus="c"),
+                Why("Open the binomial PDF. Number of trials 5, probability 0.375, X equals 3.", "On the calculator, choose binomial PDF. Trials 5, probability 0.375, and x equals 3.", kind="gdc"),
+                Step(["P(X=3)=\\binom{5}{3}\\left(\\frac{3}{8}\\right)^3\\left(\\frac{5}{8}\\right)^2"], "That is the formula the calculator uses. Write it down for the method mark."),
+                Ans("c", ["P(X=3)=0.206"], "To 3 significant figures, the answer is 0.206."),
+            ],
+            rule="No replacement: top and bottom both change. Unknown n: build the equation, solve, reject bad roots. Repeats: binomial.",
+            say_rule="Pattern rule. Without replacement, the top and bottom both change. With an unknown n, build the equation and reject bad roots. Repeats mean binomial."),
+    ],
+    outro=Outro(
+        recap=[
+            ("Venn, union, independence test", "The union formula, and independent means overlap equals product."),
+            ("Tree and reverse conditional", "Multiply along, add routes, and divide by the total for given."),
+            ("No replacement, at least one", "The bottom drops. At least one is one minus none."),
+            ("Conditional as an equation", "Overlap equals conditional times the given probability."),
+            ("Independence with an unknown", "Form a quadratic, then reject invalid probabilities."),
+            ("Unknown n, then binomial", "Build the equation in n. Reject bad roots."),
+        ],
+        say_recap="Let's recap.",
+        stuck=[("Can I draw a Venn diagram or a tree?", "First, can I draw a Venn diagram or a tree?"),
+               ("What is the given event? It goes on the bottom.", "Second, what is the given event? It goes on the bottom."),
+               ("Is it independent, or mutually exclusive?", "Third, is it independent, or mutually exclusive? Those are two different tests.")],
+        say_stuck="When you are stuck, ask three questions.",
+        say_final="Now go do the past papers."),
+)

@@ -42,10 +42,10 @@ VIDEO = Video(
     questions=[
         # ---------------------------------------------------------------- Q1
         Question(num=1, kind="Compound interest", calc=True,
-            q_lines=["Ines invests $\\$12\\,000$ in an account that pays $3.6\\%$ per year, compounded monthly.",
+            q_lines=["Ines invests 12 000 dollars in an account that pays $3.6\\%$ per year, compounded monthly.",
                      ("a", "Find the value of the investment after 5 years.", 3),
-                     ("b", "Find the number of months before the value first exceeds $\\$15\\,000$.", 3),
-                     ("c", "Another account pays a rate of $r\\%$ per year, compounded quarterly. Ines would reach $\\$15\\,000$ in 6 years. Find $r$.", 3)],
+                     ("b", "Find the number of months before the value first exceeds 15 000 dollars.", 3),
+                     ("c", "Another account pays a rate of $r\\%$ per year, compounded quarterly. Ines would reach 15 000 dollars in 6 years. Find $r$.", 3)],
             say_q="Ines invests 12 thousand dollars in an account that pays 3.6 percent per year, compounded monthly. "
                   "Part a. Find the value of the investment after 5 years. "
                   "Part b. Find the number of months before the value first exceeds 15 thousand dollars. "
@@ -53,7 +53,7 @@ VIDEO = Video(
             plan="Match the period. Monthly means divide the rate by 12 and multiply the years by 12.",
             say_plan="The key is the period. Monthly means divide the rate by 12, and multiply the years by 12.",
             beats=[
-                Step(["A=12000\\left(1+\\frac{[[c|3.6]]}{100\\times[[y|12]]}\\right)^{[[y|12]]\\times[[p|5]]}"],
+                Step(["A=12000\\left(1+\\frac{3.6}{100\\times12}\\right)^{12\\times5}"],
                      "Use the compound interest formula. Monthly means k is 12. Divide the rate by 12, and the power is 12 times 5.", focus="a"),
                 Why("Rate and time must use the same period. Monthly rate, so months in the power: $60$, not $5$.",
                     "The rate and the time must use the same period. The power is 60 months, not 5.", kind="trap"),
@@ -64,10 +64,10 @@ VIDEO = Video(
                 Step(["n=\\frac{\\ln 1.25}{\\ln 1.003}=74.49\\ldots"], "Take logs. n is log of 1.25 over log of 1.003."),
                 Why("Use the equation solver, or a table of $12000(1.003)^x$. Table: look for where it passes $15000$.",
                     "On the calculator, use the equation solver, or a table. Look where the value passes 15 thousand.", kind="gdc"),
-                Why("$n=74.49$ means the value is still below $\\$15000$ at 74 months. Round UP to 75.",
+                Why("$n=74.49$ means the value is still below 15000 dollars at 74 months. Round UP to 75.",
                     "At 74 months it is still below 15 thousand. So round up to 75.", kind="trap"),
                 Ans("b", ["n=75\\ \\mathrm{months}"], "So 75 months."),
-                Step(["12000\\left(1+\\frac{r}{100\\times[[y|4]]}\\right)^{[[y|4]]\\times[[p|6]]}=15000"], "Part c. Quarterly means k is 4. The power is 4 times 6, which is 24.",
+                Step(["12000\\left(1+\\frac{r}{100\\times4}\\right)^{4\\times6}=15000"], "Part c. Quarterly means k is 4. The power is 4 times 6, which is 24.",
                      clear=True, focus="c"),
                 Step(["\\left(1+\\frac{r}{400}\\right)^{24}=1.25", "1+\\frac{r}{400}=1.25^{\\frac{1}{24}}"], "Divide by 12 thousand. Then take the 24th root of both sides."),
                 Step(["\\frac{r}{400}=1.25^{\\frac{1}{24}}-1=0.00934\\ldots", "r=3.736\\ldots"], "Subtract 1, and multiply by 400."),
@@ -78,10 +78,10 @@ VIDEO = Video(
 
         # ---------------------------------------------------------------- Q2
         Question(num=2, kind="Depreciation, unknown rate", calc=True,
-            q_lines=["A new van costs $\\$32\\,000$. Its value falls by a fixed percentage $r\\%$ each year. After 3 years its value is $\\$21\\,000$.",
+            q_lines=["A new van costs 32 000 dollars. Its value falls by a fixed percentage $r\\%$ each year. After 3 years its value is 21 000 dollars.",
                      ("a", "Find the value of $r$.", 3),
                      ("b", "Find the value of the van after 4 years.", 2),
-                     ("c", "Find the number of complete years after which its value is first below $\\$5000$.", 3)],
+                     ("c", "Find the number of complete years after which its value is first below 5000 dollars.", 3)],
             say_q="A new van costs 32 thousand dollars. Its value falls by a fixed percentage, r percent, each year. After 3 years its value is 21 thousand dollars. "
                   "Part a. Find the value of r. Part b. Find the value of the van after 4 years. "
                   "Part c. Find the number of complete years after which its value is first below 5000 dollars.",
@@ -122,9 +122,9 @@ VIDEO = Video(
             say_plan="Put the known point in to find k. Then use the natural log, because it undoes e.",
             diagram=D3,
             beats=[
-                Step(["200\\mathrm{e}^{-k\\times[[c|3]]}=150"], "Substitute t equals 3, and M equals 150.", focus="a"),
+                Step(["200\\mathrm{e}^{-k\\times3}=150"], "Substitute t equals 3, and M equals 150.", focus="a"),
                 Step(["\\mathrm{e}^{-3k}=\\frac{3}{4}", "-3k=\\ln\\frac{3}{4}"], "Divide by 200. Then take the natural log of both sides. Ln undoes e."),
-                Step(["k=-\\frac{1}{3}\\ln\\frac{3}{4}=0.0958\\ldots"], "Divide by minus 3."),
+                Step(["k=-\\frac{1}{3}\\ln\\frac{3}{4}=0.09589\\ldots"], "Divide by minus 3."),
                 Why("Ln of three quarters is negative, and so is the minus 3. So $k$ is positive. If you get a negative $k$, check your signs.",
                     "The log is negative and so is the minus 3, so k is positive. If it is not, check your signs.", kind="trap"),
                 Ans("a", ["k=0.0959"], "So k is 0.0959, to three significant figures."),
@@ -144,7 +144,7 @@ VIDEO = Video(
 
         # ---------------------------------------------------------------- Q4
         Question(num=4, kind="Two growth rates: interest against inflation", calc=True,
-            q_lines=["Omar invests $\\$20\\,000$ at $4.2\\%$ per year, compounded annually. A car costs $\\$25\\,000$ now. Its price rises by $2.5\\%$ each year.",
+            q_lines=["Omar invests 20 000 dollars at $4.2\\%$ per year, compounded annually. A car costs 25 000 dollars now. Its price rises by $2.5\\%$ each year.",
                      ("a", "Find the price of the car in 8 years, and the value of Omar's investment in 8 years.", 4),
                      ("b", "Find the least number of whole years before Omar can afford the car.", 4)],
             say_q="Omar invests 20 thousand dollars at 4.2 percent per year, compounded annually. A car costs 25 thousand dollars now. Its price rises by 2.5 percent each year. "
@@ -172,7 +172,7 @@ VIDEO = Video(
 
         # ---------------------------------------------------------------- Q5
         Question(num=5, kind="Geometric series in money", calc=True,
-            q_lines=["A fund pays out $\\$5000$ in year 1. Each later year pays $8\\%$ less than the year before.",
+            q_lines=["A fund pays out 5000 dollars in year 1. Each later year pays $8\\%$ less than the year before.",
                      ("a", "Find the payout in year 4.", 2),
                      ("b", "Find the total paid out in the first 10 years.", 2),
                      ("c", "Find the total that will ever be paid out.", 2),
@@ -204,7 +204,7 @@ VIDEO = Video(
 
         # ---------------------------------------------------------------- Q6
         Question(num=6, kind="Loan repayments (long question)", calc=True,
-            q_lines=["Zara borrows $\\$20\\,000$ at $6\\%$ per year, compounded monthly. She repays $\\$400$ at the end of each month, after interest is added. $B_n$ is the balance just after the $n$th repayment.",
+            q_lines=["Zara borrows 20 000 dollars at $6\\%$ per year, compounded monthly. She repays 400 dollars at the end of each month, after interest is added. $B_n$ is the balance just after the $n$th repayment.",
                      ("a", "Find $B_1$ and $B_2$.", 3),
                      ("b", "Show that $B_n=80\\,000-60\\,000(1.005)^n$.", 4),
                      ("c", "Find the number of repayments needed to clear the loan.", 3),
@@ -219,20 +219,20 @@ VIDEO = Video(
             say_plan="Each month, multiply by 1.005, then subtract 400. Build the first few, spot the pattern, and use a geometric series.",
             diagram=D6,
             beats=[
-                Step(["\\mathrm{Monthly\\ rate}=\\frac{6}{12}=0.5\\%\\ \\Rightarrow\\ \\mathrm{factor}\\ [[c|1.005]]"], "First, the monthly rate is 6 over 12, which is 0.5 percent. So the factor is 1.005.", focus="a"),
+                Step(["\\mathrm{Monthly\\ rate}=\\frac{6}{12}=0.5\\%", "\\mathrm{factor}=[[c|1.005]]"], "First, the monthly rate is 6 over 12, which is 0.5 percent. So the factor is 1.005.", focus="a"),
                 Step(["B_1=20000\\times1.005-400=19\\,700"], "Add interest, then take off the repayment."),
                 Step(["B_2=19700\\times1.005-400=19\\,398.50"], "Do the same again."),
                 Ans("a", ["B_1=\\$19\\,700,\\quad B_2=\\$19\\,398.50"], "B 1 is 19 thousand 700 dollars. B 2 is 19 thousand 398 dollars 50."),
                 Step(["B_2=(20000\\times1.005-400)\\times1.005-400", "=20000(1.005)^2-400(1.005)-400"], "Part b. Keep the algebra instead of the numbers.", clear=True, focus="b"),
-                Step(["B_n=20000(1.005)^n-400\\left[1+1.005+\\ldots+1.005^{n-1}\\right]"], "The pattern continues. The bracket is a geometric series with n terms, and ratio 1.005."),
-                Step(["B_n=20000(1.005)^n-400\\times\\frac{1.005^n-1}{0.005}"], "Use the sum formula. u 1 is 1, and r is 1.005. So the denominator is 0.005."),
-                Step(["B_n=20000(1.005)^n-80000(1.005)^n+80000"], "Divide 400 by 0.005 to get 80 thousand. Expand."),
+                Step(["B_n=20000(1.005)^n", "\\ \\ -400\\left[1+1.005+\\ldots+1.005^{n-1}\\right]"], "The pattern continues. The bracket is a geometric series with n terms, and ratio 1.005."),
+                Step(["B_n=20000(1.005)^n", "\\ \\ -400\\times\\frac{1.005^n-1}{0.005}"], "Use the sum formula. u 1 is 1, and r is 1.005. So the denominator is 0.005."),
+                Step(["B_n=20000(1.005)^n", "\\ \\ -80000(1.005)^n+80000"], "Divide 400 by 0.005 to get 80 thousand. Expand."),
                 Ans("b", ["B_n=80\\,000-60\\,000(1.005)^n"], "Collect the terms. That is the result we were asked to show."),
                 Why("Show that: no calculator shortcuts. Every line of algebra earns the marks.", "For a show that, write every line of algebra.", kind="tip"),
                 Step(["80000-60000(1.005)^n=0", "(1.005)^n=\\frac{4}{3}"], "Part c. The loan is cleared when the balance is zero. Rearrange.", clear=True, focus="c"),
                 Diag("Here is the graph of the balance. It crosses zero between 57 and 58.", n=3),
                 Step(["n=\\frac{\\ln\\frac{4}{3}}{\\ln 1.005}=57.68\\ldots"], "Take logs."),
-                Why("It is 58 repayments, because after 57 she still owes about $\\$271$. The last payment is smaller.",
+                Why("It is 58 repayments, because after 57 she still owes about 271 dollars. The last payment is smaller.",
                     "After 57 payments she still owes about 271 dollars. So she needs 58 payments. The last one is smaller.", kind="trap"),
                 Ans("c", ["58\\ \\mathrm{repayments}"], "So 58 repayments."),
                 Step(["B_{60}=0\\ \\mathrm{with\\ repayment}\\ p"], "Part d. Five years is 60 months. The repayment p is the unknown.", clear=True, focus="d"),

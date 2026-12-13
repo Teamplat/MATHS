@@ -143,15 +143,15 @@ VIDEO = Video(
 
         # ---------------------------------------------------------------- Q5 (fractional)
         Question(num=5, kind="Fractional and negative powers", calc=True,
-            q_lines=["Let $f(x)=\\frac{1}{\\sqrt{4-x}}$.",
-                     ("a", "Find the first three terms of the expansion of $f(x)$ in ascending powers of $x$.", 4),
+            q_lines=["Let $f(x)=(4-x)^{-1/2}$.",
+                     ("a", "Expand $f(x)$ up to and including the term in $x^2$.", 4),
                      ("b", "State the values of $x$ for which the expansion is valid.", 1),
-                     ("c", "In the expansion of $(1+kx)f(x)$, the coefficient of $x^2$ is zero. Find $k$.", 3),
-                     ("d", "Use $x=0.1$ to estimate $\\frac{1}{\\sqrt{3.9}}$, to 5 decimal places.", 2)],
-            say_q="Let f of x equal 1 over the square root of 4 minus x. "
-                  "Part a. Find the first three terms of the expansion of f of x in ascending powers of x. "
+                     ("c", "The coefficient of $x^2$ in $(1+kx)f(x)$ is zero. Find $k$.", 3),
+                     ("d", "Use $x=0.1$ to estimate $1/\\sqrt{3.9}$ to 5 d.p.", 2)],
+            say_q="Let f of x equal 4 minus x, all to the power minus one half. "
+                  "Part a. Expand f of x up to and including the term in x squared. "
                   "Part b. State the values of x for which the expansion is valid. "
-                  "Part c. In the expansion of 1 plus k x, times f of x, the coefficient of x squared is zero. Find k. "
+                  "Part c. The coefficient of x squared in 1 plus k x, times f of x, is zero. Find k. "
                   "Part d. Use x equals 0.1 to estimate 1 over the square root of 3.9, to 5 decimal places.",
             plan="Make the bracket start with 1. Then use the expansion with n equal to minus one half.",
             say_plan="First make the bracket start with 1. Then use the expansion with n equal to minus one half.",
@@ -181,14 +181,14 @@ VIDEO = Video(
 
         # ---------------------------------------------------------------- Q6
         Question(num=6, kind="Binomial with de Moivre (Section B)", calc=False,
-            q_lines=[("a", "Use the binomial theorem to expand $(\\cos\\theta+\\mathrm{i}\\sin\\theta)^4$.", 3),
-                     ("b", "Hence, using de Moivre's theorem, show that $\\cos4\\theta=8\\cos^4\\theta-8\\cos^2\\theta+1$.", 4),
-                     ("c", "Solve $8\\cos^4\\theta-8\\cos^2\\theta+1=0$, for $0<\\theta<\\frac{\\pi}{2}$.", 3),
-                     ("d", "Hence show that $\\cos\\frac{\\pi}{8}=\\frac{\\sqrt{2+\\sqrt{2}}}{2}$.", 4)],
-            say_q="Part a. Use the binomial theorem to expand cosine theta plus i sine theta, all to the power 4. "
-                  "Part b. Hence, using de Moivre's theorem, show that cosine of 4 theta equals 8 cosine to the 4 theta, minus 8 cosine squared theta, plus 1. "
-                  "Part c. Solve 8 cosine to the 4 theta, minus 8 cosine squared theta, plus 1, equals zero, for theta between 0 and pi over 2. "
-                  "Part d. Hence show that cosine of pi over 8 equals the square root of 2 plus root 2, all over 2.",
+            q_lines=[("a", "Expand $(\\cos\\theta+\\mathrm{i}\\,\\sin\\theta)^4$ using the binomial theorem.", 3),
+                     ("b", "Use de Moivre's theorem to show that $\\cos4\\theta=8\\cos^4\\theta-8\\cos^2\\theta+1$.", 4),
+                     ("c", "Hence solve $8\\cos^4\\theta-8\\cos^2\\theta+1=0$ for $0<\\theta<\\pi/2$.", 3),
+                     ("d", "Show that $\\cos(\\pi/8)=\\frac{1}{2}\\sqrt{2+\\sqrt{2}}$.", 4)],
+            say_q="Part a. Expand cosine theta plus i sine theta, all to the power 4, using the binomial theorem. "
+                  "Part b. Use de Moivre's theorem to show that cosine of 4 theta equals 8 cosine to the 4 theta, minus 8 cosine squared theta, plus 1. "
+                  "Part c. Hence solve 8 cosine to the 4 theta, minus 8 cosine squared theta, plus 1, equals zero, for theta between 0 and pi over 2. "
+                  "Part d. Show that cosine of pi over 8 equals one half, times the square root of 2 plus root 2.",
             plan="Expand with the binomial, match with de Moivre, then reuse the result twice.",
             say_plan="Expand with the binomial. Match it with de Moivre. Then reuse the result twice.",
             beats=[
@@ -208,7 +208,7 @@ VIDEO = Video(
                 Step(["u=\\cos^2\\theta:\\ \\ 8u^2-8u+1=0", "u=\\frac{8\\pm\\sqrt{32}}{16}=\\frac{2\\pm\\sqrt{2}}{4}"],
                      "Part d. The same equation is a quadratic in u, where u is cosine squared. Use the formula. Root 32 is 4 root 2.", clear=True, focus="d"),
                 Step(["\\cos\\frac{\\pi}{8}>\\cos\\frac{3\\pi}{8}", "\\cos^2\\frac{\\pi}{8}=\\frac{2+\\sqrt{2}}{4}"], "The two roots belong to pi over 8 and 3 pi over 8. The smaller angle has the bigger cosine, so it takes the plus."),
-                Ans("d", ["\\cos\\frac{\\pi}{8}=\\frac{\\sqrt{2+\\sqrt{2}}}{2}"], "Square root both sides. The angle is acute, so take the positive root. That is root of 2 plus root 2, over 2. Shown."),
+                Ans("d", ["\\cos\\frac{\\pi}{8}=\\frac{1}{2}\\sqrt{2+\\sqrt{2}}"], "Square root both sides. The angle is acute, so take the positive root. That is one half, times root of 2 plus root 2. Shown."),
             ],
             rule="Binomial for (cos plus i sin) to the n. Equate real or imaginary parts with de Moivre, then swap s squared for 1 minus c squared.",
             say_rule="Pattern rule. Expand cosine plus i sine to the n with the binomial. Equate real or imaginary parts with de Moivre. Then swap s squared for 1 minus c squared."),
