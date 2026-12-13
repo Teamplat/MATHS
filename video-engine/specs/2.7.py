@@ -1,0 +1,247 @@
+from engine.api import *
+
+D5 = Diagram(xlim=(0, 3.2), ylim=(-2, 4), xticks=[0, 1, 2, 3], yticks=[-1, 1, 3], xlabel="x", ylabel="y",
+             layers=[Curve("-2*sin(3*x)+1", color="c", x0=0, x1=3.14159, label="$g$"),
+                     HLine(2, color="g"),
+                     Pts([(1.2217, 2, "$1.22$"), (1.9199, 2, "$1.92$")], color="y")])
+
+D6 = Diagram(xlim=(-3, 8), ylim=(-4, 10), xticks=[0, 2, 4, 6], yticks=[0, 3, 6], xlabel="x", ylabel="y",
+             layers=[VLine(2, color="p", dashed=True), HLine(3, color="p", dashed=True),
+                     Curve("1/(x-2)+3", color="c", x0=2.1, x1=8, label="$g$"),
+                     Curve("1/(x-2)+3", color="c", x0=-3, x1=1.9),
+                     Pts([(0, 2.5, "$2.5$"), (1.6667, 0, "$\\frac{5}{3}$")], color="y")])
+
+VIDEO = Video(
+    id="2.7", title="Transformations", chip="2.7 Transformations",
+    hook=Hook("Transformations", "Translations, stretches and reflections of graphs",
+              "Transformations of graphs. Almost every paper has one, and it is often a quick no calculator question worth four or five marks. "
+              "The marks are easy to win, or easy to lose, because of the order. By the end, this will feel easy."),
+    plan=Plan("What we'll cover", "Six questions.", [
+        ("Image of a point", "First, a sequence of transformations, and where a point lands."),
+        ("Domain, range and order", "Second, a tricky order, and the domain and range."),
+        ("Describe from an equation", "Third, describe the transformations from an equation."),
+        ("Log graph: asymptote, inverse", "Fourth, a log graph, with asymptote, intercept and inverse."),
+        ("Trig graph transformations", "Fifth, a trig graph, with a calculator."),
+        ("Reciprocal graph, long question", "And last, a long reciprocal question, with the inverse."),
+    ]),
+    core=[
+        Core("Outside and inside", "Big idea one. Where the change sits decides everything.", [
+            ("Outside the brackets changes $y$: $f(x)+c$, $a\\,f(x)$, $-f(x)$", "Changes outside the bracket act on y. They do what you expect."),
+            ("Inside the brackets changes $x$: $f(x+c)$, $f(bx)$, $f(-x)$", "Changes inside the bracket act on x. They do the opposite of what you expect."),
+        ]),
+        Core("The six moves", "Big idea two. Learn these cold.", [
+            ("$f(x+c)$: shift left $c$.  $f(x)+c$: shift up $c$", "Plus c inside shifts left. Plus c outside shifts up."),
+            ("$a\\,f(x)$: vertical stretch factor $a$.  $f(bx)$: horizontal stretch factor $\\frac{1}{b}$", "A number outside stretches vertically. A number b inside stretches horizontally by one over b."),
+            ("$-f(x)$: reflect in the $x$-axis.  $f(-x)$: reflect in the $y$-axis", "A minus outside reflects in the x axis. A minus inside reflects in the y axis."),
+        ]),
+        Core("Order matters", "Big idea three.", [
+            ("For $y=a\\,f(b(x-c))+d$ build from the inside out", "Work like a calculator. Do what happens to x first."),
+            ("Points: new $x$ from the bracket, new $y$ from the outside", "For a point, find the new x from the bracket, and the new y from the outside."),
+        ]),
+    ],
+    questions=[
+        # ---------------------------------------------------------------- Q1
+        Question(num=1, kind="Sequence of transformations and image of a point", calc=False,
+            q_lines=["The graph of $y=f(x)$ passes through the point $P(2,-3)$. The graph of $g$ is given by $g(x)=-2f(x+1)+4$.",
+                     ("a", "Describe, in order, the transformations that map $y=f(x)$ onto $y=g(x)$.", 4),
+                     ("b", "Find the coordinates of the image of $P$ on the graph of $g$.", 2)],
+            say_q="The graph of y equals f of x passes through the point P at 2, minus 3. The graph of g is given by g of x equals minus 2 times f of x plus 1, plus 4. "
+                  "Part a. Describe, in order, the transformations that map y equals f of x onto y equals g of x. "
+                  "Part b. Find the coordinates of the image of P on the graph of g.",
+            plan="Inside the bracket first, then the outside, in the order a calculator would do them.",
+            say_plan="Start with what happens to x inside the bracket. Then work outwards.",
+            beats=[
+                Step(["g(x)=-2f([[c|x+1]])+4"], "Look inside the bracket first. Plus 1 inside.", focus="a"),
+                Why("Inside changes act on $x$ and do the opposite. $x+1$ means LEFT, not right.", "Inside the bracket, plus 1 moves the graph left, not right.", kind="trap"),
+                Step(["\\mathrm{1.\\ translate\\ }\\binom{-1}{0}"], "First, translate one unit left."),
+                Step(["g(x)=[[p|-2]]f(x+1)+4"], "Now the outside. Minus 2 multiplies the y values.", clear=True),
+                Step(["\\mathrm{2.\\ vertical\\ stretch,\\ factor\\ }2", "\\mathrm{3.\\ reflect\\ in\\ the\\ }x\\mathrm{-axis}"],
+                     "Second, a vertical stretch with scale factor 2. Third, a reflection in the x axis."),
+                Step(["g(x)=-2f(x+1)[[y|+4]]"], "Last, the plus 4 is outside, so it is a shift up.", clear=True),
+                Step(["\\mathrm{4.\\ translate\\ }\\binom{0}{4}"], "Fourth, translate four units up."),
+                Why("The 4 is a move too. Name the stretch and the reflection separately.",
+                    "The plus 4 is a shift too. Name both the stretch and the reflection.", kind="tip"),
+                Ans("a", ["\\mathrm{translate\\ }\\binom{-1}{0},\\ \\mathrm{stretch\\ (v)\\ }2,", "\\mathrm{reflect\\ in\\ }x\\mathrm{-axis,\\ translate\\ }\\binom{0}{4}"],
+                    "Left 1, stretch by 2, reflect in the x axis, then up 4."),
+                Step(["P(2,-3)", "x:\\ 2-1=1"], "Part b. The x value only feels the bracket. Subtract 1.", clear=True, focus="b"),
+                Step(["y:\\ -2(-3)+4=6+4=10"], "The y value feels the outside. Multiply by minus 2, then add 4."),
+                Ans("b", ["(1,\\ 10)"], "The image is the point 1, 10."),
+            ],
+            rule="Inside the bracket acts on x, opposite. Outside acts on y, as expected. Build inside out.",
+            say_rule="Pattern rule. Inside the bracket acts on x, and does the opposite. Outside acts on y. Work from the inside out."),
+
+        # ---------------------------------------------------------------- Q2
+        Question(num=2, kind="Domain, range and order of transformations", calc=False,
+            q_lines=["The function $f$ has domain $-4\\leq x\\leq 8$ and range $-2\\leq y\\leq 6$. The maximum point is $(2,6)$.",
+                     "The function $g$ is given by $g(x)=3-f(2x-4)$.",
+                     ("a", "Find the domain of $g$.", 2),
+                     ("b", "Find the range of $g$.", 2),
+                     ("c", "Find the coordinates of the minimum point of $g$.", 2)],
+            say_q="The function f has domain from minus 4 to 8, and range from minus 2 to 6. The maximum point is 2, 6. "
+                  "The function g is given by g of x equals 3 minus f of 2 x minus 4. "
+                  "Part a. Find the domain of g. Part b. Find the range of g. Part c. Find the coordinates of the minimum point of g.",
+            plan="The bracket must stay inside the old domain. The outside changes the range.",
+            say_plan="The bracket must land inside the old domain. The outside rule changes the range.",
+            beats=[
+                Step(["-4\\leq [[c|2x-4]]\\leq 8"], "The input to f must be inside its domain. So the bracket is between minus 4 and 8.", focus="a"),
+                Step(["0\\leq 2x\\leq 12"], "Add 4 to every part."),
+                Step(["0\\leq x\\leq 6"], "Then divide by 2."),
+                Why("Do not guess the stretch and shift. Solving the inequality is safe, and gives the same answer every time.", "Solve the inequality. It is safer than guessing the shift.", kind="tip"),
+                Ans("a", ["0\\leq x\\leq 6"], "The domain of g is 0 to 6."),
+                Step(["-2\\leq f\\leq 6"], "Part b. Start with the range of f.", clear=True, focus="b"),
+                Step(["-6\\leq -f\\leq 2"], "Multiply by minus 1. The inequality signs flip, and the order swaps."),
+                Step(["3-6\\leq 3-f\\leq 3+2", "-3\\leq y\\leq 5"], "Now add 3 to each part."),
+                Why("The minus sign swaps the ends. The old maximum becomes the new minimum.", "The minus sign swaps the ends of the range.", kind="trap"),
+                Ans("b", ["-3\\leq y\\leq 5"], "The range of g is minus 3 to 5."),
+                Step(["\\mathrm{f\\ max:\\ }(2,6)\\ \\Rightarrow\\ \\mathrm{g\\ min}"], "Part c. The maximum of f becomes the minimum of g, because of the reflection.", clear=True, focus="c"),
+                Step(["2x-4=2\\ \\Rightarrow\\ x=3", "y=3-6=-3"], "Set the bracket equal to 2 for x. Then y is 3 minus 6."),
+                Ans("c", ["(3,\\ -3)"], "The minimum point of g is 3, minus 3."),
+            ],
+            rule="Domain: solve the bracket inside the old domain. Range: apply the outside moves to the old range.",
+            say_rule="Pattern rule. For the domain, solve the bracket inside the old domain. For the range, apply the outside moves, and watch for a minus sign."),
+
+        # ---------------------------------------------------------------- Q3
+        Question(num=3, kind="Describe the transformations from an equation", calc=True,
+            q_lines=["Let $f(x)=x^2$ and $g(x)=2x^2+8x+5$.",
+                     ("a", "Write $g(x)$ in the form $2(x+p)^2+q$.", 2),
+                     ("b", "Hence describe the transformations that map $f$ onto $g$.", 3),
+                     ("c", "Solve $g(x)=f(x)$.", 2)],
+            say_q="Let f of x equal x squared, and g of x equal 2 x squared plus 8 x plus 5. "
+                  "Part a. Write g of x in the form 2 times x plus p, squared, plus q. "
+                  "Part b. Hence describe the transformations that map f onto g. "
+                  "Part c. Solve g of x equals f of x.",
+            plan="Complete the square, then read off the moves from inside out.",
+            say_plan="Complete the square. The form shows every transformation.",
+            beats=[
+                Step(["g(x)=2(x^2+4x)+5"], "Take out the factor 2 from the x terms.", focus="a"),
+                Step(["=2((x+2)^2-4)+5"], "Complete the square inside. Half of 4 is 2."),
+                Step(["=2(x+2)^2-8+5"], "Multiply the minus 4 by 2. Do not forget it."),
+                Ans("a", ["g(x)=2(x+2)^2-3"], "So g of x is 2 times x plus 2 squared, minus 3."),
+                Step(["g(x)=2f([[c|x+2]])-3"], "Part b. Write it using f of x.", clear=True, focus="b"),
+                Step(["\\mathrm{1.\\ translate\\ }\\binom{-2}{0}"], "First, the plus 2 inside. Shift left 2."),
+                Step(["\\mathrm{2.\\ vertical\\ stretch,\\ factor\\ }2", "\\mathrm{3.\\ translate\\ }\\binom{0}{-3}"], "Second, stretch vertically by 2. Third, shift down 3."),
+                Why("Order matters. Stretch by 2 first, then shift down 3. The other order gives a different graph.", "The stretch must come before the shift down.", kind="trap"),
+                Ans("b", ["\\mathrm{left\\ 2,\\ stretch\\ (v)\\ 2,\\ down\\ 3}"], "Left 2, stretch by 2, down 3."),
+                Step(["2x^2+8x+5=x^2", "x^2+8x+5=0"], "Part c. Set g equal to f and collect terms.", clear=True, focus="c"),
+                Why("Open the polynomial solver. Degree 2. Enter 1, 8, 5. Or use the quadratic formula.", "On the calculator, open the polynomial solver, degree 2. Enter 1, 8, 5.", kind="gdc"),
+                Ans("c", ["x=-4\\pm\\sqrt{11}", "x\\approx -7.32,\\ -0.683"], "The solutions are minus 7.32 and minus 0.683."),
+            ],
+            rule="Complete the square, then read the moves inside out: shifts and stretches in the order of the working.",
+            say_rule="Pattern rule. Complete the square, then read the moves from the inside out."),
+
+        # ---------------------------------------------------------------- Q4
+        Question(num=4, kind="Log graph: asymptote, intercept and inverse", calc=False,
+            q_lines=["Let $f(x)=\\ln x$ and $g(x)=2f(x-3)+1$, for $x>3$.",
+                     ("a", "Write down the equation of the vertical asymptote of $g$.", 1),
+                     ("b", "Find the exact $x$-intercept of $g$.", 3),
+                     ("c", "Find $g^{-1}(x)$.", 3)],
+            say_q="Let f of x equal natural log of x, and g of x equal 2 times f of x minus 3, plus 1, for x greater than 3. "
+                  "Part a. Write down the equation of the vertical asymptote of g. "
+                  "Part b. Find the exact x intercept of g. "
+                  "Part c. Find g inverse of x.",
+            plan="The old asymptote moves with the horizontal shift. The vertical moves do not touch it.",
+            say_plan="Only the horizontal shift moves a vertical asymptote.",
+            beats=[
+                Step(["f(x)=\\ln x:\\ \\ x=0"], "The graph of natural log has the y axis as its asymptote.", focus="a"),
+                Step(["g(x)=2f([[c|x-3]])+1"], "The bracket x minus 3 shifts the graph 3 to the right."),
+                Why("Stretching up and down and shifting up and down never move a vertical asymptote.", "Vertical moves never change a vertical asymptote.", kind="why"),
+                Ans("a", ["x=3"], "So the asymptote is x equals 3."),
+                Step(["g(x)=0", "2\\ln(x-3)+1=0"], "Part b. At the x intercept, g is zero.", clear=True, focus="b"),
+                Step(["\\ln(x-3)=-\\frac{1}{2}"], "Subtract 1, then divide by 2."),
+                Step(["x-3=\\mathrm{e}^{-\\frac{1}{2}}"], "Undo the log. Raise e to both sides."),
+                Ans("b", ["x=3+\\mathrm{e}^{-\\frac{1}{2}}"], "So x is 3 plus e to the minus one half."),
+                Step(["y=2\\ln(x-3)+1"], "Part c. Swap x and y.", clear=True, focus="c"),
+                Step(["x=2\\ln(y-3)+1"], "Every x becomes y, and every y becomes x."),
+                Step(["\\ln(y-3)=\\frac{x-1}{2}", "y-3=\\mathrm{e}^{\\frac{x-1}{2}}"], "Make y the subject. Undo the 1, the 2, then the log."),
+                Why("Check the domain. The range of $g$ is all reals, so $g^{-1}$ is defined for all $x$.", "The range of g is all real numbers, so g inverse works for every x.", kind="tip"),
+                Ans("c", ["g^{-1}(x)=3+\\mathrm{e}^{\\frac{x-1}{2}}"], "So g inverse of x is 3 plus e to the power x minus 1, over 2."),
+            ],
+            rule="Vertical asymptote: only the horizontal shift matters. Inverse: swap x and y, then undo in reverse order.",
+            say_rule="Pattern rule. A vertical asymptote only follows the horizontal shift. For an inverse, swap x and y, then undo step by step."),
+
+        # ---------------------------------------------------------------- Q5
+        Question(num=5, kind="Trig graph transformations", calc=True,
+            q_lines=["The graph of $y=\\sin x$ is transformed to the graph of $g(x)=-2\\sin 3x+1$.",
+                     ("a", "Describe the three transformations, in order.", 3),
+                     ("b", "Write down the range and the period of $g$.", 2),
+                     ("c", "Solve $g(x)=2$ for $0\\leq x\\leq \\pi$.", 3)],
+            say_q="The graph of y equals sine x is transformed to the graph of g of x equals minus 2 sine 3 x, plus 1. "
+                  "Part a. Describe the three transformations, in order. Part b. Write down the range and the period of g. "
+                  "Part c. Solve g of x equals 2 for x from 0 to pi.",
+            plan="Inside first: the 3. Then the outside: the minus 2, then the plus 1.",
+            say_plan="Same method as before. Inside first, then outside.",
+            beats=[
+                Step(["g(x)=-2\\sin([[c|3]]x)+1"], "The 3 is inside, so it acts on x.", focus="a"),
+                Step(["\\mathrm{1.\\ horizontal\\ stretch,\\ factor\\ }\\frac{1}{3}"], "First, a horizontal stretch with scale factor one third."),
+                Why("A bigger number inside squashes the graph. Factor $\\frac{1}{3}$, not 3.", "A number inside gives a stretch factor of one over that number.", kind="trap"),
+                Step(["g(x)=[[p|-2]]\\sin 3x+1"], "Now the minus 2.", clear=True),
+                Step(["\\mathrm{2.\\ v\\ stretch\\ }2,\\ \\mathrm{reflect\\ in\\ }x\\mathrm{-axis}", "\\mathrm{3.\\ translate\\ }\\binom{0}{1}"],
+                     "Second, a vertical stretch by 2 and a reflection in the x axis. Third, up 1."),
+                Ans("a", ["\\mathrm{h\\ stretch\\ }\\frac{1}{3},\\ \\mathrm{v\\ stretch\\ }2,\\ \\mathrm{reflect,\\ up\\ }1"], "So, horizontal stretch one third, vertical stretch 2 with a reflection, then up 1."),
+                Step(["\\mathrm{range:\\ }1-2\\leq y\\leq 1+2", "-1\\leq y\\leq 3"], "Part b. The amplitude is 2 around the middle line y equals 1.", clear=True, focus="b"),
+                Step(["\\mathrm{period}=\\frac{2\\pi}{3}"], "The period is 2 pi divided by 3."),
+                Ans("b", ["-1\\leq y\\leq 3,\\quad \\mathrm{period\\ }\\frac{2\\pi}{3}"], "Range minus 1 to 3. Period 2 pi over 3."),
+                Diag("Part c. Here is g, with the line y equals 2.", n=2, focus="c"),
+                Step(["-2\\sin 3x+1=2", "\\sin 3x=-\\frac{1}{2}"], "Rearrange for sine of 3 x.", clear=True),
+                Step(["3x=\\frac{7\\pi}{6},\\ \\frac{11\\pi}{6}", "0\\leq 3x\\leq 3\\pi"], "The range for 3 x is 0 to 3 pi. Sine is negative in the third and fourth quadrants."),
+                Why("Multiply the range by 3 first. If you divide late, you miss solutions. The next one, $\\frac{19\\pi}{6}$, is too big.", "Change the range for 3 x first. The next solution is too big.", kind="trap"),
+                Ans("c", ["x=\\frac{7\\pi}{18},\\ \\frac{11\\pi}{18}", "x\\approx 1.22,\\ 1.92"], "So x is 1.22 and 1.92."),
+            ],
+            rule="Inside number b: horizontal stretch 1 over b. Outside number a: vertical stretch a. Trig equation: scale the interval first.",
+            say_rule="Pattern rule. A number b inside means a horizontal stretch of one over b. A number outside is a vertical stretch. For equations, scale the interval first.",
+            diagram=D5),
+
+        # ---------------------------------------------------------------- Q6
+        Question(num=6, kind="Reciprocal graph: asymptotes, intercepts and inverse", calc=False,
+            q_lines=["$f(x)=\\frac{1}{x}$ and $g(x)=f(x-2)+3$.",
+                     ("a", "Describe the transformations from $f$ to $g$.", 2),
+                     ("b", "Write down the asymptotes of $g$.", 2),
+                     ("c", "Find the axis intercepts of $g$.", 3),
+                     ("d", "Find $g^{-1}(x)$, then solve $g(x)=g^{-1}(x)$.", 6)],
+            say_q="Let f of x equal 1 over x, for x not equal to 0, and g of x equal f of x minus 2, plus 3. "
+                  "Part a. Describe the transformations from f to g. Part b. Write down the asymptotes of g. "
+                  "Part c. Find the axis intercepts of g. Part d. Find g inverse of x, then solve g of x equals g inverse of x.",
+            plan="Use the shifts for the asymptotes. Swap x and y for the inverse. Inverses meet on the line y equals x.",
+            say_plan="Shifts give the asymptotes. Swapping x and y gives the inverse. And a graph meets its inverse on the line y equals x.",
+            diagram=D6,
+            beats=[
+                Step(["g(x)=f([[c|x-2]])[[y|+3]]"], "The bracket and the outside both have a number.", focus="a"),
+                Ans("a", ["\\mathrm{translate\\ }\\binom{2}{0},\\ \\mathrm{then\\ }\\binom{0}{3}"], "Translate 2 right, then 3 up. In one move, the vector 2, 3."),
+                Step(["f:\\ x=0,\\ y=0"], "Part b. The asymptotes of one over x are the two axes.", clear=True, focus="b"),
+                Step(["x=0+2=2", "y=0+3=3"], "Move each with its own shift. The vertical one goes right 2. The horizontal one goes up 3."),
+                Diag("Here is g, with its asymptotes dashed.", n=2),
+                Ans("b", ["x=2,\\quad y=3"], "The asymptotes are x equals 2 and y equals 3."),
+                Step(["x=0:\\ \\ g(0)=\\frac{1}{0-2}+3=\\frac{5}{2}"], "Part c. For the y intercept, put x equals 0.", clear=True, focus="c"),
+                Step(["g(x)=0:\\ \\ \\frac{1}{x-2}=-3"], "For the x intercept, set g to zero. Move the 3 across."),
+                Step(["1=-3(x-2)", "x=\\frac{5}{3}"], "Cross multiply, then solve."),
+                Diag("The curve crosses both axes at these two points.", n=2),
+                Ans("c", ["y\\mathrm{-intercept\\ }(0,\\frac{5}{2})", "x\\mathrm{-intercept\\ }(\\frac{5}{3},0)"], "The y intercept is 5 over 2. The x intercept is 5 over 3."),
+                Step(["y=\\frac{1}{x-2}+3"], "Part d. Swap x and y.", clear=True, focus="d"),
+                Step(["x=\\frac{1}{y-2}+3", "x-3=\\frac{1}{y-2}"], "Every x becomes y. Subtract 3."),
+                Step(["y-2=\\frac{1}{x-3}", "y=2+\\frac{1}{x-3}"], "Flip both sides, then add 2."),
+                Why("The inverse swaps the asymptotes: $x=3$ and $y=2$. A quick way to check your answer.", "The inverse swaps the two asymptotes. That is a quick check.", kind="tip"),
+                Note("So g inverse of x is 2 plus 1 over x minus 3."),
+                Step(["g(x)=g^{-1}(x)\\ \\Leftrightarrow\\ g(x)=x"], "Part e. A graph and its inverse meet on the line y equals x. So solve g of x equals x.", clear=True, focus="d"),
+                Step(["\\frac{1}{x-2}+3=x", "1+3(x-2)=x(x-2)"], "Multiply every term by x minus 2."),
+                Step(["x^2-5x+5=0", "x=\\frac{5\\pm\\sqrt{5}}{2}"], "Collect terms, then use the quadratic formula."),
+                Why("Careful: in general a graph and its inverse can also cross off the line $y=x$. Here they do not.", "In general, other crossings are possible, but here there are none.", kind="trap"),
+                Ans("d", ["x=\\frac{5+\\sqrt{5}}{2},\\ \\ \\frac{5-\\sqrt{5}}{2}"], "The solutions are 5 plus root 5, over 2, and 5 minus root 5, over 2."),
+            ],
+            rule="Asymptotes move with the shifts. Inverse: swap x and y. A graph meets its inverse on y equals x.",
+            say_rule="Pattern rule. Asymptotes follow the shifts. For the inverse, swap x and y. A graph meets its inverse on the line y equals x."),
+    ],
+    outro=Outro(
+        recap=[
+            ("Inside acts on x, opposite", "Inside the bracket acts on x, and does the opposite."),
+            ("Outside acts on y, as expected", "Outside the bracket acts on y, as you expect."),
+            ("Work from the inside out", "Order matters. Work from the inside out."),
+            ("Domain and range, points, asymptotes", "Follow points, domain, range and asymptotes through each move."),
+            ("Inverse: swap x and y", "An inverse swaps x and y, and reflects in y equals x."),
+        ],
+        say_recap="Let's recap.",
+        stuck=[("What is inside the bracket, and what is outside?", "First, what is inside the bracket, and what is outside?"),
+               ("Which order do the moves go in?", "Second, which order do the moves go in? Inside out."),
+               ("Can I track one point or asymptote?", "Third, can I track one point or one asymptote through each move?")],
+        say_stuck="When you are stuck, ask three questions.",
+        say_final="Now go do the past papers."),
+)

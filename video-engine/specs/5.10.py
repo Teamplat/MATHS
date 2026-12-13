@@ -1,0 +1,182 @@
+from engine.api import *
+
+D6 = Diagram(xlim=(-0.5, 5), ylim=(-0.1, 0.5), xticks=[0, 1, 2, 3, 4], yticks=[0, 0.2, 0.4], xlabel="x", ylabel="y",
+             layers=[Curve("x*exp(-x)", color="c", x0=0, x1=5, label="$f$"), Pts([(1, 0.3679, "$(1,\\ 1/\\mathrm{e})$")], color="y"),
+                     Shade("x*exp(-x)", 0, 2, f2=0, color="c")])
+
+VIDEO = Video(
+    id="5.10", title="Integration by Parts and Substitution", chip="5.10 Parts and substitution",
+    hook=Hook("Parts and Substitution", "Two tools for integrals you cannot do directly",
+              "Integration by parts and by substitution. These are worth five to nine marks, and almost always on Paper 1 with no calculator. "
+              "The examiners ask the same few patterns again and again. Learn to spot which tool fits, and these questions feel easy."),
+    plan=Plan("What we'll cover", "Six questions.", [
+        ("Reverse chain, f dash over f", "First, the reverse chain rule, with a constant."),
+        ("Substitution, definite", "Second, a definite substitution, with new limits."),
+        ("By parts, once", "Third, integration by parts, once."),
+        ("By parts, twice", "Fourth, by parts twice, for x squared."),
+        ("By parts, going round in a circle", "Fifth, the loop with e to the x and sine."),
+        ("Long question, mixed", "And last, a long question mixing both tools."),
+    ]),
+    core=[
+        Core("Substitution", "Big idea one.", [
+            ("M:\\int f(g(x))\\,g'(x)\\,dx=\\int f(u)\\,du", "Substitution undoes the chain rule. Pick u as the inside part, and its derivative should be sitting outside."),
+            ("Change dx, and change the limits too", "Always change d x to d u. For a definite integral, change the limits to u values."),
+        ]),
+        Core("Integration by parts", "Big idea two.", [
+            ("M:\\int u\\,\\frac{dv}{dx}\\,dx=uv-\\int v\\,\\frac{du}{dx}\\,dx", "By parts undoes the product rule. You pick one part to differentiate, and one to integrate."),
+            ("Pick $u$: ln first, then powers of $x$, then e or trig", "Choose u by the order L, A, T, E. Logs first, then powers of x, then trig, then e to the x."),
+        ]),
+        Core("Which tool?", "Big idea three.", [
+            ("Inside function and its derivative present: substitute", "If you see a function and its own derivative, substitute."),
+            ("Product of two unrelated things: by parts", "If two unrelated things are multiplied, use parts."),
+        ]),
+    ],
+    questions=[
+        # ---------------------------------------------------------------- Q1
+        Question(num=1, kind="Reverse chain rule with a constant", calc=False,
+            q_lines=["The function $f$ satisfies $f'(x)=\\frac{6x^2}{x^3+2}$ for $x\\geq 0$, and $f(0)=3$.",
+                     ("a", "Find $\\int \\frac{6x^2}{x^3+2}\\,dx$.", 3),
+                     ("b", "Hence find $f(x)$.", 2)],
+            say_q="The function f satisfies f dash of x equals 6 x squared over x cubed plus 2, for x at least 0, and f of 0 equals 3. "
+                  "Part a. Find the integral of 6 x squared over x cubed plus 2, d x. Part b. Hence find f of x.",
+            plan="The top is a multiple of the derivative of the bottom, so the answer is a natural log.",
+            say_plan="Look at the top and the bottom. The top is a multiple of the derivative of the bottom. So we get a natural log.",
+            beats=[
+                Step(["u=x^3+2", "du=3x^2\\,dx"], "Part a. Let u be the bottom. Its derivative is 3 x squared.", focus="a"),
+                Step(["\\int\\frac{6x^2}{x^3+2}\\,dx=\\int\\frac{2}{u}\\,du"], "The top, 6 x squared d x, is 2 d u. So we get 2 over u."),
+                Why("The top is exactly twice the derivative of the bottom. That is the clue for a log.", "Spot the pattern. Top is a multiple of the derivative of the bottom. That means a log.", kind="tip"),
+                Step(["=2\\ln u+C"], "Integrate. Two natural log of u."),
+                Ans("a", ["2\\ln(x^3+2)+C"], "Put x cubed plus 2 back in. We do not need modulus signs, because it is always positive."),
+                Step(["f(x)=2\\ln(x^3+2)+C", "f(0)=2\\ln 2+C=3"], "Part b. Use f of 0 equals 3 to find C.", clear=True, focus="b"),
+                Why("Do not forget the constant. Without C, you lose the last two marks.", "Do not forget the plus C. It costs marks.", kind="trap"),
+                Ans("b", ["f(x)=2\\ln(x^3+2)+3-2\\ln 2"], "C is 3 minus 2 natural log 2. So that is f of x."),
+            ],
+            rule="Top is a multiple of the derivative of the bottom: the integral is a multiple of ln of the bottom. Then use the point for C.",
+            say_rule="Pattern rule. If the top is a multiple of the derivative of the bottom, you get a log. Then use the point to find C."),
+
+        # ---------------------------------------------------------------- Q2
+        Question(num=2, kind="Definite substitution, change the limits", calc=False,
+            q_lines=["Use the substitution $u=1+3\\sin x$ to find the exact value of",
+                     "$\\int_0^{\\pi/2}\\frac{\\cos x}{\\sqrt{1+3\\sin x}}\\,dx$.", ("", "Give your answer as a fraction.", 6)],
+            say_q="Use the substitution u equals 1 plus 3 sine x to find the exact value of the integral from 0 to pi over 2 of cosine x over the square root of 1 plus 3 sine x, d x. Give your answer as a fraction.",
+            plan="Find d u, change the limits, then integrate u to the minus one half.",
+            say_plan="Find d u, change the limits, then integrate a power of u.",
+            beats=[
+                Step(["u=1+3\\sin x", "\\frac{du}{dx}=3\\cos x"], "Differentiate u."),
+                Step(["\\cos x\\,dx=\\frac{1}{3}\\,du"], "So cosine x d x is one third d u."),
+                Step(["x=0:\\ u=1", "x=\\frac{\\pi}{2}:\\ u=4"], "Now the limits. When x is 0, sine is 0, so u is 1. When x is pi over 2, sine is 1, so u is 4."),
+                Why("Change the limits now, then you never go back to x. Keep the old ones and you lose marks.", "Change the limits now. Then you never need to go back to x.", kind="trap"),
+                Step(["=\\frac{1}{3}\\int_1^4 u^{-\\frac{1}{2}}\\,du"], "The integral becomes one third, integral of u to the minus one half, from 1 to 4."),
+                Step(["=\\frac{1}{3}\\left[2\\sqrt{u}\\right]_1^4", "=\\frac{1}{3}(4-2)"], "Integrate. Add one to the power, then divide by the new power. Substitute 4 and 1."),
+                Ans("", ["\\frac{2}{3}"], "The answer is two thirds."),
+            ],
+            rule="Definite substitution: write d u, change both limits, then never go back to x.",
+            say_rule="Pattern rule. Write d u, change both limits, and never go back to x."),
+
+        # ---------------------------------------------------------------- Q3
+        Question(num=3, kind="Integration by parts, once", calc=False,
+            q_lines=["Find the exact value of $\\int_0^1 x\\,\\mathrm{e}^{2x}\\,dx$.", ("", "Give your answer in the form $\\frac{\\mathrm{e}^2+a}{b}$, where $a, b\\in\\mathbb{Z}$.", 6)],
+            say_q="Find the exact value of the integral from 0 to 1 of x e to the 2 x, d x. Give your answer in the form e squared plus eigh, all over b, where eigh and b are integers.",
+            plan="Two unrelated things multiplied, so by parts. Differentiate the x.",
+            say_plan="Two unrelated things are multiplied, so use parts. Differentiate the x, integrate the exponential.",
+            beats=[
+                Step(["u=x", "\\frac{dv}{dx}=\\mathrm{e}^{2x}", "\\frac{du}{dx}=1", "v=\\frac{1}{2}\\mathrm{e}^{2x}"], "Choose u as x, because it gets simpler when we differentiate. Then d v is e to the 2 x, so v is a half e to the 2 x."),
+                Why("Check: the second integral should be easier than the first. If it is harder, swap u and v.", "The new integral must be easier. If not, swap the choice.", kind="tip"),
+                Step(["\\int_0^1 x\\mathrm{e}^{2x}\\,dx=\\left[\\frac{1}{2}x\\mathrm{e}^{2x}\\right]_0^1-\\int_0^1\\frac{1}{2}\\mathrm{e}^{2x}\\,dx"], "Now the formula. u v, minus the integral of v d u.", clear=True),
+                Step(["=\\frac{1}{2}\\mathrm{e}^2-0-\\left[\\frac{1}{4}\\mathrm{e}^{2x}\\right]_0^1"], "Substitute in the first part. At 0 it is zero. Integrate the second part."),
+                Why("Minus a bracket. Keep the minus sign in front of the whole bracket.", "Watch the minus sign. It goes in front of the whole bracket.", kind="trap"),
+                Step(["=\\frac{1}{2}\\mathrm{e}^2-\\frac{1}{4}\\mathrm{e}^2+\\frac{1}{4}"], "Minus a quarter e squared, minus minus a quarter. That is plus a quarter."),
+                Ans("", ["\\frac{\\mathrm{e}^2+1}{4}"], "Combine over 4. The answer is e squared plus 1, over 4."),
+            ],
+            rule="Product of two unrelated things: by parts. Differentiate the one that gets simpler.",
+            say_rule="Pattern rule. A product of unrelated things means parts. Differentiate the one that gets simpler."),
+
+        # ---------------------------------------------------------------- Q4
+        Question(num=4, kind="By parts twice", calc=False,
+            q_lines=["Find the exact value of $\\int_0^1 x^2\\,\\mathrm{e}^{-x}\\,dx$.", ("", "Write your answer in terms of $\\mathrm{e}$.", 7)],
+            say_q="Find the exact value of the integral from 0 to 1 of x squared e to the minus x, d x. Write your answer in terms of e.",
+            plan="Parts once lowers x squared to x. Parts again removes it. Take the minus signs carefully.",
+            say_plan="Parts once turns x squared into x. Parts a second time removes the x. Be careful with the minus signs.",
+            beats=[
+                Step(["u=x^2,\\ \\ \\frac{dv}{dx}=\\mathrm{e}^{-x}", "\\frac{du}{dx}=2x,\\ \\ v=-\\mathrm{e}^{-x}"], "First time. Take u as x squared, and integrate e to the minus x. That gives minus e to the minus x."),
+                Step(["I=\\left[-x^2\\mathrm{e}^{-x}\\right]_0^1+\\int_0^1 2x\\,\\mathrm{e}^{-x}\\,dx"], "Apply the formula. Minus times minus makes a plus in the new integral."),
+                Why("The power of x went down by one. Do parts again.", "The power of x went down by one. So we do parts again.", kind="tip"),
+                Step(["u=2x,\\ \\ \\frac{dv}{dx}=\\mathrm{e}^{-x}", "\\int_0^1 2x\\mathrm{e}^{-x}dx", "=\\left[-2x\\mathrm{e}^{-x}\\right]_0^1+\\int_0^1 2\\mathrm{e}^{-x}dx"], "Second time. u is 2 x, and v is minus e to the minus x again.", clear=True),
+                Step(["=-2\\mathrm{e}^{-1}+\\left[-2\\mathrm{e}^{-x}\\right]_0^1", "=-2\\mathrm{e}^{-1}-2\\mathrm{e}^{-1}+2"], "Integrate the last part, and substitute 1 and 0."),
+                Step(["I=-\\mathrm{e}^{-1}-4\\mathrm{e}^{-1}+2"], "Add the first bracket. At 1 it gives minus e to the minus 1. At 0 it is zero."),
+                Ans("", ["2-5\\mathrm{e}^{-1}"], "The answer is 2 minus 5 over e."),
+            ],
+            rule="Power of x of 2: parts twice. Each time the power drops by one.",
+            say_rule="Pattern rule. Power of 2 means parts twice. Each time the power drops by one."),
+
+        # ---------------------------------------------------------------- Q5
+        Question(num=5, kind="By parts, going round in a circle", calc=False,
+            q_lines=["Let $I=\\int_0^\\pi \\mathrm{e}^{x}\\sin x\\,dx$.", ("a", "Use integration by parts twice to show that $2I=\\mathrm{e}^{\\pi}+1$.", 5),
+                     ("b", "Write down the exact value of $I$.", 1)],
+            say_q="Let I equal the integral from 0 to pi of e to the x times sine x, d x. Part a. Use integration by parts twice to show that 2 I equals e to the pi plus 1. Part b. Write down the exact value of I.",
+            plan="Parts twice brings back I itself. Then solve like an equation.",
+            say_plan="After parts twice, the same integral comes back. Then we solve for I like an equation.",
+            beats=[
+                Step(["u=\\sin x,\\ \\ \\frac{dv}{dx}=\\mathrm{e}^{x}", "I=\\left[\\mathrm{e}^{x}\\sin x\\right]_0^\\pi-\\int_0^\\pi \\mathrm{e}^{x}\\cos x\\,dx"], "Part a. First time. Differentiate the sine, and e to the x stays the same.", focus="a"),
+                Step(["\\left[\\mathrm{e}^{x}\\sin x\\right]_0^\\pi=0", "I=-\\int_0^\\pi \\mathrm{e}^{x}\\cos x\\,dx"], "The bracket is zero, because sine of pi and sine of 0 are both 0."),
+                Step(["J=\\int_0^\\pi \\mathrm{e}^{x}\\cos x\\,dx", "=\\left[\\mathrm{e}^{x}\\cos x\\right]_0^\\pi+I"], "Second time. Same choice again, u is cosine x. Differentiate the cosine. The derivative of cosine is minus sine, so we get a plus.", clear=True),
+                Why("Keep the same choice for u both times. Switching undoes your work.", "Keep the same choice for u both times. If you switch, you go back where you started.", kind="trap"),
+                Step(["J=\\left(-\\mathrm{e}^{\\pi}-1\\right)+I"], "At pi, cosine is minus 1. At 0 it is plus 1. And the last integral is I."),
+                Step(["I=-J=\\mathrm{e}^{\\pi}+1-I", "2I=\\mathrm{e}^{\\pi}+1"], "Substitute back. I equals minus J. Then move I across."),
+                Ans("a", ["2I=\\mathrm{e}^{\\pi}+1"], "That is the result we were asked to show."),
+                Ans("b", ["I=\\frac{\\mathrm{e}^{\\pi}+1}{2}"], "Part b. Divide by 2. I is e to the pi plus 1, over 2.", focus="b"),
+            ],
+            rule="e to the x with sine or cosine: parts twice, I comes back, then solve 2I equals something.",
+            say_rule="Pattern rule. E to the x with sine or cosine, do parts twice. I comes back, so solve for it."),
+
+        # ---------------------------------------------------------------- Q6
+        Question(num=6, kind="Long question, parts and substitution", calc=True,
+            q_lines=["$f(x)=x\\mathrm{e}^{-x}$ for $x\\geq 0$.",
+                     ("a", "Find the maximum point.", 4),
+                     ("b", "Show the area under $f$ from $0$ to $k$ is $1-(k+1)\\mathrm{e}^{-k}$.", 5),
+                     ("c", "Find $k$ for which this area is $0.5$.", 2),
+                     ("d", "Use $u=x^2$ to find $\\int_0^2 x\\mathrm{e}^{-x^2}dx$.", 4)],
+            say_q="Let f of x equal x e to the minus x, for x at least 0. "
+                  "Part a. Find the maximum point. Part b. Show the area under f from 0 to k is 1 minus k plus 1, times e to the minus k. "
+                  "Part c. Find k for which this area is 0.5. Part d. Use u equals x squared to find the integral from 0 to 2 of x e to the minus x squared, d x.",
+            plan="Product rule for the maximum, then parts for the area, then the calculator, then a substitution.",
+            say_plan="Product rule for the maximum. Parts for the area. Solver for part c. Substitution for part d.",
+            diagram=D6,
+            beats=[
+                Diag("Here is the graph. It rises, then falls towards the axis.", n=2, focus="a"),
+                Step(["f'(x)=\\mathrm{e}^{-x}-x\\mathrm{e}^{-x}", "=\\mathrm{e}^{-x}(1-x)=0"], "Part a. Differentiate with the product rule, and factorise."),
+                Why("e to the minus x is never zero. So only 1 minus x can be zero.", "E to the minus x is never zero. So x equals 1.", kind="tip"),
+                Ans("a", ["\\left(1,\\ \\frac{1}{\\mathrm{e}}\\right)"], "x is 1, and y is 1 times e to the minus 1. So the point is 1, 1 over e."),
+                Diag("Now the area under the curve.", n=1, focus="b"),
+                Step(["A(k)=\\int_0^k x\\mathrm{e}^{-x}dx", "u=x,\\ \\frac{dv}{dx}=\\mathrm{e}^{-x},\\ v=-\\mathrm{e}^{-x}"], "Part b. Parts again. u is x, and v is minus e to the minus x.", clear=True),
+                Step(["=\\left[-x\\mathrm{e}^{-x}\\right]_0^k+\\int_0^k\\mathrm{e}^{-x}dx"], "Apply the formula. Minus times minus gives plus."),
+                Step(["=-k\\mathrm{e}^{-k}+\\left[-\\mathrm{e}^{-x}\\right]_0^k", "=-k\\mathrm{e}^{-k}-\\mathrm{e}^{-k}+1"], "Integrate, then substitute k and 0. Minus e to the 0 is minus 1, minus minus gives plus 1."),
+                Ans("b", ["A(k)=1-(k+1)\\mathrm{e}^{-k}"], "Factorise the e to the minus k. We have shown the result."),
+                Step(["1-(k+1)\\mathrm{e}^{-k}=0.5"], "Part c. Set the area equal to 0.5.", clear=True, focus="c"),
+                Why("Graph y equals 1 minus bracket k plus 1, e to the minus k, and y equals 0.5. Then use Intersection in the Analysis menu.", "On the calculator, graph both sides, and find the intersection.", kind="gdc"),
+                Ans("c", ["k=1.68"], "k is 1.68, to 3 significant figures."),
+                Step(["u=x^2,\\ \\ du=2x\\,dx"], "Part d. Let u be x squared. Then d u is 2 x d x.", clear=True, focus="d"),
+                Step(["x=0:\\ u=0", "x=2:\\ u=4"], "Change the limits. 0 goes to 0, and 2 goes to 4."),
+                Step(["\\int_0^2 x\\mathrm{e}^{-x^2}dx=\\frac{1}{2}\\int_0^4\\mathrm{e}^{-u}\\,du"], "The x d x becomes a half d u."),
+                Step(["=\\frac{1}{2}\\left[-\\mathrm{e}^{-u}\\right]_0^4"], "Integrate. Minus e to the minus u."),
+                Ans("d", ["\\frac{1}{2}\\left(1-\\mathrm{e}^{-4}\\right)"], "Substitute 4 and 0. We get a half, times 1 minus e to the minus 4."),
+            ],
+            rule="Section B: spot the tool in each part. Product of unrelated terms: parts. Function and its derivative: substitution.",
+            say_rule="Pattern rule. Each part, spot the tool. Unrelated product means parts. A function and its derivative means substitution."),
+    ],
+    outro=Outro(
+        recap=[
+            ("Reverse chain rule", "Top is the derivative of the bottom, so use a log."),
+            ("Definite substitution", "Change d x and the limits."),
+            ("By parts, once", "Differentiate the part that gets simpler."),
+            ("By parts, twice", "A power of 2 means parts twice."),
+            ("Round in a circle", "E to the x with sine: solve for I."),
+            ("Long question", "Spot the tool in every part."),
+        ],
+        say_recap="Let's recap.",
+        stuck=[("Is there a function and its derivative?", "First, do I see a function and its derivative? Then substitute."),
+               ("Are two unrelated things multiplied?", "Second, are two unrelated things multiplied? Then use parts, and differentiate the one that gets simpler."),
+               ("Did I change the limits, and add the constant?", "Third, did I change the limits, and did I add plus C for an indefinite integral?")],
+        say_stuck="When you are stuck, ask three questions.",
+        say_final="Now go do the past papers."),
+)

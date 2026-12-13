@@ -212,7 +212,7 @@ def main():
                 sfx_ev += [(b["t0"] + t, n) for (t, n) in b.get("_sfx", [])]
         # sfx collected inside worker processes are not visible here; recompute by replaying planning cheaply
         sfx_ev += collect_sfx(a.spec, segs)
-        for tag, beat in (("", False), (" with beat", True)):
+        for tag, beat in ((" with beat", True),):
             wav = os.path.join(work, f"mix{'_beat' if beat else ''}.wav")
             audio.mix_audio(total, voice_ev, sfx_ev, beat, wav)
             norm = wav.replace(".wav", "_n.wav")

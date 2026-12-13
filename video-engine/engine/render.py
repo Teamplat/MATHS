@@ -851,7 +851,7 @@ class Segment:
             tmp = out_path + ".tmp.mp4"
             writer = subprocess.Popen(
                 ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                 "-i", "-", "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-g", "240",
+                 "-i", "-", "-c:v", "libx264", "-crf", "26", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-g", "240",
                  "-tune", "stillimage", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
         gf = self.f0
         nbeats = len(beats)

@@ -138,3 +138,5 @@ Also save the report to /home/user/vid/work/<id>/REPORT.md.
 - A Why box stays until the next Why or until a Clear / clear=True step (which also removes it).
 - Write fractions in full: \\frac{1}{3}, not \\frac13.
 - Keep the work lean: do not re-read big files twice, keep the spec compact, aim for a video of 10 to 13 minutes.
+
+## UPDATE (user): only the "with beat" mp4 is produced now. Animation quality may be slightly lower (crf 26, ultrafast). Do not spend effort polishing visuals.

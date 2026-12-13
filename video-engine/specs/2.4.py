@@ -1,0 +1,228 @@
+from engine.api import *
+
+D4 = Diagram(xlim=(-1, 8), ylim=(-4, 6), xticks=[0, 2, 4, 6, 8], yticks=[-4, -2, 0, 2, 4, 6], xlabel="x", ylabel="y",
+             layers=[VLine(3, color="p", dashed=True),
+                     Curve("log(2*x-6)+1", color="c", x0=3.005, x1=8, label="$f$"),
+                     Pts([(3.18, 0, "$3+\\frac{1}{2\\mathrm{e}}$")], color="y")])
+
+VIDEO = Video(
+    id="2.4", title="Exponential and Logarithmic Functions", chip="2.4 Exp and log",
+    hook=Hook("Exponentials and Logs", "Laws of logs, hidden quadratics, models and inverses",
+              "Exponentials and logs. They appear in almost every Paper 2, as a model with a calculator, and often in Paper 1 as a log law or inverse question. "
+              "The same few moves are tested again and again, and by the end they will feel easy."),
+    plan=Plan("What we'll cover", "Six questions, in six types.", [
+        ("Exponential model", "First, a cooling model with a constant e to the power minus k t."),
+        ("Log laws and rejecting answers", "Second, log laws, and rejecting a solution."),
+        ("Hidden quadratic", "Third, an exponential equation that is secretly a quadratic."),
+        ("Inverse of a log function", "Fourth, inverse, domain and range, with no calculator."),
+        ("Growth, e and doubling", "Fifth, changing base to e, and doubling time."),
+        ("Log of a quadratic", "And last, a long question on the domain, range and inverse of a log of a quadratic."),
+    ]),
+    core=[
+        Core("Exponentials and logs are inverses", "Big idea one.", [
+            ("$a^x=b \\Leftrightarrow x=\\log_a b$", "An exponential statement and a log statement say the same thing."),
+            ("$\\mathrm{e}^{\\ln x}=x$ and $\\ln(\\mathrm{e}^x)=x$", "E and natural log undo each other."),
+            ("Graphs are mirror images in $y=x$", "Their graphs are mirror images in the line y equals x."),
+        ]),
+        Core("The log laws", "Big idea two.", [
+            ("$\\log a+\\log b=\\log(ab)$", "Adding logs means multiplying."),
+            ("$\\log a-\\log b=\\log\\frac{a}{b}$", "Subtracting logs means dividing."),
+            ("$n\\log a=\\log(a^n)$ and $\\log_a b=\\frac{\\log_c b}{\\log_c a}$", "A number in front becomes a power. And you can change the base."),
+        ]),
+        Core("Domain, range and asymptotes", "Big idea three.", [
+            ("$\\ln x$ needs $x>0$, with asymptote $x=0$", "Log needs a positive input, and has a vertical asymptote."),
+            ("$\\mathrm{e}^x>0$, with asymptote $y=0$", "E to the x is always positive, and has a horizontal asymptote."),
+            ("Inverse swaps domain and range", "An inverse swaps the domain and the range."),
+        ]),
+    ],
+    questions=[
+        # ---------------------------------------------------------------- Q1
+        Question(num=1, kind="Exponential model", calc=True,
+            q_lines=["A cup of tea cools. Its temperature in degrees Celsius after $t$ minutes is $T(t)=22+68\\mathrm{e}^{-kt}$, where $k>0$.",
+                     ("a", "Write down the temperature at $t=0$.", 1),
+                     ("b", "After 10 minutes the temperature is $50$. Find $k$.", 3),
+                     ("c", "Find when the temperature reaches $30$.", 2),
+                     ("d", "State what happens to $T$ as $t$ gets very large.", 1)],
+            say_q="A cup of tea cools. Its temperature in degrees Celsius after t minutes is T of t equals 22 plus 68 e to the power minus k t, where k is positive. "
+                  "Part a. Write down the temperature at t equals zero. Part b. After 10 minutes the temperature is 50. Find k. "
+                  "Part c. Find when the temperature reaches 30. Part d. State what happens to T as t gets very large.",
+            plan="Put in the given values, isolate the e term, then take natural logs.",
+            say_plan="Put in the values, get the e term on its own, then take natural logs.",
+            beats=[
+                Step(["T([[c|0]])=22+68\\mathrm{e}^{0}=22+68"], "Part a. Anything to the power zero is 1.", focus="a"),
+                Ans("a", ["T(0)=90"], "So the start temperature is 90 degrees."),
+                Step(["22+68\\mathrm{e}^{-10k}=50", "68\\mathrm{e}^{-10k}=28"], "Part b. Substitute t equals 10, and subtract 22 from both sides.", clear=True, focus="b"),
+                Step(["\\mathrm{e}^{-10k}=\\frac{7}{17}"], "Divide by 68. Isolate the e term before anything else."),
+                Why("Take ln of both sides only after the e term is alone. Then $\\ln(\\mathrm{e}^{x})=x$.", "Only take the natural log once the e term is alone.", kind="trap"),
+                Step(["-10k=\\ln\\frac{7}{17}", "k=0.0887"], "Take ln of both sides. Then divide by minus 10."),
+                Why("Store the unrounded $k$ in the calculator memory and reuse it in part c.", "Store the exact k in your calculator, and use it in part c.", kind="gdc"),
+                Ans("b", ["k=0.0887"], "So k is 0.0887, to 3 significant figures."),
+                Step(["22+68\\mathrm{e}^{-kt}=30", "\\mathrm{e}^{-kt}=\\frac{2}{17}"], "Part c. Set T equal to 30. Isolate the e term. 8 over 68 is 2 over 17.", clear=True, focus="c"),
+                Step(["-kt=\\ln\\frac{2}{17}", "t=\\frac{\\ln\\frac{2}{17}}{-k}=24.1"], "Take ln, then divide by minus k. Use the stored value."),
+                Ans("c", ["t=24.1\\ \\mathrm{minutes}"], "It reaches 30 degrees after 24.1 minutes."),
+                Note("Part d. As t grows, e to the minus k t shrinks to zero.", focus="d"),
+                Ans("d", ["T\\to 22", "\\mathrm{(room\\ temperature)}"], "T gets closer and closer to 22. That is the room temperature, and the horizontal asymptote."),
+            ],
+            rule="Isolate the e term, then ln both sides. Large t: e to a negative power goes to zero.",
+            say_rule="Pattern rule. Get the e term alone, then take ln of both sides. For large t, e to a negative power goes to zero."),
+
+        # ---------------------------------------------------------------- Q2
+        Question(num=2, kind="Log laws and rejecting answers", calc=False,
+            q_lines=[("a", "Show that $2\\ln 6-\\ln 4=2\\ln 3$.", 2),
+                     ("b", "Solve $\\log_2 x+\\log_2(x-2)=3$.", 4),
+                     ("c", "Solve $\\log_4 x=\\log_2(x-2)$.", 5)],
+            say_q="Part a. Show that 2 ln 6 minus ln 4 equals 2 ln 3. Part b. Solve log to base 2 of x, plus log to base 2 of x minus 2, equals 3. "
+                  "Part c. Solve log to base 4 of x, equals log to base 2 of x minus 2.",
+            plan="Combine logs into one, remove the log, solve, then check every answer in the original.",
+            say_plan="Combine into a single log, remove the log, solve, and then check each answer in the original equation.",
+            beats=[
+                Step(["2\\ln 6-\\ln 4=\\ln 6^2-\\ln 4", "=\\ln\\frac{36}{4}=\\ln 9=\\ln 3^2=2\\ln 3"], "Part a. The number in front becomes a power. Then subtraction becomes division.", focus="a"),
+                Ans("a", ["2\\ln 6-\\ln 4=2\\ln 3"], "That shows the result."),
+                Step(["\\log_2 x+\\log_2(x-2)=\\log_2[x(x-2)]"], "Part b. Adding logs with the same base means multiplying.", clear=True, focus="b"),
+                Step(["\\log_2[x(x-2)]=3", "x(x-2)=2^3=8"], "Write the log statement as a power. Base 2 to the 3 is 8."),
+                Step(["x^2-2x-8=0", "(x-4)(x+2)=0"], "Rearrange and factorise."),
+                Why("Logs need positive inputs. $x=-2$ makes $\\log_2 x$ undefined, so reject it.", "Logs need positive inputs. Minus 2 breaks log of x, so reject it.", kind="trap"),
+                Ans("b", ["x=4", "(x=-2\\ \\mathrm{rejected})"], "So x equals 4 only."),
+                Step(["\\log_4 x=\\frac{\\log_2 x}{\\log_2 4}=\\frac{1}{2}\\log_2 x"], "Part c. Different bases. Change the base of the left side to 2.", clear=True, focus="c"),
+                Step(["\\frac{1}{2}\\log_2 x=\\log_2(x-2)", "\\log_2 x=2\\log_2(x-2)=\\log_2(x-2)^2"], "Multiply by 2, then move the 2 in front into a power."),
+                Step(["x=(x-2)^2", "x^2-5x+4=0", "(x-1)(x-4)=0"], "Both sides are single logs of the same base, so the insides are equal.", clear=True),
+                Why("$x=1$ gives $\\log_2(-1)$. Not allowed. Reject it, and say why.", "X equals 1 gives log of minus 1. Reject it, and say why.", kind="trap"),
+                Ans("c", ["x=4"], "So x is 4."),
+            ],
+            rule="Make single logs of one base. Remove the logs. Reject any answer that makes an input zero or negative.",
+            say_rule="Pattern rule. Single logs, same base, remove the logs, then reject any answer that makes an input zero or negative."),
+
+        # ---------------------------------------------------------------- Q3
+        Question(num=3, kind="Hidden quadratic", calc=False,
+            q_lines=[("a", "Solve $2\\times4^x-5\\times2^x+2=0$.", 5),
+                     ("b", "Hence solve $2\\times4^x-5\\times2^x+2<0$.", 2)],
+            say_q="Part a. Solve 2 times 4 to the x, minus 5 times 2 to the x, plus 2, equals zero. "
+                  "Part b. Hence solve 2 times 4 to the x, minus 5 times 2 to the x, plus 2, is less than zero.",
+            plan="Write 4 to the x as 2 to the x all squared. Let u equal 2 to the x. Solve the quadratic.",
+            say_plan="Spot the quadratic. Write 4 to the x as 2 to the x squared, and let u be 2 to the x.",
+            beats=[
+                Step(["4^x=(2^2)^x=([[c|2^x]])^2"], "Part a. Write 4 as 2 squared, so 4 to the x is 2 to the x, all squared.", focus="a"),
+                Step(["\\mathrm{Let}\\ u=[[c|2^x]]", "2u^2-5u+2=0"], "Let u be 2 to the x. Now it is a quadratic in u."),
+                Step(["(2u-1)(u-2)=0", "u=\\frac{1}{2}\\ \\mathrm{or}\\ u=2"], "Factorise, and solve for u."),
+                Why("You have found $u$, not $x$. Go back and solve $2^x=u$.", "You have only found u. Go back and solve for x.", kind="trap"),
+                Step(["2^x=\\frac{1}{2}=2^{-1}\\Rightarrow x=-1", "2^x=2\\Rightarrow x=1"], "Write each as a power of 2, and compare the powers.", clear=True),
+                Why("$2^x$ is never negative. If $u$ had been negative, you would reject it.", "Two to the x is always positive, so a negative u would be rejected.", kind="tip"),
+                Ans("a", ["x=-1\\ \\mathrm{or}\\ x=1"], "So x is minus 1 or 1."),
+                Step(["2u^2-5u+2<0", "\\frac{1}{2}<u<2"], "Part b. Same quadratic, now less than zero. A happy parabola is below the axis between its roots.", clear=True, focus="b"),
+                Step(["\\frac{1}{2}<2^x<2", "2^{-1}<2^x<2^1"], "Replace u by 2 to the x."),
+                Why("Base 2 is bigger than 1, so the inequality direction stays the same.", "The base is bigger than 1, so the inequality signs do not flip.", kind="tip"),
+                Ans("b", ["-1<x<1"], "So x is between minus 1 and 1."),
+            ],
+            rule="Spot a squared exponential. Let u equal the base power, solve for u, then go back to x.",
+            say_rule="Pattern rule. If you see a squared exponential, let u be the base power, solve for u, then go back to x."),
+
+        # ---------------------------------------------------------------- Q4
+        Question(num=4, kind="Inverse of a log function", calc=False,
+            q_lines=["The function $f(x)=\\ln(2x-6)+1$, for $x>3$.",
+                     ("a", "Write down the equation of the vertical asymptote and the range of $f$.", 2),
+                     ("b", "Find an expression for $f^{-1}(x)$.", 3),
+                     ("c", "Write down the domain of $f^{-1}$, and find the exact $x$-intercept of $f$.", 3)],
+            say_q="The function f of x equals natural log of 2 x minus 6, plus 1, for x greater than 3. "
+                  "Part a. Write down the equation of the vertical asymptote, and the range of f. "
+                  "Part b. Find an expression for f inverse of x. "
+                  "Part c. Write down the domain of f inverse, and find the exact x intercept of f.",
+            plan="Swap x and y and undo each operation in reverse. Domain and range swap.",
+            say_plan="Swap x and y, then undo each operation in reverse order. The domain and range swap.",
+            diagram=D4,
+            beats=[
+                Diag("Here is the graph. The curve starts at the dashed line, and rises forever.", n=2, focus="a"),
+                Step(["2x-6>0\\Rightarrow x>3"], "Part a. The log needs a positive input. That happens at x equals 3."),
+                Ans("a", ["x=3", "f(x)\\in\\mathbb{R}"], "The asymptote is x equals 3. Ln can take any real value, so the range is all real numbers."),
+                Step(["y=\\ln(2x-6)+1", "x=\\ln(2y-6)+1"], "Part b. Write y equals f of x. Swap x and y.", clear=True, focus="b"),
+                Step(["x-1=\\ln(2y-6)", "\\mathrm{e}^{x-1}=2y-6"], "Subtract 1, then raise e to both sides. That undoes the log."),
+                Step(["y=\\frac{\\mathrm{e}^{x-1}+6}{2}"], "Add 6, then divide by 2."),
+                Why("Undo in reverse order. The log was applied last, so it is undone first.", "Undo in reverse order. The log came last, so it goes first.", kind="tip"),
+                Ans("b", ["f^{-1}(x)=\\frac{\\mathrm{e}^{x-1}+6}{2}"], "That is the inverse."),
+                Step(["\\mathrm{dom}\\ f^{-1}=\\mathrm{range}\\ f", "x\\in\\mathbb{R}"], "Part c. The domain of the inverse is the range of f.", clear=True, focus="c"),
+                Step(["\\ln(2x-6)+1=0", "\\ln(2x-6)=-1"], "For the x intercept, set f equal to zero."),
+                Step(["2x-6=\\mathrm{e}^{-1}", "x=3+\\frac{1}{2\\mathrm{e}}"], "Raise e to both sides, then solve. Keep it exact."),
+                Ans("c", ["x\\in\\mathbb{R}", "x=3+\\frac{1}{2\\mathrm{e}}"], "The domain is all real numbers, and the intercept is 3 plus 1 over 2 e."),
+            ],
+            rule="Inverse: swap, then undo in reverse order. Domain of inverse is the range of f.",
+            say_rule="Pattern rule. For an inverse, swap x and y and undo in reverse order. The domain of the inverse is the range of f."),
+
+        # ---------------------------------------------------------------- Q5
+        Question(num=5, kind="Growth, e and doubling", calc=True,
+            q_lines=["A culture has $P(t)=300\\times1.8^{t}$ bacteria after $t$ hours.",
+                     ("a", "Find when there are $2000$ bacteria.", 2),
+                     ("b", "Show that $P(t)=300\\mathrm{e}^{kt}$ where $k=\\ln 1.8$.", 2),
+                     ("c", "Find the time for the number of bacteria to double.", 3)],
+            say_q="A culture has P of t equals 300 times 1.8 to the power t bacteria after t hours. "
+                  "Part a. Find when there are 2000 bacteria. Part b. Show that P of t equals 300 e to the k t, where k equals natural log of 1.8. "
+                  "Part c. Find the time for the number of bacteria to double.",
+            plan="The unknown is in the power, so take logs. Rewrite a to the t as e to the t ln a.",
+            say_plan="The unknown is in the power, so take logs. And any base a can be rewritten with e.",
+            beats=[
+                Step(["300\\times1.8^{t}=2000", "1.8^{t}=\\frac{20}{3}"], "Part a. Set P equal to 2000, then divide by 300.", focus="a"),
+                Step(["t\\ln 1.8=\\ln\\frac{20}{3}", "t=\\frac{\\ln\\frac{20}{3}}{\\ln 1.8}=3.23"], "Take ln of both sides. The power comes down in front."),
+                Why("Or use the calculator solver on $300\\times1.8^{x}=2000$. Both are fine.", "You can also use the calculator numerical solver. Both are fine.", kind="gdc"),
+                Ans("a", ["t=3.23\\ \\mathrm{hours}"], "So 3.23 hours."),
+                Step(["1.8=\\mathrm{e}^{\\ln 1.8}"], "Part b. Start with the fact that e and ln undo each other.", clear=True, focus="b"),
+                Step(["1.8^{t}=(\\mathrm{e}^{\\ln 1.8})^{t}=\\mathrm{e}^{t\\ln 1.8}"], "Raise to the power t. Powers of powers multiply."),
+                Ans("b", ["P(t)=300\\mathrm{e}^{kt},\\ \\ k=\\ln 1.8"], "So P is 300 e to the k t, with k equal to ln 1.8."),
+                Step(["300\\mathrm{e}^{kt}=2\\times300"], "Part c. Doubling means 2 times the starting value.", clear=True, focus="c"),
+                Step(["\\mathrm{e}^{kt}=2", "kt=\\ln 2"], "Cancel the 300. The start value does not matter."),
+                Step(["t=\\frac{\\ln 2}{\\ln 1.8}=1.18"], "Divide by k."),
+                Why("Doubling time never depends on the starting number. Do not use 600 without thinking.", "Doubling time does not depend on the starting number.", kind="tip"),
+                Ans("c", ["t=1.18\\ \\mathrm{hours}"], "So it doubles every 1.18 hours."),
+            ],
+            rule="Unknown in a power: take logs. Doubling: set the factor equal to 2.",
+            say_rule="Pattern rule. Unknown in a power, take logs. For doubling, set the growth factor equal to 2."),
+
+        # ---------------------------------------------------------------- Q6
+        Question(num=6, kind="Log of a quadratic", calc=True,
+            q_lines=["The function $f(x)=\\ln(x^2+kx+9)$, where $k$ is a constant.",
+                     ("a", "Given that the domain of $f$ is $\\mathbb{R}$, find the range of values of $k$.", 4),
+                     "For parts (b) to (d), $k=2$.",
+                     ("b", "Find the range of $f$.", 3),
+                     ("c", "Solve $f(x)=\\ln 12$.", 3),
+                     ("d", "For $x\\geq-1$, find $f^{-1}(x)$ and its domain.", 4)],
+            say_q="The function f of x equals natural log of x squared plus k x plus 9, where k is a constant. "
+                  "Part a. Given that the domain of f is all real numbers, find the range of values of k. "
+                  "For parts b to d, k equals 2. Part b. Find the range of f. Part c. Solve f of x equals natural log of 12. "
+                  "Part d. For x greater than or equal to minus 1, find f inverse of x and its domain.",
+            plan="Log needs a positive input. For all x, the quadratic must never touch the axis.",
+            say_plan="Log needs a positive input. For every x, the quadratic inside must stay above the axis.",
+            beats=[
+                Step(["x^2+kx+9>0\\ \\mathrm{for\\ all}\\ x"], "Part a. The domain is all reals, so the inside must be positive for every x.", focus="a"),
+                Step(["\\mathrm{no\\ real\\ roots}\\Rightarrow k^2-4(1)(9)<0"], "Always positive means no real roots. The discriminant is negative."),
+                Why("The parabola opens upward, so no roots means it stays above the axis.", "The parabola opens upward, so no roots means it stays above the axis.", kind="why"),
+                Step(["k^2<36"], "Simplify."),
+                Ans("a", ["-6<k<6"], "So k is between minus 6 and 6. Not k less than 6."),
+                Step(["x^2+2x+9=(x+1)^2+8\\ \\geq 8"], "Part b. Complete the square. A square is at least zero, so the inside is at least 8.", clear=True, focus="b"),
+                Why("Or use the graph of the quadratic and read the minimum. Ln is increasing, so keep the same direction.", "Ln is an increasing function, so the inequality keeps its direction.", kind="tip"),
+                Ans("b", ["f(x)\\geq\\ln 8"], "So the range is f at least natural log of 8, which is 2.08."),
+                Step(["\\ln(x^2+2x+9)=\\ln 12"], "Part c. Ln is one to one on positive numbers, so the insides are equal.", clear=True, focus="c"),
+                Step(["x^2+2x-3=0", "(x+3)(x-1)=0"], "Rearrange and factorise."),
+                Ans("c", ["x=-3\\ \\mathrm{or}\\ x=1"], "So x is minus 3 or 1."),
+                Why("Two answers, so $f$ is many to one. That is why part d restricts the domain.", "Two answers means f is not one to one. So part d restricts the domain.", kind="why"),
+                Step(["y=\\ln((x+1)^2+8)", "x=\\ln((y+1)^2+8)"], "Part d. Swap x and y.", clear=True, focus="d"),
+                Step(["\\mathrm{e}^{x}=(y+1)^2+8", "(y+1)^2=\\mathrm{e}^{x}-8"], "Raise e to both sides, and subtract 8."),
+                Step(["y+1=\\sqrt{\\mathrm{e}^{x}-8}", "y=-1+\\sqrt{\\mathrm{e}^{x}-8}"], "Take the positive root."),
+                Why("For $x\\geq-1$, $y+1\\geq0$. So the positive root only. The minus root is a trap.", "The restriction says y plus 1 is not negative, so only the positive root.", kind="trap"),
+                Ans("d", ["f^{-1}(x)=-1+\\sqrt{\\mathrm{e}^{x}-8}", "x\\geq\\ln 8"], "The inverse is minus 1 plus root of e to the x minus 8. Its domain is x at least ln 8, the range of f."),
+            ],
+            rule="Domain of ln: inside positive. Inverse: swap, undo, and choose the root from the domain restriction.",
+            say_rule="Pattern rule. For the domain of ln, the inside is positive. For the inverse, swap, undo, and choose the root from the domain restriction."),
+    ],
+    outro=Outro(
+        recap=[
+            ("Exponential model", "Isolate the e term, then take ln."),
+            ("Log laws", "Combine logs, remove them, then reject bad answers."),
+            ("Hidden quadratic", "Let u equal the base power, then go back to x."),
+            ("Inverse of ln", "Swap, undo in reverse, domain and range swap."),
+            ("Growth and doubling", "Unknown in a power means take logs."),
+            ("Domain of ln of a quadratic", "Inside positive, so the discriminant is negative."),
+        ],
+        say_recap="Let's recap.",
+        stuck=[("Is the unknown in a power? Take logs.", "First, is the unknown in a power? If so, isolate it and take logs."),
+               ("Are there logs to combine? Check each answer.", "Second, can I combine the logs, and does every answer keep the inputs positive?"),
+               ("Is there a squared exponential? Let u equal it.", "Third, is there a squared exponential? Let u be the base power.")],
+        say_stuck="When you are stuck, ask three questions.",
+        say_final="Now go do the past papers."),
+)

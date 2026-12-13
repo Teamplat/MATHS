@@ -1,0 +1,191 @@
+from engine.api import *
+
+VIDEO = Video(
+    id="1.8", title="Proof by Deduction, Contradiction and Counterexample", chip="1.8 · Number & Algebra",
+    hook=Hook("Proof", "Deduction, contradiction and counterexample",
+              "Proof. Almost every year there is a proof question, usually on Paper 1, worth four to six marks. "
+              "Most of those marks are for words, not algebra. By the end of this video, you will know exactly which sentences to write."),
+    plan=Plan("What we'll cover", "Six questions, in four groups.", [
+        ("Direct proof by deduction", "First, direct proof, where we start from a general integer and show the result."),
+        ("Counterexample", "Second, how to disprove a statement with one example."),
+        ("Contradiction with parity", "Third, contradiction using odd and even numbers."),
+        ("Irrational numbers", "Fourth, proving a number is irrational."),
+        ("Deduction then contradiction", "Fifth, a two part question that mixes both methods."),
+        ("Inequality by contradiction", "And last, a long Section B style inequality proof."),
+    ]),
+    core=[
+        Core("Deduction", "Big idea one. Direct proof.", [
+            ("Even: $2k$. Odd: $2k+1$", "Write even numbers as 2 k, and odd numbers as 2 k plus 1."),
+            ("Consecutive: $n,\\ n+1,\\ n+2$", "Consecutive integers are n, n plus 1, n plus 2."),
+            ("Finish: result $=$ multiple $\\times$ integer", "Finish by showing the answer is the right multiple times an integer, and say why it is an integer."),
+        ]),
+        Core("Contradiction", "Big idea two. Assume the opposite.", [
+            ("1. Assume the statement is false", "Step one. Assume the opposite of what you want to prove."),
+            ("2. Work until something impossible", "Step two. Work with it until you reach something impossible."),
+            ("3. So the original is true", "Step three. Say it is a contradiction, so the original statement is true."),
+        ]),
+        Core("Counterexample", "Big idea three. To disprove, one example is enough.", [
+            ("One example that fails kills a statement", "One example that fails is enough to disprove a statement."),
+            ("Examples that work prove nothing", "But many examples that work never prove anything."),
+        ]),
+    ],
+    questions=[
+        # ---------------- Q1
+        Question(num=1, kind="Direct proof by deduction", calc=False,
+            q_lines=[("a", "Show that $(2a+1)^2=4a(a+1)+1$.", 2),
+                     ("b", "Hence prove that the difference of the squares of any two odd integers is a multiple of $8$.", 4)],
+            say_q="Part a. Show that 2 a plus 1, all squared, equals 4 a times a plus 1, plus 1. "
+                  "Part b. Hence prove that the difference of the squares of any two odd integers is a multiple of 8.",
+            plan="Write odd as 2a plus 1, then use the part a form, and show the middle is even.",
+            say_plan="We need two general odd numbers, so we write them as 2 a plus 1 and 2 b plus 1, and use part a.",
+            beats=[
+                Step(["(2a+1)^2=4a^2+4a+1", "=4a(a+1)+1"], "Expand the bracket, then take out the common factor 4 a from the first two terms.", focus="a"),
+                Ans("a", ["(2a+1)^2=4a(a+1)+1\\ \\ \\mathrm{shown}"], "That is the form we need, shown."),
+                Step(["\\mathrm{Odd\\ integers:}\\ \\ 2a+1,\\ \\ 2b+1"], "Part b. Let the two odd integers be 2 a plus 1 and 2 b plus 1.", clear=True, focus="b"),
+                Why("Use two different letters. Using the same letter for both would only prove it for equal numbers.", "Use two different letters. This is where people lose marks.", kind="trap"),
+                Step(["(2a+1)^2-(2b+1)^2", "=4a(a+1)+1-4b(b+1)-1"], "Use part a on both squares. The ones cancel."),
+                Step(["=4\\left[a(a+1)-b(b+1)\\right]"], "Take out the common factor 4."),
+                Step(["a(a+1)=2k,\\ \\ b(b+1)=2m"], "Now the key fact. A number times the next number is always even, because one of them must be even."),
+                Why("Write the reason: one of two consecutive integers is even. That is a mark.", "Write the reason down. It is a mark.", kind="tip"),
+                Step(["=4(2k-2m)", "=8(k-m)"], "So the bracket is 2 k minus 2 m, and the whole thing is 8 times k minus m."),
+                Ans("b", ["8(k-m),\\ \\ k-m\\in\\mathbb{Z}", "\\mathrm{a\\ multiple\\ of\\ }8"],
+                    "It is 8 times an integer, so it is a multiple of 8. Always say that k minus m is an integer."),
+            ],
+            rule="General integers: use letters. Finish with 'multiple times an integer'.",
+            say_rule="Pattern rule. Use letters for general integers, and finish by saying it is the multiple times an integer."),
+
+        # ---------------- Q2
+        Question(num=2, kind="Disproof by counterexample", calc=True,
+            q_lines=["Decide whether each statement is true or false. If false, give a counterexample.",
+                     ("a", "For all positive integers $n$, $n^2+n+11$ is prime.", 2),
+                     ("b", "For all prime numbers $p$, $2^p-1$ is prime.", 3),
+                     ("c", "For all real $x$ and $y$, if $x^2>y^2$ then $x>y$.", 2)],
+            say_q="Decide whether each statement is true or false. If it is false, give a counterexample. "
+                  "Part a. For all positive integers n, n squared plus n plus 11 is prime. "
+                  "Part b. For all prime numbers p, 2 to the power p, minus 1, is prime. "
+                  "Part c. For all real x and y, if x squared is greater than y squared, then x is greater than y.",
+            plan="Try small values to hunt for one failure, then show that it fails.",
+            say_plan="We just need one failure, so we try values and look for a break.",
+            beats=[
+                Step(["n=1:\\ 13\\ \\ n=2:\\ 17\\ \\ n=3:\\ 23"], "Part a. Try small values. These are all prime, so it looks true.", focus="a"),
+                Why("Examples that work prove nothing. Keep going until one fails.", "Examples that work prove nothing. Keep trying.", kind="trap"),
+                Why("Make a table: Menu, Spreadsheet or Table. Enter n squared plus n plus 11, and scroll until a value is not prime.", "On the calculator, use the table of values with n squared plus n plus 11, and scroll.", kind="gdc"),
+                Step(["n=[[y|10]]:\\ \\ 10^2+10+11=121"], "At n equals 10, we get 121.", clear=True),
+                Ans("a", ["121=11\\times 11", "\\mathrm{False.\\ Counterexample:}\\ n=10"], "121 is 11 times 11. False. The counterexample is n equals 10."),
+                Step(["p=2,3,5,7:\\ \\ 3,\\ 7,\\ 31,\\ 127"], "Part b. Try the first primes. All of the answers are prime.", clear=True, focus="b"),
+                Step(["p=11:\\ \\ 2^{11}-1=2047"], "Now try p equals 11. We get 2047. It looks prime, so test it."),
+                Why("Divide by small primes on the calculator. 2047 divided by 23 is exactly 89.", "Test small primes. 2047 divided by 23 is exactly 89.", kind="gdc"),
+                Ans("b", ["2047=23\\times 89", "\\mathrm{False.\\ Counterexample:}\\ p=11"], "2047 is 23 times 89. False. The counterexample is p equals 11."),
+                Step(["x=-3,\\ \\ y=2"], "Part c. Squares lose the sign, so try a negative x.", clear=True, focus="c"),
+                Step(["x^2=9>4=y^2,\\ \\ \\mathrm{but}\\ x=-3<2=y"], "Nine is greater than 4, but minus 3 is not greater than 2."),
+                Ans("c", ["\\mathrm{False.\\ Counterexample:}\\ x=-3,\\ y=2"], "False. Minus 3 and 2 is a counterexample."),
+            ],
+            rule="To disprove: one counterexample, with its working shown. To prove: examples are never enough.",
+            say_rule="Pattern rule. To disprove, give one counterexample and show the working. Examples never prove anything."),
+
+        # ---------------- Q3
+        Question(num=3, kind="Contradiction: no integer roots", calc=False,
+            q_lines=["Prove by contradiction that the equation $x^3-5x+3=0$ has no integer solutions."],
+            say_q="Prove by contradiction that the equation x cubed minus 5 x plus 3 equals zero has no integer solutions.",
+            plan="Assume an integer root p, then split into p even and p odd.",
+            say_plan="Assume there is an integer root. Then look at odd and even, because 3 is odd.",
+            beats=[
+                Step(["T:Assume $x=p$ is an integer solution."], "Step one. Assume the opposite. Let p be an integer solution."),
+                Step(["p^3-5p+3=0", "p^3-5p=-3"], "So p cubed minus 5 p plus 3 is zero. Move the 3 across."),
+                Why("The right side is odd. So the left side must be odd. Check even and odd p.", "The right side is odd. So we test p even, then p odd.", kind="tip"),
+                Step(["T:Case 1: $p$ even, $p=2k$", "8k^3-10k=2(4k^3-5k)"], "Case one. If p is even, p cubed minus 5 p is 2 times an integer. That is even."),
+                Step(["T:Case 2: $p$ odd, $p=2k+1$", "p(p^2-5)"], "Case two. If p is odd, factorise to p times p squared minus 5."),
+                Step(["T:$p^2$ is odd, so $p^2-5$ is even", "T:so $p(p^2-5)$ is even"], "Odd squared is odd, and odd minus 5 is even. So the product is even."),
+                Why("You must do both cases. Missing one case loses the final marks.", "Do both cases. Missing one loses marks.", kind="trap"),
+                Step(["T:Both cases give $p^3-5p$ even.", "T:But $-3$ is odd. This is a contradiction."], "In both cases the left side is even, but minus 3 is odd. Contradiction."),
+                Ans("", ["\\mathrm{No\\ integer\\ solutions}"], "So the assumption was false. There are no integer solutions."),
+            ],
+            rule="Integer root plus odd constant? Assume a root, test even and odd, and compare parity.",
+            say_rule="Pattern rule. For integer roots, assume one exists, test even and odd, and compare the parity."),
+
+        # ---------------- Q4
+        Question(num=4, kind="Contradiction: irrational numbers", calc=False,
+            q_lines=[("a", "Prove that $\\sqrt{5}$ is irrational.", 4),
+                     ("b", "Hence prove that $3+2\\sqrt{5}$ is irrational.", 3)],
+            say_q="Part a. Prove that the square root of 5 is irrational. Part b. Hence prove that 3 plus 2 root 5 is irrational.",
+            plan="Assume a fraction in lowest terms, then show 5 divides both top and bottom.",
+            say_plan="Assume the root is a fraction in lowest terms, and show that it is not in lowest terms after all.",
+            beats=[
+                Step(["T:Assume $\\sqrt{5}=\\frac{p}{q}$, with $p,q$ integers", "T:and the fraction in lowest terms"], "Assume root 5 is p over q, in lowest terms. This lowest terms line is vital.", focus="a"),
+                Step(["5q^2=p^2"], "Square both sides and multiply by q squared."),
+                Step(["T:$5$ divides $p^2$, so $5$ divides $p$", "T:$p=5k$"], "So 5 divides p squared, which means 5 divides p. Write p as 5 k."),
+                Step(["25k^2=5q^2", "q^2=5k^2"], "Substitute back. Divide by 5."),
+                Step(["T:So $5$ divides $q$ too.", "T:Contradiction: not in lowest terms"], "So 5 divides q as well. But then p over q was not in lowest terms. Contradiction."),
+                Ans("a", ["\\sqrt{5}\\ \\mathrm{is\\ irrational}"], "So the square root of 5 is irrational."),
+                Step(["T:Assume $3+2\\sqrt{5}=\\frac{r}{s}$, $r,s\\in\\mathbb{Z}$"], "Part b. Assume 3 plus 2 root 5 is a fraction r over s.", clear=True, focus="b"),
+                Step(["\\sqrt{5}=\\frac{r-3s}{2s}"], "Rearrange to make root 5 the subject."),
+                Why("Top and bottom are integers, so this is rational. That uses part a.", "The top and bottom are integers, so this is a fraction. That goes against part a.", kind="tip"),
+                Ans("b", ["\\sqrt{5}\\ \\mathrm{rational:\\ contradicts\\ (a)}", "3+2\\sqrt{5}\\ \\mathrm{is\\ irrational}"], "That contradicts part a. So 3 plus 2 root 5 is irrational."),
+            ],
+            rule="Irrational: assume p over q in lowest terms, show both share a factor. Then reuse it for 'hence'.",
+            say_rule="Pattern rule. For irrational, assume p over q in lowest terms, and show both share a factor."),
+
+        # ---------------- Q5
+        Question(num=5, kind="Deduction then contradiction", calc=False,
+            q_lines=["Two consecutive odd integers are $2n-1$ and $2n+1$, where $n\\in\\mathbb{Z}$.",
+                     ("a", "Show that the sum of their squares is $8n^2+2$.", 3),
+                     ("b", "Hence prove by contradiction that the sum of the squares of two consecutive odd integers is never a perfect square.", 5)],
+            say_q="Two consecutive odd integers are 2 n minus 1 and 2 n plus 1, where n is an integer. "
+                  "Part a. Show that the sum of their squares is 8 n squared plus 2. "
+                  "Part b. Hence prove by contradiction that the sum of the squares of two consecutive odd integers is never a perfect square.",
+            plan="Expand for part a. For part b assume a square, then compare even and odd.",
+            say_plan="Part a is expanding. Part b needs a contradiction, so we assume it is a square and look for an even equals odd clash.",
+            beats=[
+                Step(["(2n-1)^2+(2n+1)^2", "=4n^2-4n+1+4n^2+4n+1"], "Expand both brackets. The middle terms will cancel.", focus="a"),
+                Ans("a", ["=8n^2+2\\ \\ \\mathrm{shown}"], "That gives 8 n squared plus 2, shown."),
+                Step(["T:Assume $8n^2+2=m^2$, with $m\\in\\mathbb{Z}$"], "Part b. Assume the sum is a perfect square, m squared.", clear=True, focus="b"),
+                Step(["m^2=2(4n^2+1)"], "Take out a factor of 2. So m squared is even."),
+                Step(["T:$m^2$ even, so $m$ even: $m=2k$"], "If m squared is even then m is even. Write m as 2 k."),
+                Why("Say why: an odd number squared is always odd. So m cannot be odd.", "Say why. An odd number squared is odd, so m must be even.", kind="tip"),
+                Step(["4k^2=8n^2+2", "2k^2=4n^2+1"], "Substitute, then divide by 2."),
+                Step(["T:Left side is even.", "T:Right side is odd. Contradiction."], "The left side is even, but 4 n squared plus 1 is odd. Contradiction."),
+                Ans("b", ["\\mathrm{Never\\ a\\ perfect\\ square}"], "So it is never a perfect square."),
+            ],
+            rule="'Hence' proof: use part (a), assume the opposite, and aim for even equals odd.",
+            say_rule="Pattern rule. Use part a, assume the opposite, and aim for a clash such as even equals odd."),
+
+        # ---------------- Q6
+        Question(num=6, kind="Inequality by contradiction", calc=False,
+            q_lines=[("a", "Prove by contradiction that $x+\\frac{9}{x}\\geq 6$ for all $x>0$.", 5),
+                     ("b", "Find the value of $x$ for which equality holds.", 2),
+                     ("c", "Hence show that $\\frac{a}{b}+\\frac{b}{a}\\geq 2$ for all $a,b>0$.", 3)],
+            say_q="Part a. Prove by contradiction that x plus 9 over x is greater than or equal to 6, for all x greater than zero. "
+                  "Part b. Find the value of x for which equality holds. "
+                  "Part c. Hence show that a over b plus b over a is greater than or equal to 2, for all positive a and b.",
+            plan="Assume less than 6, multiply by x, and look for a square that is negative.",
+            say_plan="Assume it is less than 6. Multiply by x, and hunt for a perfect square that is negative.",
+            beats=[
+                Step(["T:Assume $x+\\frac{9}{x}<6$ for some $x>0$"], "Assume the opposite. The sum is less than 6 for some positive x.", focus="a"),
+                Step(["x^2+9<6x"], "Multiply by x. This is safe because x is positive."),
+                Why("Multiplying by x only keeps the inequality sign if x is positive. Say so.", "This is where people lose marks. You can only keep the sign because x is positive.", kind="trap"),
+                Step(["x^2-6x+9<0", "(x-3)^2<0"], "Bring everything to one side. It factorises as a perfect square."),
+                Step(["T:A square cannot be negative. Contradiction."], "A square is never negative. That is the contradiction."),
+                Ans("a", ["x+\\frac{9}{x}\\geq 6\\ \\ \\mathrm{for\\ all\\ }x>0"], "So the sum is at least 6, for all positive x."),
+                Step(["(x-3)^2=0"], "Part b. Equality means the square is exactly zero.", clear=True, focus="b"),
+                Ans("b", ["x=3"], "So x equals 3. Check: 3 plus 3 is 6."),
+                Step(["x=\\frac{3a}{b}>0"], "Part c. Use the substitution x equals 3 a over b. This is positive.", clear=True, focus="c"),
+                Step(["\\frac{3a}{b}+\\frac{9b}{3a}\\geq 6", "\\frac{3a}{b}+\\frac{3b}{a}\\geq 6"], "Put it into part a. The second fraction simplifies to 3 b over a."),
+                Step(["3\\left(\\frac{a}{b}+\\frac{b}{a}\\right)\\geq 6"], "Take out the common factor 3."),
+                Ans("c", ["\\frac{a}{b}+\\frac{b}{a}\\geq 2"], "Divide by 3. That gives a over b plus b over a is at least 2."),
+            ],
+            rule="Inequality proof: assume the opposite, rearrange to a square less than zero. 'Hence' means substitute.",
+            say_rule="Pattern rule. For inequalities, assume the opposite and rearrange to a square being negative. For hence, substitute."),
+    ],
+    outro=Outro(
+        recap=[("Deduction: letters, then 'multiple times an integer'", "Deduction. Use letters, and finish with the multiple times an integer."),
+               ("Counterexample: one failing case", "Counterexample. One failing case, shown."),
+               ("Contradiction: parity", "Contradiction with parity. Test even and odd."),
+               ("Irrational: p over q lowest terms", "Irrational. Assume p over q in lowest terms."),
+               ("Hence: use the earlier part", "Hence. Use the earlier part."),
+               ("Inequality: aim for a negative square", "Inequalities. Aim for a negative square.")],
+        say_recap="Quick recap.",
+        stuck=[("Is it prove or disprove?", "Is it prove or disprove? Disprove needs a counterexample."),
+               ("Can I write it with letters?", "Can I write the numbers with letters, like 2 k plus 1?"),
+               ("What is the opposite, and what clash do I want?", "What is the opposite, and what clash am I looking for?")],
+        say_stuck="When you are stuck, ask yourself three things.", say_final="Now go do the past papers."),
+)
