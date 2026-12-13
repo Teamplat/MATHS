@@ -1,2 +1,3 @@
 # rendered study videos are large; they are delivered as files, not committed
 videos/
+videos-by-topic/
